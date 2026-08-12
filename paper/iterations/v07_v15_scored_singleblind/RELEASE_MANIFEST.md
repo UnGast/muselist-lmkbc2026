@@ -24,17 +24,18 @@ in the local record and are intentionally not inferred.
 ## Final documents
 
 - `muselist_v15_lmkbc2026_paper.pdf` — 6 A4 pages, ACL single-blind layout,
-  SHA-256 `8ef2939a4df8c62ccbd2c3efea5a783f832eccf1f669544745fe4f3197f0fdee`
+  SHA-256 `5aa8839f8bcd588e365d1d6cc0a91d381b4ef550f731bed127545db5b28c284b`
 - `muselist_v15_lmkbc2026_supplement.pdf` — 12 A4 pages,
-  SHA-256 `ea145d63471246c6d431431858c6ad388667eb0de7059d0d1d5985db136ef137`
+  SHA-256 `a521252693ebe64edd3c29c382f45ae3a003153033320fa2a86e09dc39a46955`
 - `main.tex` — SHA-256
-  `9fe8f6ba7fe4d7de46ab8e7e4c7c4aff06a3bd04f06bb3c50d2b2bed026cd0a5`
+  `82f3f91eb943d9f31f63eb7b4cf58259b38c173e66bfec4b517a0e654e5f924c`
 - `supplement.tex` — SHA-256
-  `45abc32f5a45dd224cf8a6497cd5bdf9a8b226fd4042cf63ca1e398b4e15d0b3`
+  `b5dac6080ea9f7625307e3cc3db9e5d0e3b06d15174359f2b2893663ebc2e9a1`
 
-Adrian Zimmermann is the confirmed author and is listed as an independent
-researcher. Simon Razniewski remains a prospective co-author and is not listed
-without explicit authorship and affiliation confirmation.
+Adrian Zimmermann is the confirmed author and is affiliated with Technische
+Universität Dresden and ScaDS.AI Dresden/Leipzig. Simon Razniewski remains a
+prospective co-author and is not listed without explicit authorship and
+affiliation confirmation.
 
 ## Exact archived-response reconstruction
 
@@ -96,7 +97,8 @@ Fresh-workflow identities:
 - Intermediate snapshots are preserved under `versions/v00_from_v06/`,
   `versions/v01_scored_content/`, `versions/v02_critic_revised/`, and
   `versions/v03_semantic_lineage/`, with the dual-contract release preserved at
-  `versions/v04_dual_reproduction_contracts/`.
+  `versions/v04_dual_reproduction_contracts/` and the corrected institutional
+  affiliation at `versions/v05_tud_scadsai_affiliation/`.
 
 ## Public release
 
