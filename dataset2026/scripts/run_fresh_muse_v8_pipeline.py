@@ -105,12 +105,14 @@ def main() -> None:
         type=Path,
         help="Directory containing all v7 responses plus capacity_self_choice.responses.jsonl",
     )
+    parser.add_argument("--input", type=Path, help="Subject/relation input; defaults to the official split file")
+    parser.add_argument("--train", type=Path, help="Released-train demonstrations; defaults to the official train file")
     args = parser.parse_args()
 
     output_dir = args.output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
-    input_path = ROOT / "official_release_20260808" / ("val.jsonl" if args.split == "validation" else "test.jsonl")
-    train_path = ROOT / "official_release_20260808" / "train.jsonl"
+    input_path = args.input.resolve() if args.input else ROOT / "official_release_20260808" / ("val.jsonl" if args.split == "validation" else "test.jsonl")
+    train_path = args.train.resolve() if args.train else ROOT / "official_release_20260808" / "train.jsonl"
     archived = args.responses_dir.resolve() if args.responses_dir else None
 
     base_dir = output_dir / "base_v7"
@@ -119,6 +121,8 @@ def main() -> None:
         str(ROOT / "scripts" / "run_fresh_muse_v7_pipeline.py"),
         "--split", args.split,
         "--output-dir", str(base_dir),
+        "--input", str(input_path),
+        "--train", str(train_path),
     ]
     if archived:
         base_command.extend(["--responses-dir", str(archived)])

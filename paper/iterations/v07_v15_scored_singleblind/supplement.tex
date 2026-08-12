@@ -25,8 +25,9 @@ This supplement completely specifies the exact scored submission
 post-disambiguation August release: 477 train, 475 validation, and 475 test
 rows; validation/test capacity counts are 97/98.  Test objects remain private,
 but Codabench reports macro-F1 0.6663 for the exact ZIP identified below.  The
-system is an auditable chain: the reproducible v8 bundle, the train-frozen v9 stock
-replacement, v11--v13 award continuations, and the v15 dedicated-list gate.
+system is an auditable chain: the reproducible base bundle, the train-frozen
+stock replacement, two residual award passes, syntax consensus, and the
+dedicated-list gate.
 Archived packs and responses permit exact deterministic reconstruction through
 the submitted ZIP.  Rejected historical experiments are not inputs to this
 reconstruction and need not be reproduced.
@@ -596,7 +597,7 @@ inference.  The frozen validation transfer made 70 calls, changed six complete
 rows, and raised capacity F1 from 0.30241 to 0.30584.  Test has 67 eligible
 rows and ten replacements; its answers and score remain private.
 
-\section{V9 Stock Ticker-Surface Replacement}
+\section{Stock Ticker-Surface Replacement (checkpoint v9)}
 
 V9 replaces the entire v8 stock relation.  It makes one temperature-zero,
 4,096-token call per stock row.  Provider fallback is disabled.  The system
@@ -649,7 +650,7 @@ Test & \hash{c572cb89a68fbd815770783720083694cf564d16de9bc950cc9d1757decb3fa6} &
 \end{tabularx}
 \end{center}
 
-\section{V11--V12 Residual Award Ledgers}
+\section{Residual Award Ledgers (checkpoints v11--v12)}
 
 V11 starts from the complete v9 award candidates.  V12 repeats the same
 operation from the expanded v11 candidates.  Each split uses ten
@@ -694,7 +695,7 @@ Residual 2 & Test & \hash{10fbd52529ecb4a7afcad30266ecc6fc217f0afffb8bd99ac04d98
 \end{tabularx}
 \end{center}
 
-\section{V13 Three-Syntax Minimal Ledger Consensus}
+\section{Three-Syntax Minimal Ledger Consensus (checkpoint v13)}
 
 V13 makes three temperature-zero, 4,096-token calls per award row with minimal
 reasoning effort.  All variants share this system message:
@@ -750,10 +751,12 @@ Test & \hash{d56c1f5e4b4aa42d176fbea451f5d4925e425c47fb8ffd976b5378c7ef9f9f43} &
 \end{tabularx}
 \end{center}
 
-\section{V15 Dedicated-List Identity and Continuation}
+\section{Dedicated-List Identity and Continuation (checkpoint v15)}
 
-V15 adds no non-award calls.  Identity uses temperature 0, top-p 1, low
-reasoning effort, 768 tokens, and this exact prompt pair:
+V15 adds no non-award calls.  Identity uses temperature 0 with provider
+fallback disabled and this exact prompt pair.  The test call ceiling is 768
+tokens; validation uses 1,536 after the same frozen prompt was rerun to correct
+reasoning-budget exhaustion.  No top-p or reasoning-effort override is sent.
 
 \begin{verbatim}
 SYSTEM: Resolve the exact English Wikipedia article whose primary content
@@ -786,6 +789,18 @@ RAW WIKITABLE EXPORT FOR EXACT AWARD: {SubjectEntity}
 |-
 | 
 \end{verbatim}
+
+This is the initial deterministic traversal used for the scored validation
+checkpoint.  The scored test artifact uses the independently train-positive
+forward traversal.  Its system message adds ``Begin with the oldest remembered
+recipient and move forward chronologically,'' and its assistant prefix adds
+\code{ORDER: CHRONOLOGICAL (OLDEST TO NEWEST)} before the raw-table heading.
+That variant improved released-train award F1 to 0.5732859, was frozen, and was
+run on validation before test; its validation run was a no-op because Turing
+Award yielded 46 parsed names, below the unchanged 50-name gate.  Thus the gate
+and source-surface method are shared, but the two scored split artifacts do not
+use a byte-identical ledger prompt.  Both exact prompt packs are archived and
+the fresh driver pins the split-specific choice explicitly.
 
 The URL-shaped string is never dereferenced.  Slug parsing requires one JSON
 object and a conservative character grammar.  Ledger parsing accepts only
@@ -1032,11 +1047,69 @@ validation macro-F1: 0.6675598617305407
 Codabench test macro-F1 for this ZIP: 0.6663
 \end{verbatim}
 
+\section{Fresh-Call Procedural Replication}
+
+The independent fresh-call contract is invoked from the repository root with:
+
+\begin{verbatim}
+export LMKBC_API_BASE=https://openrouter.ai/api/v1
+export LMKBC_API_KEY=...
+bash paper/iterations/v07_v15_scored_singleblind/run_fresh_v15.sh
+\end{verbatim}
+
+The command requires explicit model-call confirmation inside its driver and
+runs both validation and test from one pre-inference configuration.  In an
+audited preprocessing step, it reads each official split and writes a
+subject--relation-only projection whose object lists are empty.  Only that
+projection is passed to pack construction and inference; the evaluator reads
+the official validation file after prediction.  This is projection-based label
+exclusion, not operating-system process isolation.  Released-train labels
+remain available solely for the frozen demonstrations and policy provenance
+described above.
+
+The driver executes the complete base system with new calls, replaces stock,
+then generates residual pass 1 from the new stock parent and residual pass 2
+from the new first-pass parent.  The three syntax prompts are independently
+generated and unioned with the new second-pass parent.  Dedicated-list identity
+calls are new; only their newly returned valid slugs can create table calls.
+Thus no archived downstream answer or prompt prefix enters fresh mode.
+
+\code{fresh_v15_config.json} pins model, temperatures, top-p and reasoning
+settings, token ceilings, retry policy, and the two train-selected gates.  The
+driver hashes that template together with the endpoint, inputs, train file,
+dependency lock, full base-runner/exporter/parser/evaluator toolchain, and
+Python identity before either split begins; it rechecks the toolchain before
+each split.  Each stage report records parent prediction, pack,
+response, exporter/parser, and output hashes; request counts, attempts, errors,
+blank outputs, summed latency, returned provider/model identifiers, and usage
+or cost fields are retained when the provider supplies them.  Credentials are
+never written.  For downstream stages, both partial and merged-response resume
+require the same saved pack hash.  A completed base stage is resumable only
+under the same frozen configuration; an interrupted incomplete base stage is
+rerun.
+
+The historical topology comprised 1,017 logical calls on validation and 1,011
+on test when including the superseded base stock calls; retries may increase
+API attempts.  The command emits this spend notice before inference.  A fast
+contract test plus a complete archived-response regression is available as:
+
+\begin{verbatim}
+bash paper/iterations/v07_v15_scored_singleblind/test_fresh_v15.sh
+\end{verbatim}
+
+Five focused tests cover label projection, parent-sensitive versus independent
+prompt generation, conditional list calls, executable policy settings, and
+changed-pack resume rejection.  The full regression additionally
+requires regenerated prompt hashes to match each archived response before it
+reproduces the validation/test prediction hashes and scored test ZIP.  It does
+not turn a fresh provider rerun into an exact reproduction:
+new responses, output hashes, validation score, and test ZIP may differ.
+
 \section{Artifact Map and Audit Checklist}
 
 The immutable
-\href{https://github.com/UnGast/muselist-lmkbc2026/tree/v1.0.1}{public release
-v1.0.1} contains the reproduction root
+\href{https://github.com/UnGast/muselist-lmkbc2026/tree/v1.0.2}{public release
+v1.0.2} contains the reproduction root
 \path{dataset2026/reproduction/muse_glimmer30b_august_v8/}.  Its
 \code{method.json} is the compact machine-readable ancestor method; its
 \code{archived/validation} and \code{archived/test} directories contain every
@@ -1046,5 +1119,7 @@ aggregation, numeric rules, parent order, v9/v11/v12/v13/v15 row coverage, the
 50-name fallback gate, exact schema/order, every complete-system checkpoint,
 and the final prediction and ZIP hashes.  It fails closed on any mismatch.
 Passing all checks reproduces the scored v15 ZIP (Codabench macro-F1 0.6663).
+The same release contains the pinned fresh-call configuration, driver, and
+contract tests; fresh mode reports rather than asserts newly generated hashes.
 
 \end{document}

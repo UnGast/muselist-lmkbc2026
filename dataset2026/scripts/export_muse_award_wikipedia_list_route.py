@@ -11,7 +11,7 @@ def slug(raw):
  except:return ''
  return v if re.fullmatch(r"[A-Za-z0-9_()%.,'\-]+",v) and not re.search(r'unknown|placeholder|example|\.\.\.',v,re.I) else ''
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--input',type=Path);ap.add_argument('--slug-responses',type=Path);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--limit',type=int,default=10);ap.add_argument('--samples',type=int,default=1);ap.add_argument('--temperature',type=float,default=0.0);ap.add_argument('--reverse',action='store_true');a=ap.parse_args();out=[]
+ ap=argparse.ArgumentParser();ap.add_argument('--input',type=Path);ap.add_argument('--slug-responses',type=Path);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--limit',type=int,default=10);ap.add_argument('--samples',type=int,default=1);ap.add_argument('--temperature',type=float,default=0.0);ap.add_argument('--reverse',action='store_true');ap.add_argument('--scored-original',action='store_true',help='Reproduce the exact scored-original validation ledger prompt.');a=ap.parse_args();out=[]
  if a.input:
   rows=[r for r in read_jsonl(a.input) if r.get('Relation')=='awardWonBy'][:a.limit or None]
   for i,r in enumerate(rows,1):
@@ -21,12 +21,18 @@ def main():
   for r in read_jsonl(a.slug_responses):
    v=slug(raw_content(r));s=str(r['SubjectEntity'])
    if not v:continue
-   direction='REVERSE CHRONOLOGICAL (NEWEST TO OLDEST)' if a.reverse else 'CHRONOLOGICAL (OLDEST TO NEWEST)';prefix=f'SOURCE: https://en.wikipedia.org/wiki/{v}\nRAW WIKITABLE EXPORT FOR EXACT AWARD: {s}\nORDER: {direction}\n|-\n| year || recipient\n|-\n| '
-   system=('Continue the unfinished raw-wikitable recipient roll from internal pretrained memory of the identified list article. '
-           + ('Begin with the newest specifically remembered edition and work backward. ' if a.reverse else 'Begin with the oldest specifically remembered edition and work forward. ')
-           + 'Emit rows only as `year || direct recipient`, one recipient per row. Continue as many specifically remembered rows as possible. Exclude nominees, teams unless directly awarded, related awards, prose, headings, guesses, browsing, and tools.');m=[{'role':'system','content':system},{'role':'user','content':'Continue only table rows.'},{'role':'assistant','content':prefix}]
+   if a.scored_original:
+    if a.reverse: raise SystemExit('--scored-original cannot be combined with --reverse')
+    prefix=f'SOURCE: https://en.wikipedia.org/wiki/{v}\nRAW WIKITABLE EXPORT FOR EXACT AWARD: {s}\n|-\n| year || recipient\n|-\n| '
+    system='Continue the unfinished raw-wikitable recipient roll from internal pretrained memory of the identified list article. Emit chronological rows only as `year || direct recipient`, one recipient per row. Continue as many specifically remembered rows as possible. Exclude nominees, teams unless directly awarded, related awards, prose, headings, guesses, browsing, and tools.'
+   else:
+    direction='REVERSE CHRONOLOGICAL (NEWEST TO OLDEST)' if a.reverse else 'CHRONOLOGICAL (OLDEST TO NEWEST)';prefix=f'SOURCE: https://en.wikipedia.org/wiki/{v}\nRAW WIKITABLE EXPORT FOR EXACT AWARD: {s}\nORDER: {direction}\n|-\n| year || recipient\n|-\n| '
+    system=('Continue the unfinished raw-wikitable recipient roll from internal pretrained memory of the identified list article. '
+            + ('Begin with the newest specifically remembered edition and work backward. ' if a.reverse else 'Begin with the oldest specifically remembered edition and work forward. ')
+            + 'Emit rows only as `year || direct recipient`, one recipient per row. Continue as many specifically remembered rows as possible. Exclude nominees, teams unless directly awarded, related awards, prose, headings, guesses, browsing, and tools.')
+   m=[{'role':'system','content':system},{'role':'user','content':'Continue only table rows.'},{'role':'assistant','content':prefix}]
    for sample in range(a.samples):
-    tag='reverse' if a.reverse else 'forward';out.append({'request_id':r['request_id'].replace('slug',f'ledger-{tag}-s{sample+1}'),'row_index':r['row_index'],'sample_index':sample,'SubjectEntity':s,'Relation':'awardWonBy','variant':f'wikipedia_list_ledger_{tag}','list_article_slug':v,'assistant_prefill':prefix,'model':MODEL,'temperature':a.temperature,'max_tokens':8192,'prompt_sha256':hashlib.sha256(json.dumps(m,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),'messages':m})
+    tag='reverse' if a.reverse else 'forward';request_tag=f'ledger-s{sample+1}' if a.scored_original else f'ledger-{tag}-s{sample+1}';out.append({'request_id':r['request_id'].replace('slug',request_tag),'row_index':r['row_index'],'sample_index':sample,'SubjectEntity':s,'Relation':'awardWonBy','variant':'wikipedia_list_ledger' if a.scored_original else f'wikipedia_list_ledger_{tag}','list_article_slug':v,'assistant_prefill':prefix,'model':MODEL,'temperature':a.temperature,'max_tokens':8192,'prompt_sha256':hashlib.sha256(json.dumps(m,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),'messages':m})
  else:raise SystemExit('provide --input or --slug-responses')
  a.output.parent.mkdir(parents=True,exist_ok=True);write_jsonl(a.output,out);print(json.dumps({'requests':len(out)},indent=2))
 if __name__=='__main__':main()

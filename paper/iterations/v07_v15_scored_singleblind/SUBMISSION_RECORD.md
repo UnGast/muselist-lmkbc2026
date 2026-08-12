@@ -9,7 +9,7 @@
 - Validation macro-F1 from the official evaluator: `0.6675598617305407`
 - Validation-prediction SHA-256: `24154b08a29a93c9e2a25fcffa67f52b73878d59bff2963a64e6bd5a1141eff5`
 - Public reproducibility release:
-  <https://github.com/UnGast/muselist-lmkbc2026/tree/v1.0.1>
+  <https://github.com/UnGast/muselist-lmkbc2026/tree/v1.0.2>
 
 The Codabench submission identifier, submission timestamp, and leaderboard
 rank were not available in the local workspace at paper-build time. They may

@@ -38,7 +38,8 @@ scores \textbf{0.6663} hidden-test macro-F1 on Codabench, within 0.0013 of
 validation.  We
 archive every prompt and response added after the reproducible base bundle and
 provide byte-exact offline reconstruction from archived responses through the
-submitted ZIP.
+submitted ZIP.  A separate one-command fresh-call workflow regenerates every
+dependent prompt from outputs produced earlier in that same run.
 \end{abstract}
 
 \section{Introduction}
@@ -88,7 +89,8 @@ open-weight 32B limit, with explicit relation-specific policies; (ii) a
 source-surface method for eliciting high-cardinality closed-book knowledge
 without fetching the named source; and (iii) a byte-exact artifact package that
 binds archived model responses, deterministic transformations, evaluator
-results, and the scored submission.
+results, and the scored submission.  The release separately supports exact
+archived reconstruction and fresh-call procedural replication.
 
 \section{Related Work}
 
@@ -280,8 +282,10 @@ Every proposed component first faces a released-train gate with target rows
 excluded from demonstrations where relevant.  We freeze prompt, sampling,
 parser, thresholds, row predicate, and parent before target-split calls.  The
 complete validation candidate is retained only as a checkpoint; no row is
-reverted after seeing gold.  Test generation applies the same split-independent
-operation to all corresponding unlabeled rows.
+reverted after seeing gold.  The submitted test artifact uses an independently
+train-positive forward table traversal frozen before validation; that run was
+a no-op (46 names, below the 50-name gate).  The scored splits thus share the
+train-selected gate but use two disclosed chronological prompt variants.
 
 Validation is nevertheless a repeatedly observed development split: complete
 checkpoint scores informed which train-frozen stages were carried forward.
@@ -296,9 +300,10 @@ replacement is worse on train.  We therefore classify it as a diagnostic, not
 the submitted candidate.  Promotion does not follow raw validation score alone.
 
 The final dedicated-list addition makes 15 validation calls (10 identity, 5 ledger) and
-11 test calls (10 identity, 1 ledger) beyond the multi-syntax parent.  All use temperature 0,
-top-p 1, low reasoning effort, disabled provider fallback, 768 identity
-tokens, and 8192 ledger tokens.  The complete lineage also includes the base
+11 test calls (10 identity, 1 ledger) beyond the multi-syntax parent.  These
+calls use temperature 0, disabled provider fallback, 768 identity tokens on
+test (1536 on validation after its frozen budget correction), and 8192 ledger
+tokens; they send no top-p or reasoning-effort override.  The complete lineage also includes the base
 archive, 100 stock calls, 10+10 residual-ledger calls, and 30 three-syntax
 ledger calls per split.  Exact pack and response hashes are in the supplement.
 
@@ -413,7 +418,8 @@ of the complete frozen system.
 
 \section{Reproducibility}
 
-The release targets one strong guarantee.  From archived responses, one
+The release exposes two distinct contracts.  For exact reconstruction from
+archived responses, one
 script rebuilds v8 from raw model calls, replays every v9--v15 parser and
 frozen transformation, evaluates validation with the official evaluator, and
 rebuilds the deterministic test ZIP.  It reproduces validation prediction SHA-256
@@ -422,12 +428,18 @@ rebuilds the deterministic test ZIP.  It reproduces validation prediction SHA-25
 \texttt{ce1364c8...291c61}.  The script asserts all three values, and each
 complete-system checkpoint from v8 through v15 is independently hash-checked.
 
+Fresh calls use a second command.  Before either split it freezes one
+configuration and creates subject--relation-only inputs.  Each dependent prompt
+is rebuilt from same-run predictions, and stage reports bind inputs to outputs.
+Because the hosted endpoint is mutable, this workflow reports new identities
+rather than asserting the historical bytes or score.
+
 The supplement provides verbatim prompts, call parameters, parsers, threshold
 provenance, complete artifact hashes, and worked success and fallback traces.
 Rejected historical experiments are not required for reproduction.  The
 public release is archived at
-\url{https://github.com/UnGast/muselist-lmkbc2026/tree/v1.0.1}; the immutable
-\texttt{v1.0.1} tag binds the paper, code, inputs, responses, and replay files.
+\url{https://github.com/UnGast/muselist-lmkbc2026/tree/v1.0.2}; the immutable
+\texttt{v1.0.2} tag binds the paper, code, inputs, responses, and both workflows.
 
 \section{Limitations}
 
@@ -464,11 +476,16 @@ the relation, and train-frozen observable gates can keep such continuations
 from replacing stronger parent rows indiscriminately.  Ticker-prefix recall,
 residual ledgers, syntax consensus, and dedicated-list continuation form the
 final adaptively observed development lineage, while a higher validation-only
-capacity diagnostic is rejected.  The exact submitted bytes remain auditable,
-and their public test score closely tracks the adaptively observed validation
-score.
+capacity diagnostic is rejected.  The exact submitted bytes remain auditable.
+The public test score is close to the adaptively observed validation score,
+although the disclosed ledger-prompt variant difference prevents interpreting
+that agreement as a controlled same-prompt transfer.
 
 \begingroup
+\makeatletter
+\let\muselistthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\muselistthebibliography{#1}\fontsize{6}{6.3}\selectfont}
+\makeatother
 \scriptsize
 \setlength{\bibsep}{0pt}
 \balance

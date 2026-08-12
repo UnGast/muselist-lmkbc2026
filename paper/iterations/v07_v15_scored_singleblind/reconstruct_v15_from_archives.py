@@ -149,7 +149,7 @@ def apply_residual(base: list[dict], path: Path) -> list[dict]:
     return output
 
 
-def apply_minimal_consensus(base: list[dict], path: Path) -> list[dict]:
+def apply_minimal_consensus(base: list[dict], path: Path, min_support: int = 2) -> list[dict]:
     samples: dict[str, dict[str, list[str]]] = defaultdict(dict)
     for row in read_jsonl(path):
         subject = str(row["SubjectEntity"])
@@ -166,7 +166,7 @@ def apply_minimal_consensus(base: list[dict], path: Path) -> list[dict]:
             output.append(row)
             continue
         by_syntax = samples[str(row["SubjectEntity"])]
-        agreed = aggregate_samples("awardWonBy", [by_syntax[k] for k in sorted(by_syntax)], min_count=2)
+        agreed = aggregate_samples("awardWonBy", [by_syntax[k] for k in sorted(by_syntax)], min_count=min_support)
         output.append({**row, "ObjectEntities": union_values(canonical_objects(row), agreed)})
     return output
 
@@ -194,7 +194,13 @@ def parse_wikilist_response(row: dict) -> list[str]:
     return output
 
 
-def apply_v15(base: list[dict], slug_path: Path, ledger_path: Path) -> list[dict]:
+def apply_v15(
+    base: list[dict],
+    slug_path: Path,
+    ledger_path: Path,
+    slug_prefix: str = "List_of_",
+    min_unique_recipients: int = 50,
+) -> list[dict]:
     slugs = {}
     for row in read_jsonl(slug_path):
         subject = str(row["SubjectEntity"])
@@ -217,7 +223,7 @@ def apply_v15(base: list[dict], slug_path: Path, ledger_path: Path) -> list[dict
             continue
         subject = str(row["SubjectEntity"])
         alternate = ledgers.get(subject, [])
-        qualifies = slugs[subject].startswith("List_of_") and len(set(alternate)) >= 50
+        qualifies = slugs[subject].startswith(slug_prefix) and len(set(alternate)) >= min_unique_recipients
         output.append({**row, "ObjectEntities": alternate if qualifies else canonical_objects(row)})
     return output
 

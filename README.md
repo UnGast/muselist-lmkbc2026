@@ -4,7 +4,7 @@ This repository is the reproducibility package for Adrian Zimmermann's
 single-blind system paper, *MuseList: Source-Surface Continuation for
 Closed-Book Knowledge Base Construction at the AKBC Shared Task 2026*.
 
-Latest scored-paper release: `v1.0.1` (`v1.0.0` remains immutable).
+Latest scored-paper release: `v1.0.2` (earlier tags remain immutable).
 
 The exact submitted ZIP scored **0.6663 macro-F1** on Codabench. Its SHA-256
 is `ce1364c80aaa53ca8523edf588a4f3fc39b15743348af86692d2a7675f291c61`.
@@ -33,6 +33,25 @@ No network or model call is made during reconstruction after the pinned Python
 packages have been installed. The paper supplement contains verbatim prompts,
 provider parameters, parser rules, threshold provenance, and worked traces.
 
+## Fresh-call procedural replication
+
+To rebuild the complete procedure with new hosted-model calls, set an
+OpenAI-compatible endpoint and credential, then run:
+
+```bash
+export LMKBC_API_BASE=https://openrouter.ai/api/v1
+export LMKBC_API_KEY=...
+bash paper/iterations/v07_v15_scored_singleblind/run_fresh_v15.sh
+```
+
+The driver requires explicit confirmation, freezes one configuration before
+validation and test, supplies inference only subject/relation projections,
+regenerates dependent prompts from same-run parents, and records per-stage
+hashes, provider metadata, usage, and cost when returned. Because the hosted
+endpoint is mutable, fresh calls provide procedural—not byte-exact—replication.
+The companion `test_fresh_v15.sh` suite makes no external calls and reproduces
+the historical prediction and ZIP hashes through the dynamic driver.
+
 ## Layout
 
 - `paper/iterations/v07_v15_scored_singleblind/`: paper, supplement, replay
@@ -45,9 +64,8 @@ provider parameters, parser rules, threshold provenance, and worked traces.
 - `dataset2026/official_release_20260808/`: the post-disambiguation August task
   release used by the scored system.
 
-The hosted endpoint itself was mutable. Therefore the strong guarantee is
-byte-exact reconstruction from archived raw responses—not identical output from
-a fresh provider rerun.
+The hosted endpoint itself was mutable. Therefore identical historical bytes
+are guaranteed only by the archived-response contract.
 
 ## License and attribution
 

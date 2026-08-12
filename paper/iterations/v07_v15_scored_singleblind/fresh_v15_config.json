@@ -1,0 +1,29 @@
+{
+  "contract": "fresh-call procedural replication",
+  "model": "meta/muse-glimmer-30b",
+  "provider_fallbacks_disabled": true,
+  "retry_policy": {
+    "timeout_sec": 360,
+    "retries": 2,
+    "retry_sleep_sec": 4,
+    "coverage_retry_passes": 1
+  },
+  "policy": {
+    "syntax_support": 2,
+    "list_slug_prefix": "List_of_",
+    "list_min_unique_recipients": 50
+  },
+  "list_table_prompt_variant": {
+    "validation": "scored_original",
+    "test": "forward"
+  },
+  "stage_settings": {
+    "stock": {"temperature": 0.0, "top_p": null, "reasoning_effort": null, "max_tokens": 4096, "workers": 8},
+    "residual_1": {"temperature": 0.0, "top_p": 1.0, "reasoning_effort": null, "max_tokens": 4096, "workers": 5},
+    "residual_2": {"temperature": 0.0, "top_p": 1.0, "reasoning_effort": null, "max_tokens": 4096, "workers": 5},
+    "syntax": {"temperature": 0.0, "top_p": 1.0, "reasoning_effort": "minimal", "max_tokens": 4096, "workers": 6},
+    "list_identity_validation": {"temperature": 0.0, "top_p": null, "reasoning_effort": null, "max_tokens": 1536, "workers": 5},
+    "list_identity_test": {"temperature": 0.0, "top_p": null, "reasoning_effort": null, "max_tokens": 768, "workers": 5},
+    "list_table": {"temperature": 0.0, "top_p": null, "reasoning_effort": null, "max_tokens": 8192, "workers": 3}
+  }
+}

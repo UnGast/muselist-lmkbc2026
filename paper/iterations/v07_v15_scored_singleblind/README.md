@@ -21,7 +21,7 @@ tectonic -X compile --keep-logs --keep-intermediates main.tex
 tectonic -X compile --keep-logs --keep-intermediates supplement.tex
 ```
 
-The system artifacts are reconstructed and scored with:
+The exact scored artifacts are reconstructed from archived responses with:
 
 ```bash
 bash reproduce_full_v15.sh
@@ -35,6 +35,21 @@ needed. Exact reproducibility begins from the archived raw model responses;
 the supplement separately documents all original model-call payloads and
 provider settings.
 
+The complete method can also be replicated with newly executed model calls:
+
+~~~bash
+export LMKBC_API_BASE=https://openrouter.ai/api/v1
+export LMKBC_API_KEY=...
+bash run_fresh_v15.sh
+~~~
+
+Fresh mode uses fresh_v15_config.json, freezes one configuration before both
+splits, exposes only subject/relation projections to inference, regenerates
+dependent prompts from same-run parent predictions, and writes per-stage DAG
+and provider accounting. It does not assert the historical score or hashes.
+Run the test_fresh_v15.sh script for the fast dependency tests and complete
+archived-response regression of the fresh driver.
+
 The exact submitted ZIP is:
 
 `dataset2026/runs/candidate_muse_v15_award_substantial_list_test/submission.zip`
@@ -44,4 +59,4 @@ with SHA-256
 
 The sanitized public-release tree is staged at
 `release/muselist-lmkbc2026/` and published at
-<https://github.com/UnGast/muselist-lmkbc2026/tree/v1.0.1>.
+<https://github.com/UnGast/muselist-lmkbc2026/tree/v1.0.2>.

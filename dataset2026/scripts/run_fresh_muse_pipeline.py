@@ -212,10 +212,12 @@ def main() -> None:
     parser.add_argument("--split", choices=["validation", "test"], required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--responses-dir", type=Path, help="Reconstruct from archived canonical responses")
+    parser.add_argument("--input", type=Path, help="Subject/relation input; defaults to the official split file")
+    parser.add_argument("--train", type=Path, help="Released-train demonstrations; defaults to the official train file")
     args = parser.parse_args()
 
-    input_path = ROOT / "official_release_20260808" / ("val.jsonl" if args.split == "validation" else "test.jsonl")
-    train_path = ROOT / "official_release_20260808" / "train.jsonl"
+    input_path = args.input.resolve() if args.input else ROOT / "official_release_20260808" / ("val.jsonl" if args.split == "validation" else "test.jsonl")
+    train_path = args.train.resolve() if args.train else ROOT / "official_release_20260808" / "train.jsonl"
     output_dir = args.output_dir.resolve()
     pack_dir = output_dir / "packs"
     response_dir = output_dir / "responses"

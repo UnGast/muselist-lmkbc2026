@@ -82,7 +82,7 @@ def endpoint_request(
     timeout: int,
     extra_headers: dict[str, str],
     extra_body: dict[str, Any],
-) -> tuple[str, str, Any]:
+) -> tuple[str, str, Any, dict[str, Any]]:
     payload = {
         "model": model,
         "messages": messages,
@@ -116,10 +116,18 @@ def endpoint_request(
     message = choice["message"]
     content = message.get("content")
     reasoning = message.get("reasoning", message.get("reasoning_content", ""))
+    metadata = {
+        "response_id": body.get("id"),
+        "response_model": body.get("model"),
+        "provider": body.get("provider"),
+        "usage": body.get("usage"),
+        "created": body.get("created"),
+    }
     return (
         content if isinstance(content, str) else "",
         reasoning if isinstance(reasoning, str) else "",
         choice.get("logprobs"),
+        {key: value for key, value in metadata.items() if value is not None},
     )
 
 
@@ -136,11 +144,11 @@ def run_with_retries(
     retry_sleep: float,
     extra_headers: dict[str, str],
     extra_body: dict[str, Any],
-) -> tuple[str, str, Any, int]:
+) -> tuple[str, str, Any, dict[str, Any], int]:
     last_error = ""
     for attempt in range(1, retries + 2):
         try:
-            raw, reasoning, logprobs = endpoint_request(
+            raw, reasoning, logprobs, provider_metadata = endpoint_request(
                 base_url,
                 api_key,
                 model,
@@ -151,7 +159,7 @@ def run_with_retries(
                 extra_headers,
                 extra_body,
             )
-            return raw, reasoning, logprobs, attempt
+            return raw, reasoning, logprobs, provider_metadata, attempt
         except urllib.error.HTTPError as exc:
             last_error = f"HTTP {exc.code}: {exc.read().decode('utf-8', errors='replace')}"
         except Exception as exc:  # noqa: BLE001
@@ -290,7 +298,7 @@ def main() -> None:
         started = time.time()
         error = ""
         try:
-            raw, reasoning, logprobs, attempts = run_with_retries(
+            raw, reasoning, logprobs, provider_metadata, attempts = run_with_retries(
                 base_url=base_url,
                 api_key=api_key,
                 model=str(model),
@@ -309,6 +317,7 @@ def main() -> None:
             raw = ""
             reasoning = ""
             logprobs = None
+            provider_metadata = {}
             attempts = args.retries + 1
             error = str(exc)
         elapsed = time.time() - started
@@ -334,6 +343,8 @@ def main() -> None:
             row["reasoning"] = reasoning
         if logprobs is not None:
             row["logprobs"] = logprobs
+        if provider_metadata:
+            row["provider_metadata"] = provider_metadata
         return row, elapsed, attempts, error
 
     mode = "a" if args.resume else "w"
