@@ -4,7 +4,7 @@ This repository is the reproducibility package for Adrian Zimmermann's
 single-blind system paper, *MuseList: Source-Surface Continuation for
 Closed-Book Knowledge Base Construction at the AKBC Shared Task 2026*.
 
-Immutable scored-paper release: `v1.0.0`.
+Latest scored-paper release: `v1.0.1` (`v1.0.0` remains immutable).
 
 The exact submitted ZIP scored **0.6663 macro-F1** on Codabench. Its SHA-256
 is `ce1364c80aaa53ca8523edf588a4f3fc39b15743348af86692d2a7675f291c61`.

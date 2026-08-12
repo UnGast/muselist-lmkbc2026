@@ -32,11 +32,11 @@ then continues a typed chronological table.  A train-frozen,
 target-label-independent substantial-output gate accepts only
 \texttt{List\_of\_} surfaces yielding at least 50 unique
 recipients.  On the official 475-row August validation split, the complete
-system reaches 0.66756 row-macro F1, improving its frozen v8 ancestor by
-0.00227 and its immediate v13 parent by 0.00021.  The exact submitted ZIP
+system reaches 0.66756 row-macro F1, improving its frozen six-relation base by
+0.00227 and its immediate multi-syntax parent by 0.00021.  The exact submitted ZIP
 scores \textbf{0.6663} hidden-test macro-F1 on Codabench, within 0.0013 of
 validation.  We
-archive every prompt and response added after the reproducible v8 bundle and
+archive every prompt and response added after the reproducible base bundle and
 provide byte-exact offline reconstruction from archived responses through the
 submitted ZIP.
 \end{abstract}
@@ -80,7 +80,7 @@ scores.  The
 final candidate improves validation macro-F1 from 0.66529 to 0.66756 and
 scores 0.6663 on hidden test.  The close validation--test agreement is the
 strongest evidence that the complete frozen pipeline transfers; the final
-v15 step alone changes only one validation row and is not evidence of a broad
+dedicated-list step alone changes only one validation row and is not evidence of a broad
 effect.
 
 Our contributions are: (i) a single-model system designed to satisfy the
@@ -150,7 +150,7 @@ replacement, and packaging do not add neural parameters.
 
 \subsection{Common inference and parsing}
 
-The v8 ancestor provides the complete base for all six relations.  Direct
+The reproducible base system provides complete predictions for all six relations.  Direct
 prompts contain the subject, a frozen task-oriented relation instruction, natural-language
 question, demonstrations, and a JSON contract.  Stock, borders, and capacity
 use the first five relation rows in released-file order; area and death city
@@ -210,7 +210,7 @@ maximum-spectator value plus a counter-anchor call that treats the first value
 as untrusted.  A constrained choice call is made only when the direct response
 contains a distinct post-question numeric alternative; exactly one listed
 choice replaces the prior set, while invalid or empty choice output preserves
-it.  These policies are inherited byte-for-byte from v8.
+it.  These policies are inherited byte-for-byte from the base bundle.
 
 \begin{table*}[t]
 \centering
@@ -220,12 +220,12 @@ it.  These policies are inherited byte-for-byte from v8.
 \toprule
 Relation & Generated surface & Frozen deterministic policy & Test calls/row & Origin \\
 \midrule
-Award & Recall, year, era, residual and syntax ledgers; list identity + table & Support 2 for recall/syntax; union typed ledgers; replace a whole row only for \texttt{List\_of\_} and $n\geq50$; otherwise preserve parent & 18 + cond. 1 & \shortstack[l]{v15/\\train} \\
-Stock & Exchange-qualified ticker/code & Decode to canonical exchange; replace every stock row; parsed output may be empty & 1 & \shortstack[l]{v9/\\train} \\
-Borders & Direct land-border set & Normalize/deduplicate; allow empty; no symmetry propagation & 1 & \shortstack[l]{v8/\\train} \\
-Area & Direct surface-area number & Parse/normalize one number; allow empty & 1 & \shortstack[l]{v8/\\train} \\
-Capacity & Direct value, counter-anchor, eligible two-number choice & Numeric union, then strict single-choice replacement; preserve prior set on invalid choice & 2 + cond. 1 & \shortstack[l]{v8/\\train} \\
-Death city & Direct city or abstention & Normalize one locality conservatively; allow empty & 1 & \shortstack[l]{v8/\\train} \\
+Award & Recall, year, era, residual and syntax ledgers; list identity + table & Support 2 for recall/syntax; union typed ledgers; replace a whole row only for \texttt{List\_of\_} and $n\geq50$; otherwise preserve parent & 18 + cond. 1 & \shortstack[l]{list/\\train} \\
+Stock & Exchange-qualified ticker/code & Decode to canonical exchange; replace every stock row; parsed output may be empty & 1 & \shortstack[l]{ticker/\\train} \\
+Borders & Direct land-border set & Normalize/deduplicate; allow empty; no symmetry propagation & 1 & \shortstack[l]{base/\\train} \\
+Area & Direct surface-area number & Parse/normalize one number; allow empty & 1 & \shortstack[l]{base/\\train} \\
+Capacity & Direct value, counter-anchor, eligible two-number choice & Numeric union, then strict single-choice replacement; preserve prior set on invalid choice & 2 + cond. 1 & \shortstack[l]{base/\\train} \\
+Death city & Direct city or abstention & Normalize one locality conservatively; allow empty & 1 & \shortstack[l]{base/\\train} \\
 \bottomrule
 \end{tabular}
 \caption{Final relation policy matrix.  Every neural call uses the same Muse
@@ -235,7 +235,7 @@ model; the supplement provides verbatim prompts, parameters, and traces.}
 
 \subsection{Ticker and residual-ledger surfaces}
 
-V9 replaces the stock relation with one temperature-zero call per row.  The
+The stock replacement uses one temperature-zero call per row.  The
 model internally reconstructs one primary quoted ticker with exchange prefix
 or suffix, decodes that code, and emits the canonical exchange name.  The
 policy replaces all stock rows; there is no favorable-row union.  On released
@@ -245,19 +245,19 @@ task definition, which permits multiple listings and depositary receipts; it
 is preserved because it generated the submitted artifact and is a known recall
 limitation.
 
-Awards retain v8's four recall frames (support two), three recipient--year
-frames, and five disjoint temporal frames.  V11 then preloads the assistant
+Awards retain the base system's four recall frames (support two), three recipient--year
+frames, and five disjoint temporal frames.  The first residual pass then preloads the assistant
 with the complete current recipient ledger and one empty bullet.  Only newly
-continued bullets are parsed and unioned.  V12 repeats the operation from the
-larger v11 ledger.  This is residual completion: the prompt makes already
-recalled names visible so the model can continue rather than restart.  V13
+continued bullets are parsed and unioned.  A second pass repeats the operation from the
+larger first-pass ledger.  This is residual completion: the prompt makes already
+recalled names visible so the model can continue rather than restart.  The consensus stage
 adds wikitext, TSV, and JSON ledger forms with minimal reasoning effort and
 retains only names emitted by at least two forms.  Each union and support
 threshold is selected on all ten released-train awards before validation.
 
 \subsection{Dedicated-list continuation}
 
-V15 uses a two-stage source-surface operation.  The \emph{identity} call sees
+The final dedicated-list stage uses a two-stage source-surface operation.  The \emph{identity} call sees
 only the exact award and asks for the precise English Wikipedia article slug
 whose primary content is a chronological recipient list.  It must return JSON
 and is instructed to use null rather than guess.  It does not name recipients.
@@ -266,7 +266,7 @@ table prefix and emits rows as \texttt{year || direct recipient}.  The
 URL-shaped prefix is never opened; it is a source-form cue to the model's
 internal memory.
 
-After strict parsing and normalized deduplication, the entire v13 award row is
+After strict parsing and normalized deduplication, the entire multi-syntax parent row is
 replaced iff (1) the slug begins \texttt{List\_of\_} and (2) at least 50 unique
 recipients remain.  Otherwise the complete parent row is preserved.  Both
 conditions are target-label-independent after train-side selection.  The
@@ -289,17 +289,16 @@ We therefore report validation as adaptive development evidence, not as an
 untouched generalization estimate.  Test labels remained hidden; after the
 pipeline and ZIP were frozen, Codabench returned only the submitted test score.
 
-This rule matters for v14.  A deterministic capacity ranker reaches 0.66805
-validation macro-F1, above v15, but its closest reconstruction on the active
+This rule matters for a rejected capacity-ranker diagnostic.  It reaches 0.66805
+validation macro-F1, above the submitted system, but its closest reconstruction on the active
 train component selects only a score-neutral empty fallback; wholesale
 replacement is worse on train.  We therefore classify it as a diagnostic, not
-the submitted candidate.  Raw validation score alone is not the promotion
-criterion.
+the submitted candidate.  Promotion does not follow raw validation score alone.
 
-The final v15 addition makes 15 validation calls (10 identity, 5 ledger) and
-11 test calls (10 identity, 1 ledger) beyond v13.  All use temperature 0,
+The final dedicated-list addition makes 15 validation calls (10 identity, 5 ledger) and
+11 test calls (10 identity, 1 ledger) beyond the multi-syntax parent.  All use temperature 0,
 top-p 1, low reasoning effort, disabled provider fallback, 768 identity
-tokens, and 8192 ledger tokens.  The complete lineage also includes the v8
+tokens, and 8192 ledger tokens.  The complete lineage also includes the base
 archive, 100 stock calls, 10+10 residual-ledger calls, and 30 three-syntax
 ledger calls per split.  Exact pack and response hashes are in the supplement.
 
@@ -323,7 +322,7 @@ Death locality & 100 & .210 & .8300 & .6000 & .5500 \\
 All rows & 475 & .313 & .7839 & .6855 & .6676 \\
 \bottomrule
 \end{tabular}
-\caption{Official August validation results for v15 versus the organizers'
+\caption{Official August validation results for the submitted system versus the organizers'
 Qwen3.5-9B baseline \citep{lmkbcdataset2026}.  The last row is the evaluator's
 row-level macro average.}
 \label{tab:main}
@@ -347,18 +346,19 @@ v15 list gate & .2421 & .8040 & .667560 & one row \\
 v14 diagnostic & .2319 & .8040 & .668047 & rejected \\
 \bottomrule
 \end{tabular}
-\caption{Complete-system validation checkpoints.  V10 is omitted because v11
-branches directly from v9.  V14 scores higher but fails the promotion rule.}
+\caption{Complete-system validation checkpoints.  Internal IDs are retained
+only to map rows to repository artifacts; the capacity diagnostic scores higher
+but fails the promotion rule.}
 \label{tab:checkpoints}
 \end{table}
 
 Table~\ref{tab:main} shows a heterogeneous system.  Borders are near ceiling
 and area is strong.  Stock's representation change provides the largest
-post-v8 gain: 21 validation stock rows change and overall F1 rises by 0.00149.
-The four post-v8 award checkpoints (v11, v12, v13, and v15) jointly raise award F1 from 0.20527 to
+post-base gain: 21 validation stock rows change and overall F1 rises by 0.00149.
+The residual, consensus, and dedicated-list award stages jointly raise award F1 from 0.20527 to
 0.24211, but only ten award rows exist, so the overall effect is small.
 
-V15 changes exactly one validation row.  The identity stage recalls
+The dedicated-list gate changes exactly one validation row.  The identity stage recalls
 \nolinkurl{List_of_Turing_Award_laureates}; 78 unique names parse and replace
 the 99-name parent row, improving award F1 from 0.23192 to 0.24211.  The
 Presidential Medal of Freedom identity also resolves, but its archived ledger
@@ -367,7 +367,7 @@ counterexample demonstrates why source identity alone is insufficient.
 
 On test, only
 \nolinkurl{List_of_Nobel_laureates_in_Literature} passes the gate, producing
-119 parsed names and replacing the 127-name v13 row.  The final 475-row file
+119 parsed names and replacing the 127-name multi-syntax parent row.  The final 475-row file
 has exact order, unique keys, no schema or duplicate-object errors, and 145
 empty rows.  Its SHA-256 is
 \nolinkurl{c03c2fb6063471174...18749c6182}; the deterministic ZIP hash is
@@ -375,7 +375,7 @@ empty rows.  Its SHA-256 is
 Codabench reports \textbf{0.6663 hidden-test macro-F1} for this exact ZIP.
 Per-relation hidden-test scores, precision/recall, submission rank, and private
 labels are unavailable.  The 0.0013 validation-to-test difference is much
-smaller than the 0.00227 gain from v8 to v15 on validation.
+smaller than the 0.00227 gain from the base to the submitted system on validation.
 
 The error counts behind Table~\ref{tab:main} show where validation performance
 is lost.  Capacity has 14 false-empty rows and 54 rows containing a false
@@ -396,7 +396,7 @@ adds plausible aliases or incomplete lists, whereas residual prompts and the
 50-name list gate make failure observable without target labels.  However, the
 result does not show that more calls generally help.  Numerous train-rejected
 routes include same-model award verifiers, QID-first completion, multilingual
-numeric prompts, source cloze, and capacity candidate committees.  V14 further
+numeric prompts, source cloze, and capacity candidate committees.  The rejected capacity diagnostic further
 shows that a larger validation number can lack the train support required for
 promotion.
 
@@ -405,9 +405,9 @@ largest numerical bottleneck: repeated calls often stabilize a plausible but
 wrong stadium number.  Death locality remains recall-limited by conservative
 abstention.  Awards combine high cardinality with alias-set sensitivity; a
 long, coherent continuation can still be incomplete or use surfaces not
-covered by the current evaluator aliases.  The v15 length gate is therefore
+covered by the current evaluator aliases.  The dedicated-list length gate is therefore
 evidence of substantial output, not completeness or factual verification.
-Because v15 changes one validation row, its 0.00021 gain offers no statistical
+Because the dedicated-list stage changes one validation row, its 0.00021 gain offers no statistical
 evidence of a general effect; the hidden-test result supports only the transfer
 of the complete frozen system.
 
@@ -426,13 +426,13 @@ The supplement provides verbatim prompts, call parameters, parsers, threshold
 provenance, complete artifact hashes, and worked success and fallback traces.
 Rejected historical experiments are not required for reproduction.  The
 public release is archived at
-\url{https://github.com/UnGast/muselist-lmkbc2026/tree/v1.0.0}; the immutable
-\texttt{v1.0.0} tag binds the paper, code, inputs, responses, and replay files.
+\url{https://github.com/UnGast/muselist-lmkbc2026/tree/v1.0.1}; the immutable
+\texttt{v1.0.1} tag binds the paper, code, inputs, responses, and replay files.
 
 \section{Limitations}
 
-The hidden-test score is 0.6663, and the v15 validation gain over v13 is only
-0.00021 overall.  Ten award rows per split and one changed validation row are
+The hidden-test score is 0.6663, and the dedicated-list gain over its
+multi-syntax parent is only 0.00021 overall.  Ten award rows per split and one changed validation row are
 too few for a broad statistical claim.  Source-shaped prompts may elicit memorized but stale,
 truncated, or noncanonical records; neither a slug nor a long table verifies
 truth.  The development history contains extensive released-train exploration,
@@ -440,7 +440,7 @@ which can overfit relation types even without target labels.  Hosted output
 cannot be pinned to an immutable model revision.  The archived-response
 package therefore provides byte-exact reproducibility, whereas a fresh
 provider rerun would provide only procedural reproducibility.  Several frozen
-instructions predate final task clarifications: most importantly, v9 requests
+instructions predate final task clarifications: most importantly, the stock replacement requests
 one primary stock listing although the final definition requires all listings
 and counts ADR/GDR/CDI venues; the death prompt says ``city'' where the final
 definition allows the most specific known locality.  We disclose these as

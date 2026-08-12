@@ -24,13 +24,13 @@ in the local record and are intentionally not inferred.
 ## Final documents
 
 - `muselist_v15_lmkbc2026_paper.pdf` — 6 A4 pages, ACL single-blind layout,
-  SHA-256 `fb9b2b23f20f934e158de214f122e0f4c2fc9ff3746709ccd54a4a295731ea68`
+  SHA-256 `eb5279c0aa80483d18239435e3e877c757cc584119b56dba9a0c0d70d7a0b62c`
 - `muselist_v15_lmkbc2026_supplement.pdf` — 11 A4 pages,
-  SHA-256 `4c36d56bf951dbbf07f13e4203e68cd983b842c4edec7bcb6dd79bd2986e91ae`
+  SHA-256 `7bbad4a05adf6fa303360dc8fa75bd649f5d97b46559c9e3ccd592f19f270be6`
 - `main.tex` — SHA-256
-  `21a49a1dfe39b29b704b709af1c695ebb7fa53a12c5e3705d6eb0cb2d601b1c0`
+  `ca29222c71a1beff4395f4a6ae942ca5678c3897ee19c85d18a762c69d2179fc`
 - `supplement.tex` — SHA-256
-  `f2b3446cfe65652a17ec72c7c77aba7acb20aee2e83472e02a2d36bdfc8f2a0b`
+  `77215f311d8e27ba03de3564dfa676f0f69a257e68a3149a4e6a4334e46410dc`
 
 Adrian Zimmermann is the confirmed author and is listed as an independent
 researcher. Simon Razniewski remains a prospective co-author and is not listed
@@ -68,16 +68,16 @@ claimed to reproduce identical bytes.
 - All 6 paper and 11 supplement pages were rendered at 144 dpi under
   `render/final/` and inspected individually after the substantive revisions.
 - No overfull horizontal content, unresolved references, unresolved citations,
-  clipping, overlap, or missing glyphs remain. The main-paper build retains a
-  harmless 0.642-point bibliography-column vertical-balance warning.
+  clipping, overlap, or missing glyphs remain.
 - Independent subagent review covered layout, visual hierarchy, scientific
   content, challenge compliance, and reproducibility. Its blocking and
   important local findings were addressed before the final render.
 - Intermediate snapshots are preserved under `versions/v00_from_v06/`,
-  `versions/v01_scored_content/`, and `versions/v02_critic_revised/`.
+  `versions/v01_scored_content/`, `versions/v02_critic_revised/`, and
+  `versions/v03_semantic_lineage/`.
 
 ## Public release
 
 The sanitized release tree is `release/muselist-lmkbc2026/` and the immutable
 public release is
-<https://github.com/UnGast/muselist-lmkbc2026/tree/v1.0.0>.
+<https://github.com/UnGast/muselist-lmkbc2026/tree/v1.0.1>.

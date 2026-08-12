@@ -44,4 +44,4 @@ with SHA-256
 
 The sanitized public-release tree is staged at
 `release/muselist-lmkbc2026/` and published at
-<https://github.com/UnGast/muselist-lmkbc2026/tree/v1.0.0>.
+<https://github.com/UnGast/muselist-lmkbc2026/tree/v1.0.1>.
