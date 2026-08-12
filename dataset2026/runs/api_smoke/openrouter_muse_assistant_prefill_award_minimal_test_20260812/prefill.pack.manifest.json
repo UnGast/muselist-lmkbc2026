@@ -1,0 +1,16 @@
+{
+  "purpose": "Released-train assistant-prefill award ledger gate",
+  "input": "official_release_20260808/test.jsonl",
+  "output": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_test_20260812/prefill.pack.jsonl",
+  "sha256": "d56c1f5e4b4aa42d176fbea451f5d4925e425c47fb8ffd976b5378c7ef9f9f43",
+  "subjects": 10,
+  "requests": 30,
+  "model": "meta/muse-glimmer-30b",
+  "variants": [
+    "wikitext_ledger",
+    "tsv_ledger",
+    "json_ledger"
+  ],
+  "samples_per_variant": 1,
+  "temperature": 0.0
+}

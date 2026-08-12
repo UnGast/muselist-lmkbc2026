@@ -1,0 +1,15 @@
+{
+  "policy": {
+    "mode": "replace_if_wikipedia_nonempty_and_count_ratio_at_least",
+    "threshold": 0.95
+  },
+  "base": "runs/candidate_muse_v13_award_minimal_ledger_consensus_validation/award_union.jsonl",
+  "base_sha256": "f3be4592725abd8c5169cfa75d17f230d3390bc577911412f3e2be801640c602",
+  "wikipedia": "runs/api_smoke/openrouter_muse_award_wikipedia_list_validation_20260812/award.predictions.jsonl",
+  "wikipedia_sha256": "0d6be02f70a7606f723bd14324d8a4b68d58c0a5c9d2339cbf10e9b22b965197",
+  "output": "runs/api_smoke/openrouter_muse_award_wikipedia_list_validation_20260812/frozen_p95.predictions.jsonl",
+  "output_sha256": "f1ce43d6c8122a5108730407cb0b9af16421feea04dd65f8cdbe7ad612da5b52",
+  "rows": 10,
+  "changed_rows": 0,
+  "changes": []
+}

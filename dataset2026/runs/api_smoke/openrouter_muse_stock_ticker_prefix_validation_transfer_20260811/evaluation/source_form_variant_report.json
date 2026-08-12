@@ -1,0 +1,750 @@
+{
+  "consensus": {
+    "1": {
+      "avg_predictions": 0.6,
+      "empty_predictions": 40,
+      "macro_f1": 0.804,
+      "macro_precision": 0.91,
+      "macro_recall": 0.8375,
+      "predictions": "runs/api_smoke/openrouter_muse_stock_ticker_prefix_validation_transfer_20260811/evaluation/consensus_min1.predictions.jsonl",
+      "predictions_sha256": "e4d209d56d4830c286bc93f00f09ef33e9485a6e80392fe15da872a93ac9c5f7"
+    }
+  },
+  "errors_or_empty_raw": 0,
+  "gold": "official_release_20260808/val.jsonl",
+  "individual": {
+    "ticker_prefix": {
+      "avg_predictions": 0.6,
+      "empty_predictions": 40,
+      "macro_f1": 0.804,
+      "macro_precision": 0.91,
+      "macro_recall": 0.8375,
+      "predictions": "runs/api_smoke/openrouter_muse_stock_ticker_prefix_validation_transfer_20260811/evaluation/ticker_prefix.predictions.jsonl",
+      "predictions_sha256": "e4d209d56d4830c286bc93f00f09ef33e9485a6e80392fe15da872a93ac9c5f7"
+    }
+  },
+  "leave_one_subject_out": {
+    "avg_predictions": 0.6,
+    "empty_predictions": 40,
+    "folds": [
+      {
+        "heldout_subject": "Bharti Airtel",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8053872053872054,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8409090909090909
+      },
+      {
+        "heldout_subject": "RPS Group",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8121212121212121,
+        "train_macro_precision": 0.9191919191919192,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "United Wire Factories Co.",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Onex Corporation",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "ekoka",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Cylon Controls Ltd.",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "The Home Depot",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Italia Independent Group",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Masaryk Station Development",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "DuPont",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Bisichi Mining",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "ABC-Mart",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8121212121212121,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8459595959595959
+      },
+      {
+        "heldout_subject": "airBaltic",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Savencia Fromage & Dairy",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8121212121212121,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8459595959595959
+      },
+      {
+        "heldout_subject": "WINOX HOLDINGS LIMITED",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8121212121212121,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8459595959595959
+      },
+      {
+        "heldout_subject": "Tatra Asset Management, správ. spol., a.s., PrivateDeposit Fund o.p.f.",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Sterbekasse Evangelischer Freikirchen",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "2 Entertain",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Nordfrost",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Hexion",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Porsche Automobil Holding SE",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Malaysia Airlines",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Imperial Hotel",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Global Strategic Group Limited",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "DIC Corporation",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "WildBrain",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8053872053872054,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8409090909090909
+      },
+      {
+        "heldout_subject": "Kader",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Ugo Média",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8121212121212121,
+        "train_macro_precision": 0.9191919191919192,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Leclanché",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "FujiGen",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Qype",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Life Insurance Corporation of India",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8053872053872054,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8409090909090909
+      },
+      {
+        "heldout_subject": "Shochiku",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Silver Pictures",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "N.S.C. s. r. o.",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Aisin Seiki",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8053872053872054,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8409090909090909
+      },
+      {
+        "heldout_subject": "Infosys",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8080808080808081,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8434343434343434
+      },
+      {
+        "heldout_subject": "Calpine",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8121212121212121,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8459595959595959
+      },
+      {
+        "heldout_subject": "Skycity Entertainment Group",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8121212121212121,
+        "train_macro_precision": 0.9191919191919192,
+        "train_macro_recall": 0.8459595959595959
+      },
+      {
+        "heldout_subject": "Medtronic plc",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Gebrüder Späth",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Arduino",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Toei Animation",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Delta-galil Industries Ltd.",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "47 Street",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "KAM HING INTERNATIONAL HOLDINGS LIMITED",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Dolby",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Aguas Solán de Cabras, S.A.",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "WILL,Co.,Ltd.",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "NATURTEP",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Huta Bankowa",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Edison International",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "KONČAR Group",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Londonderry and Enniskillen Railway",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Nike",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "BDO Unibank",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Comindico",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "DRDGOLD Limited",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8121212121212121,
+        "train_macro_precision": 0.9191919191919192,
+        "train_macro_recall": 0.8459595959595959
+      },
+      {
+        "heldout_subject": "J. C. Penney",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8121212121212121,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8459595959595959
+      },
+      {
+        "heldout_subject": "XIBEI BEARING CO.,LTD.",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Bělehradská Invest",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Celldex Therapeutics",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "AvalonBay Communities",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Leonardo",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Instant Factoring IFN",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Daibiru Corporation",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Nortuno",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "CHINA WATER INDUSTRY GROUP LIMITED",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "RetailMeNot",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Time Inc.",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8121212121212121,
+        "train_macro_precision": 0.9191919191919192,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Bank of Communications",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8053872053872054,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8409090909090909
+      },
+      {
+        "heldout_subject": "Questerre Energy",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8121212121212121,
+        "train_macro_precision": 0.9191919191919192,
+        "train_macro_recall": 0.8459595959595959
+      },
+      {
+        "heldout_subject": "Kronospan CR",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Dwyer Brothers Stable",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "IBOS",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "FirstBank Holding Co",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Kajima Corporation",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Toho Co., Ltd.",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8053872053872054,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8409090909090909
+      },
+      {
+        "heldout_subject": "Ashot - Ashkelon Industries Ltd.",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Kintetsu Real Estate",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8121212121212121,
+        "train_macro_precision": 0.9191919191919192,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Automatic Data Processing",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Bayu Buana",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Nordic Investment Bank",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8121212121212121,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8459595959595959
+      },
+      {
+        "heldout_subject": "Baidu",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8053872053872054,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8409090909090909
+      },
+      {
+        "heldout_subject": "Solar Meclov",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Lotte Chemical Titan",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8121212121212121,
+        "train_macro_precision": 0.9191919191919192,
+        "train_macro_recall": 0.8459595959595959
+      },
+      {
+        "heldout_subject": "Reddit Inc.",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Lear Corporation",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Southwest Airlines",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "McAfee, LLC",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8121212121212121,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8459595959595959
+      },
+      {
+        "heldout_subject": "Uber",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Enel Generación Chile",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8053872053872054,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8409090909090909
+      },
+      {
+        "heldout_subject": "Stadtwerke Greifswald",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Pštrossova 24",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Orbis S.A. (hotel group)",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8121212121212121,
+        "train_macro_precision": 0.9191919191919192,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Mercedes-Benz Group",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Harte",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "Hilton Grand Vacations",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      },
+      {
+        "heldout_subject": "ČEZ Group",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8053872053872054,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8409090909090909
+      },
+      {
+        "heldout_subject": "Asuransi Ramayana",
+        "selected_policy": "ticker_prefix",
+        "train_macro_f1": 0.8020202020202021,
+        "train_macro_precision": 0.9090909090909091,
+        "train_macro_recall": 0.8358585858585859
+      }
+    ],
+    "macro_f1": 0.804,
+    "macro_precision": 0.91,
+    "macro_recall": 0.8375,
+    "predictions": "runs/api_smoke/openrouter_muse_stock_ticker_prefix_validation_transfer_20260811/evaluation/leave_one_subject_out.predictions.jsonl",
+    "predictions_sha256": "e4d209d56d4830c286bc93f00f09ef33e9485a6e80392fe15da872a93ac9c5f7",
+    "selection_counts": {
+      "ticker_prefix": 100
+    },
+    "selection_rule": "Highest train-fold macro-F1, then precision, recall, fewer predictions, and policy name."
+  },
+  "relation": "companyTradesAtStockExchange",
+  "response_count": 100,
+  "responses": "runs/api_smoke/openrouter_muse_stock_ticker_prefix_validation_transfer_20260811/ticker_prefix.merged.responses.jsonl",
+  "responses_sha256": "593d24851d292d67dcdcab8279980bcbedf57fa009a6edb753151a16703573e2",
+  "subject_count": 100,
+  "variant_field": "listing_code_route",
+  "variants": [
+    "ticker_prefix"
+  ]
+}

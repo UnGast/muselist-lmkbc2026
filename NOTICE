@@ -1,0 +1,17 @@
+MuseList — AKBC Shared Task 2026
+Copyright 2026 Adrian Zimmermann
+
+This distribution includes files derived from the official LM-KBC 2026
+dataset repository:
+
+  https://github.com/lm-kbc/dataset2026
+
+Included upstream materials comprise released train, validation, and test
+JSONL files; the official evaluator; relation-question templates; and utility
+code subsequently used or modified for this system. The upstream project is
+distributed under the Apache License 2.0, reproduced in LICENSE.
+
+Local additions include the MuseList archived-response reconstruction,
+deterministic v8--v15 relation assembly, validation and packaging checks,
+archived model responses, scored-artifact records, and the accompanying paper
+and supplement.

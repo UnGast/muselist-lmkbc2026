@@ -1,0 +1,25 @@
+{
+  "pack": "runs/api_smoke/openrouter_muse_stock_ticker_prefix_validation_transfer_20260811/ticker_prefix.pack.jsonl",
+  "pack_sha256": "29d0472fa62f6f754d55ddc464f11effab9ffc7907ca108b370950bccdf38331",
+  "attempts": [
+    {
+      "path": "runs/api_smoke/openrouter_muse_stock_ticker_prefix_validation_transfer_20260811/ticker_prefix.responses.jsonl",
+      "sha256": "596a7cf6c3c31e38400a13821cb2366500189640e4630313e63404171523972a",
+      "rows": 100
+    },
+    {
+      "path": "runs/api_smoke/openrouter_muse_stock_ticker_prefix_validation_transfer_20260811/ticker_prefix.retry.responses.jsonl",
+      "sha256": "cbbae31b90d952a1456fc390c2fa294fbe8670dba270bcb13342a96739e3916d",
+      "rows": 2
+    }
+  ],
+  "request_count": 100,
+  "valid_response_count": 100,
+  "filled_terminal_empty_count": 0,
+  "filled_terminal_empty_request_ids": [],
+  "retry_count": 0,
+  "retry_pack": "runs/api_smoke/openrouter_muse_stock_ticker_prefix_validation_transfer_20260811/ticker_prefix.complete.retry.pack.jsonl",
+  "retry_pack_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "merged_output": "runs/api_smoke/openrouter_muse_stock_ticker_prefix_validation_transfer_20260811/ticker_prefix.merged.responses.jsonl",
+  "merged_output_sha256": "593d24851d292d67dcdcab8279980bcbedf57fa009a6edb753151a16703573e2"
+}

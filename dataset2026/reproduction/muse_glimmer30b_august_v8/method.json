@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v8-capacity-self-adjudication",
+  "parent_system_id": "lmkbc2026-muse-glimmer30b-august-v7-stock-rdf-fallback",
+  "model": {
+    "id": "meta/muse-glimmer-30b",
+    "provider": "OpenRouter",
+    "published_total_parameters": 29776626688,
+    "distinct_neural_models": 1,
+    "provider_fallbacks": false
+  },
+  "change_from_v7": {
+    "relation": "hasCapacity",
+    "candidate_source": "direct final value plus the highest-ranked distinct post-question reasoning value from the same direct Muse response",
+    "candidate_ranking": "mention frequency descending, then last mention position descending",
+    "adjudication": "one temperature-zero, top-p-one, low-reasoning Muse call constrained to the two listed values",
+    "policy": "replace v7 only when parsing returns exactly one listed value; otherwise preserve v7",
+    "max_tokens": 512,
+    "validation_eligible_rows": 70,
+    "validation_changed_rows": 6,
+    "test_eligible_rows": 67,
+    "test_changed_rows": 10
+  },
+  "train_selection": {
+    "active_capacity_f1": 0.2366666666666667,
+    "selected_capacity_f1": 0.25666666666666665,
+    "selected_capacity_precision": 0.345,
+    "selected_capacity_recall": 0.26,
+    "changed_rows": 20,
+    "freeze": "../../runs/api_smoke/openrouter_muse_glimmer30b_capacity_self_choice_train20_20260811/VALIDATION_METHOD_FREEZE.json"
+  },
+  "validation": {
+    "rows": 475,
+    "calls": 852,
+    "macro_f1": 0.6652906635661312,
+    "capacity_macro_f1": 0.30584192439862545,
+    "predictions_sha256": "5b3ea058141ea1ddf5004946385272a942056b464967e882fdd703f3abd725ae",
+    "choice_pack_sha256": "03b06836138d644750d4552dcf7f08099bd59b87506ba48212d4eff713c76bfc",
+    "choice_responses_sha256": "af91c94a72f75918c0e28206c4e70154c85f82fede758f33b55f6f5cecca9310"
+  },
+  "test": {
+    "rows": 475,
+    "calls": 850,
+    "hidden_score": null,
+    "predictions_sha256": "5670ebb6d1541b7ca10e464c39e6c5bc1ddc2d3d693eebaf623af2c663689daa",
+    "submission_zip_sha256": "f9da1fc4faf1c136a58c028b3000f74721e5297270802ff49c166dd9da6a264b",
+    "choice_pack_sha256": "31646d752fbc94c38c3d9e5e5be58e6db2e0ec6507e27f1c45eb05293a0d2859",
+    "choice_responses_sha256": "f1b8658957e7df45f690f2a4ef14fb7a9d8d31797b6e44e7b804053eff163495"
+  }
+}

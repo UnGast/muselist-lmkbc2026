@@ -1,0 +1,10 @@
+{"SubjectEntity": "AAAI Fellow", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "American Library Association Honorary Membership", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Félix Houphouët-Boigny Peace Prize", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Grammy Award for Best Rock Album", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Order of the Aztec Eagle", "Relation": "awardWonBy", "ObjectEntities": ["Dwight D. Eisenhower", "Winston Churchill"]}
+{"SubjectEntity": "Presidential Medal of Freedom", "Relation": "awardWonBy", "ObjectEntities": ["\"Barack Obama\"", "\"Bill Clinton\"", "\"Colin Powell\"", "\"Elie Wiesel\"", "\"George H. W. Bush\"", "\"Ronald Reagan\"", "John F. Kennedy"]}
+{"SubjectEntity": "Sakharov Prize", "Relation": "awardWonBy", "ObjectEntities": ["\"Anatoly Marchenko\"", "\"Aung San Suu Kyi\"", "\"Memorial\"", "\"Reporters Without Borders\"", "\"Wei Jingsheng\""]}
+{"SubjectEntity": "Turing Award", "Relation": "awardWonBy", "ObjectEntities": ["Alan Perlis", "Butler Lampson", "Charles Bachman", "John Backus", "John Cocke", "John Hopcroft", "\"Kenneth E. Iverson\"", "Maurice Wilkes", "Niklaus Wirth", "Tony Hoare", "Dennis Ritchie", "Edgar F. Codd"]}
+{"SubjectEntity": "honorary doctor of Stockholm University", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "honorary doctor of the Yale University", "Relation": "awardWonBy", "ObjectEntities": []}

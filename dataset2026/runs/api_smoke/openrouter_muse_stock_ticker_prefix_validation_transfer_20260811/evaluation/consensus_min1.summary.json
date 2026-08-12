@@ -1,0 +1,22 @@
+{
+  "companyTradesAtStockExchange": {
+    "macro-p": 0.91,
+    "macro-r": 0.8375,
+    "macro-f1": 0.804,
+    "micro-p": 0.85,
+    "micro-r": 0.6710526315789473,
+    "micro-f1": 0.7499999999999999,
+    "avg. #preds": 0.6,
+    "#empty preds": 40
+  },
+  "*** All Relations ***": {
+    "macro-p": 0.91,
+    "macro-r": 0.8375,
+    "macro-f1": 0.804,
+    "micro-p": 0.85,
+    "micro-r": 0.6710526315789473,
+    "micro-f1": 0.7499999999999999,
+    "avg. #preds": 0.6,
+    "#empty preds": 40
+  }
+}

@@ -1,0 +1,10 @@
+{"SubjectEntity": "Max Planck Medal", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Best Female Tennis Player ESPY Award", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Franklin Medal (Franklin Institute)", "Relation": "awardWonBy", "ObjectEntities": ["Richard P. Feynman", "Charles H. Townes", "Murray Gell-Mann", "Robert Langer"]}
+{"SubjectEntity": "BBC World Sport Star of the Year", "Relation": "awardWonBy", "ObjectEntities": ["Tiger Woods", "Michael Schumacher", "Roger Federer", "David Beckham", "Lance Armstrong", "Ronaldinho"]}
+{"SubjectEntity": "Pulitzer Prize for Biography", "Relation": "awardWonBy", "ObjectEntities": ["Edmund Morris", "David Levering Lewis", "Robert K. Massie", "William Manchester", "David Halberstam", "Jon Meacham", "Stacy Schiff", "Robert Dallek"]}
+{"SubjectEntity": "Nobel Prize in Literature", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Sydney Peace Prize", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Aga Khan Award for Architecture", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Mark Twain Prize for American Humor", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "iF product design award", "Relation": "awardWonBy", "ObjectEntities": ["Apple Inc", "Samsung Electronics Co., Ltd", "BMW Group", "Daimler AG", "Braun GmbH", "Koninklijke Philips N.V", "Sony Corporation", "Dyson Ltd", "LG Electronics Inc", "Panasonic Corporation"]}

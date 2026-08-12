@@ -1,0 +1,22 @@
+{
+  "awardWonBy": {
+    "macro-p": 0.0,
+    "macro-r": 1.0,
+    "macro-f1": 0.0,
+    "micro-p": 0.0,
+    "micro-r": 1.0,
+    "micro-f1": 0.0,
+    "avg. #preds": 17.4,
+    "#empty preds": 0
+  },
+  "*** All Relations ***": {
+    "macro-p": 0.0,
+    "macro-r": 1.0,
+    "macro-f1": 0.0,
+    "micro-p": 0.0,
+    "micro-r": 1.0,
+    "micro-f1": 0.0,
+    "avg. #preds": 17.4,
+    "#empty preds": 0
+  }
+}

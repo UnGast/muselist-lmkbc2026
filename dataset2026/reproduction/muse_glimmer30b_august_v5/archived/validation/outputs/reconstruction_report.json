@@ -1,0 +1,117 @@
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v5-evidence-unions",
+  "split": "validation",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/Users/adrianzimmermann/Documents/shk/dataset2026/official_release_20260808/val.jsonl",
+  "input_sha256": "ba86b53ac38eb4b23b80391b291e5987ff4bbfe79827596fc09751b1bb0ce2be",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "6ddd6507f8904959d73ce71545a58145eb429aea15e7201705161d92708aeb08",
+  "submission_zip_sha256": "2b3ab091cc3e8eb640dc83ae80b38ccc896557009a137e30c638f893bb466dae",
+  "packs": {
+    "award_long_precise_4frame.pack": "cb64b9d3402e35f07a29275730886725396e2de62b6993fd321f36e06e26a893",
+    "award_long_precise_4frame.pack.selections": "65bdf33899ed572c18462617f622097457cf94dab3d4e79ab5e64e96ba4a642a",
+    "award_year.pack": "5649c5b1a6b2076e0ce1ffd53f998df564829375f185aaaba8eac3cb5c0f7851",
+    "capacity_counter.pack": "d1f74ff76bff069f1de0a9d08b68e27301b59fabe27a6b09a522b62efce093fd",
+    "nonaward.pack": "6ffbb215f3aa18b0a8e720c6e5a03b06b0dd9c30fc0b302d73ae491a4d6bd51e",
+    "relevant_diverse_direct.pack": "e5747b5361592447bd08e65d4f1774bec47e154d1b9b94fdc6aac0f72412d9e5",
+    "relevant_diverse_direct.pack.selections": "a7d02d401a801f976e9cb7820cf3b0e9821973ede41be8f3a39f6f6e8afcf7a1",
+    "source_direct.pack": "7576eb279f0d7fead80d5b0c7e4cb5449cbb1b7d81637fdbcb0e10ddb8acc48e",
+    "source_direct.pack.selections": "568a4c950a9b04cbc378e3ca4748cb1a617198181d92e0db4fcdce686b9274b7"
+  },
+  "responses": {
+    "award.responses": "7f6a2fab00e65ac86648b26cf58431dbf2e58149e703754a3d2ad021b9f770dd",
+    "award_year.responses": "174ed70668c3b435f4c8d553912c0a4e876ccd54228978e23529c4124357ddcb",
+    "capacity_counter.responses": "077234f297536c7548dcfac7ef5d1b6245baba077c4d2cb938eed8c419be8549",
+    "nonaward.responses": "9584283e125e9bf880be5b7789a014af144bcd215b5403875a8e90d1c8f88c1e"
+  },
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 68,
+      "hasArea": 100,
+      "hasCapacity": 97,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 150,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  },
+  "metrics": {
+    "awardWonBy": {
+      "macro-p": 0.7093179854382685,
+      "macro-r": 0.1546503057507156,
+      "macro-f1": 0.16853120592484616,
+      "micro-p": 0.5676567656765676,
+      "micro-r": 0.11796982167352538,
+      "micro-f1": 0.19534355479840995,
+      "avg. #preds": 30.3,
+      "#empty preds": 4
+    },
+    "companyTradesAtStockExchange": {
+      "macro-p": 0.935,
+      "macro-r": 0.7775,
+      "macro-f1": 0.7769047619047619,
+      "micro-p": 0.875,
+      "micro-r": 0.6447368421052632,
+      "micro-f1": 0.7424242424242424,
+      "avg. #preds": 0.56,
+      "#empty preds": 51
+    },
+    "countryLandBordersCountry": {
+      "macro-p": 0.9963235294117647,
+      "macro-r": 0.9933823529411764,
+      "macro-f1": 0.9941643323996265,
+      "micro-p": 0.9943820224719101,
+      "micro-r": 0.9888268156424581,
+      "micro-f1": 0.9915966386554622,
+      "avg. #preds": 2.6176470588235294,
+      "#empty preds": 18
+    },
+    "hasArea": {
+      "macro-p": 0.83,
+      "macro-r": 0.82,
+      "macro-f1": 0.82,
+      "micro-p": 0.8282828282828283,
+      "micro-r": 0.82,
+      "micro-f1": 0.8241206030150754,
+      "avg. #preds": 0.99,
+      "#empty preds": 1
+    },
+    "hasCapacity": {
+      "macro-p": 0.44329896907216493,
+      "macro-r": 0.30927835051546393,
+      "macro-f1": 0.3024054982817869,
+      "micro-p": 0.33707865168539325,
+      "micro-r": 0.30927835051546393,
+      "micro-f1": 0.32258064516129037,
+      "avg. #preds": 0.9175257731958762,
+      "#empty preds": 14
+    },
+    "personHasCityOfDeath": {
+      "macro-p": 0.83,
+      "macro-r": 0.6,
+      "macro-f1": 0.55,
+      "micro-p": 0.5526315789473685,
+      "micro-r": 0.3442622950819672,
+      "micro-f1": 0.4242424242424242,
+      "avg. #preds": 0.38,
+      "#empty preds": 62
+    },
+    "*** All Relations ***": {
+      "macro-p": 0.7944066944302793,
+      "macro-r": 0.6712557959105414,
+      "macro-f1": 0.6596048340762791,
+      "micro-p": 0.6959370904325033,
+      "micro-r": 0.2694063926940639,
+      "micro-f1": 0.38844184345281635,
+      "avg. #preds": 1.6063157894736841,
+      "#empty preds": 150
+    }
+  }
+}

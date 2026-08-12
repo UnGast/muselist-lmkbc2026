@@ -1,0 +1,26 @@
+{
+  "system_id": "lmkbc2026-gemma31b-supported-v1",
+  "status": "alternative candidate",
+  "model": "google/gemma-4-31B-it",
+  "model_parameter_count": "31B",
+  "provider": "SCADS",
+  "random_seed": null,
+  "random_seed_note": "The endpoint does not expose a pinned seed. The procedure is reproducible, while fresh sampled award calls need not be byte-identical.",
+  "packs": [
+    {"id": "definition", "mode": "definition", "relations": "", "samples": 1, "few_shot": 0, "temperature": 0.0, "max_tokens": 512},
+    {"id": "award_concise", "mode": "award_concise", "relations": "awardWonBy", "samples": 3, "few_shot": 0, "temperature": 0.4, "max_tokens": 1536},
+    {"id": "stock_direct", "mode": "direct", "relations": "companyTradesAtStockExchange", "samples": 1, "few_shot": 0, "temperature": 0.0, "max_tokens": 512},
+    {"id": "border_direct", "mode": "direct", "relations": "countryLandBordersCountry", "samples": 1, "few_shot": 0, "temperature": 0.0, "max_tokens": 512},
+    {"id": "area_numeric", "mode": "numeric_conservative", "relations": "hasArea", "samples": 1, "few_shot": 0, "temperature": 0.0, "max_tokens": 256},
+    {"id": "capacity_numeric", "mode": "numeric_conservative", "relations": "hasCapacity", "samples": 1, "few_shot": 0, "temperature": 0.0, "max_tokens": 256},
+    {"id": "capacity_context_fewshot3", "mode": "capacity_context", "relations": "hasCapacity", "samples": 1, "few_shot": 3, "temperature": 0.0, "max_tokens": 384}
+  ],
+  "assembly": {
+    "awardWonBy": "award_concise aggregated by normalized union",
+    "companyTradesAtStockExchange": "stock_direct without a definition fallback",
+    "countryLandBordersCountry": "border_direct",
+    "hasArea": "area_numeric with the frozen expansion schedule, then support filtering at tolerance 0.20, at least one source and two total raw-value hits, fallback original",
+    "hasCapacity": "capacity_numeric with the frozen expansion schedule and context fallback, then support filtering at tolerance 0.33, at least one source and three total raw-value hits, fallback original",
+    "personHasCityOfDeath": "definition"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "purpose": "Train-gated assistant-prefill residual award recall",
+  "input": "official_release_20260808/test.jsonl",
+  "base": "runs/candidate_muse_v11_award_residual_prefill_test/predictions.jsonl",
+  "output": "runs/api_smoke/openrouter_muse_assistant_prefill_award_residual_round2_test_20260812/residual.pack.jsonl",
+  "sha256": "10fbd52529ecb4a7afcad30266ecc6fc217f0afffb8bd99ac04d98c24725387d",
+  "subjects": 10,
+  "requests": 10,
+  "model": "meta/muse-glimmer-30b"
+}

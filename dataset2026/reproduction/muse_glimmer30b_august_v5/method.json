@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v5-evidence-unions",
+  "model": {
+    "id": "meta/muse-glimmer-30b",
+    "provider": "OpenRouter",
+    "published_total_parameters": 29776626688,
+    "distinct_neural_models": 1,
+    "provider_fallbacks": false
+  },
+  "relations": {
+    "awardWonBy": {
+      "base": "four award_long_precise calls; normalized support >= 2",
+      "evidence_component": "three recipient-year calls; valid year 1000-2100; normalized support >= 1",
+      "final": "normalized union of base and evidence component",
+      "calls_per_row": 7
+    },
+    "companyTradesAtStockExchange": {
+      "mode": "direct",
+      "demonstrations": "first five released-train relation rows",
+      "calls_per_row": 1
+    },
+    "countryLandBordersCountry": {
+      "mode": "direct",
+      "demonstrations": "first five released-train relation rows",
+      "calls_per_row": 1
+    },
+    "hasArea": {
+      "mode": "direct",
+      "demonstrations": "five deterministic relevant-diverse released-train rows, target excluded",
+      "calls_per_row": 1
+    },
+    "hasCapacity": {
+      "base": "direct with first five released-train relation rows",
+      "counter_component": "one counter-anchor call conditioned on the base guess",
+      "final": "numeric-normalized union",
+      "calls_per_row": 2
+    },
+    "personHasCityOfDeath": {
+      "mode": "direct",
+      "demonstrations": "five deterministic relevant-diverse released-train rows, target excluded",
+      "calls_per_row": 1
+    }
+  },
+  "inference": {
+    "base_temperature": 0.0,
+    "award_year_temperature": 0.35,
+    "base_top_p": 1.0,
+    "award_year_top_p": 0.95,
+    "reasoning_effort": "low",
+    "max_tokens_nonaward": 4096,
+    "max_tokens_award": 8192
+  },
+  "validation": {
+    "rows": 475,
+    "calls": 632,
+    "macro_f1": 0.6596048340762791,
+    "predictions_sha256": "6ddd6507f8904959d73ce71545a58145eb429aea15e7201705161d92708aeb08"
+  },
+  "test": {
+    "rows": 475,
+    "calls": 633,
+    "hidden_score": null,
+    "predictions_sha256": "be74e915567f439b157bc85cdaa5ea1717e5b4844591e114d01099e71d7d5f53",
+    "submission_zip_sha256": "335bc7f8759629019748380b3372627e3534e8ab0cd332f3d5893f983bd17a00"
+  }
+}

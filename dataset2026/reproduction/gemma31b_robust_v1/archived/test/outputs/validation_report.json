@@ -1,0 +1,17 @@
+{
+  "duplicate_object_rows": 0,
+  "empty_row_count": 163,
+  "exact_input_key_order": true,
+  "relation_counts": {
+    "awardWonBy": 10,
+    "companyTradesAtStockExchange": 100,
+    "countryLandBordersCountry": 67,
+    "hasArea": 100,
+    "hasCapacity": 100,
+    "personHasCityOfDeath": 100
+  },
+  "row_count": 477,
+  "schema_errors": 0,
+  "unique_key_count": 477,
+  "zip_valid": true
+}

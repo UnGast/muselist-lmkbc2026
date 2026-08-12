@@ -1,0 +1,3415 @@
+{
+  "purpose": "retrospective artifact-backed analysis; not post-hoc modification of the frozen method",
+  "input": "data/val.jsonl",
+  "input_sha256": "90e4f2475e7e69caf9316ffd3b2e0bc4fe2cd428a99027f2abf08c9f88c18d02",
+  "responses_dir": "reproduction/gemma31b_robust_v1/archived/validation/packs",
+  "response_hashes": {
+    "area_numeric.responses.jsonl": "b3b891b4dedc06f7ad93f37fd717c26a27d8ed0377fb21c80b10029e145eb611",
+    "award_canonical.responses.jsonl": "23214b997e5f9e31534d710cbae8d8de6dd2c72eb132aecd1896f86443635ee8",
+    "award_concise.responses.jsonl": "c10677a2584b25a3b4208d7da1c086b617618b0871d6fc3092b0575d4e62233c",
+    "award_decompose.responses.jsonl": "26422173cc78db8b877fd73d854c6d2e3137a78fc9ef5d58f8dec9d168e5a889",
+    "border_direct.responses.jsonl": "2574cab455e0c3a90897a924c14632a80f0b4b49094fc49c14d6dbf5df8a5a6e",
+    "capacity_context_fewshot3.responses.jsonl": "b4ae35075b7a7d772d9843d8f653a6e4ba54947bfa779048af43032349d8e3f5",
+    "capacity_numeric.responses.jsonl": "d2fbd0aaa812b60d60d6192d5e7effa19fecffe7a251d8057137459bd2410f02",
+    "death_consensus.responses.jsonl": "561497b08888e27f475c04e8ce0cedfb0af7226ea07ebb3733a4e2272a2d2065",
+    "definition.responses.jsonl": "18ecf2ce1395c1e0262bf7b3730be2ba0230a1ded93d2301309eef5a40b89c00",
+    "stock_direct.responses.jsonl": "3d80cc5d84756e9ae0a9c166eb4e451c5b66d9b4e68d83402ffa63fb88266d76"
+  },
+  "response_archive_census": {
+    "files": 10,
+    "responses": 1556,
+    "elapsed_seconds_sum": 4311.998,
+    "attempts_sum": 1559,
+    "responses_requiring_retry": 3
+  },
+  "variants": [
+    {
+      "name": "direct_definition_all",
+      "note": "One zero-shot definition prompt per row.",
+      "macro_p": 0.6563382224470091,
+      "macro_r": 0.49108145077229465,
+      "macro_f1": 0.47526057740492883,
+      "avg_predictions": 1.1422594142259415,
+      "empty_predictions": 167,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.597967032967033,
+          "macro-r": 0.08476477548711156,
+          "macro-f1": 0.09931929181929182,
+          "micro-p": 0.48672566371681414,
+          "micro-r": 0.03772290809327846,
+          "micro-f1": 0.07001909611712284,
+          "avg. #preds": 11.3,
+          "#empty preds": 4
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7475,
+          "macro-f1": 0.7169047619047619,
+          "micro-p": 0.7966101694915254,
+          "micro-r": 0.6025641025641025,
+          "micro-f1": 0.6861313868613139,
+          "avg. #preds": 0.59,
+          "#empty preds": 47
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9889705882352942,
+          "macro-r": 0.9726365546218488,
+          "macro-f1": 0.9778071601601013,
+          "micro-p": 0.9825581395348837,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9629629629629629,
+          "avg. #preds": 2.5294117647058822,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.39,
+          "macro-r": 0.3,
+          "macro-f1": 0.3,
+          "micro-p": 0.32967032967032966,
+          "micro-r": 0.3,
+          "micro-f1": 0.31413612565445026,
+          "avg. #preds": 0.91,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.33,
+          "macro-r": 0.11,
+          "macro-f1": 0.11,
+          "micro-p": 0.14102564102564102,
+          "micro-r": 0.11,
+          "micro-f1": 0.12359550561797754,
+          "avg. #preds": 0.78,
+          "#empty preds": 22
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.8,
+          "macro-r": 0.52,
+          "macro-f1": 0.47,
+          "micro-p": 0.3939393939393939,
+          "micro-r": 0.21311475409836064,
+          "micro-f1": 0.2765957446808511,
+          "avg. #preds": 0.33,
+          "#empty preds": 67
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6563382224470091,
+          "macro-r": 0.49108145077229465,
+          "macro-f1": 0.47526057740492883,
+          "micro-p": 0.5952380952380952,
+          "micro-r": 0.16447368421052633,
+          "micro-f1": 0.2577319587628866,
+          "avg. #preds": 1.1422594142259415,
+          "#empty preds": 167
+        }
+      }
+    },
+    {
+      "name": "final_frozen",
+      "note": "Exact frozen candidate.",
+      "macro_p": 0.6688220569466974,
+      "macro_r": 0.5587352274155847,
+      "macro_f1": 0.501732141016781,
+      "avg_predictions": 2.688284518828452,
+      "empty_predictions": 172,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6688220569466974,
+          "macro-r": 0.5587352274155847,
+          "macro-f1": 0.501732141016781,
+          "micro-p": 0.33852140077821014,
+          "micro-r": 0.2201417004048583,
+          "micro-f1": 0.26678932842686287,
+          "avg. #preds": 2.688284518828452,
+          "#empty preds": 172
+        }
+      }
+    },
+    {
+      "name": "direct_plus_awardWonBy",
+      "note": "Direct baseline with only awardWonBy replaced by its final policy.",
+      "macro_p": 0.6475595212490152,
+      "macro_r": 0.4924869707907589,
+      "macro_f1": 0.47582966134861093,
+      "avg_predictions": 2.213389121338912,
+      "empty_predictions": 163,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7475,
+          "macro-f1": 0.7169047619047619,
+          "micro-p": 0.7966101694915254,
+          "micro-r": 0.6025641025641025,
+          "micro-f1": 0.6861313868613139,
+          "avg. #preds": 0.59,
+          "#empty preds": 47
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9889705882352942,
+          "macro-r": 0.9726365546218488,
+          "macro-f1": 0.9778071601601013,
+          "micro-p": 0.9825581395348837,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9629629629629629,
+          "avg. #preds": 2.5294117647058822,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.39,
+          "macro-r": 0.3,
+          "macro-f1": 0.3,
+          "micro-p": 0.32967032967032966,
+          "micro-r": 0.3,
+          "micro-f1": 0.31413612565445026,
+          "avg. #preds": 0.91,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.33,
+          "macro-r": 0.11,
+          "macro-f1": 0.11,
+          "micro-p": 0.14102564102564102,
+          "micro-r": 0.11,
+          "micro-f1": 0.12359550561797754,
+          "avg. #preds": 0.78,
+          "#empty preds": 22
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.8,
+          "macro-r": 0.52,
+          "macro-f1": 0.47,
+          "micro-p": 0.3939393939393939,
+          "micro-r": 0.21311475409836064,
+          "micro-f1": 0.2765957446808511,
+          "avg. #preds": 0.33,
+          "#empty preds": 67
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6475595212490152,
+          "macro-r": 0.4924869707907589,
+          "macro-f1": 0.47582966134861093,
+          "micro-p": 0.3809073724007561,
+          "micro-r": 0.20394736842105263,
+          "micro-f1": 0.26565589980224125,
+          "avg. #preds": 2.213389121338912,
+          "#empty preds": 163
+        }
+      }
+    },
+    {
+      "name": "final_without_awardWonBy",
+      "note": "Final system with awardWonBy reverted to the definition pack.",
+      "macro_p": 0.6776007581446912,
+      "macro_r": 0.5573297073971203,
+      "macro_f1": 0.5011630570730989,
+      "avg_predictions": 1.6171548117154813,
+      "empty_predictions": 176,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.597967032967033,
+          "macro-r": 0.08476477548711156,
+          "macro-f1": 0.09931929181929182,
+          "micro-p": 0.48672566371681414,
+          "micro-r": 0.03772290809327846,
+          "micro-f1": 0.07001909611712284,
+          "avg. #preds": 11.3,
+          "#empty preds": 4
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6776007581446912,
+          "macro-r": 0.5573297073971203,
+          "macro-f1": 0.5011630570730989,
+          "micro-p": 0.46183699870633893,
+          "micro-r": 0.18066801619433198,
+          "micro-f1": 0.2597308112040742,
+          "avg. #preds": 1.6171548117154813,
+          "#empty preds": 176
+        }
+      }
+    },
+    {
+      "name": "direct_plus_companyTradesAtStockExchange",
+      "note": "Direct baseline with only companyTradesAtStockExchange replaced by its final policy.",
+      "macro_p": 0.6563382224470091,
+      "macro_r": 0.49317350098149965,
+      "macro_f1": 0.4773526276141339,
+      "avg_predictions": 1.1464435146443515,
+      "empty_predictions": 166,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.597967032967033,
+          "macro-r": 0.08476477548711156,
+          "macro-f1": 0.09931929181929182,
+          "micro-p": 0.48672566371681414,
+          "micro-r": 0.03772290809327846,
+          "micro-f1": 0.07001909611712284,
+          "avg. #preds": 11.3,
+          "#empty preds": 4
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9889705882352942,
+          "macro-r": 0.9726365546218488,
+          "macro-f1": 0.9778071601601013,
+          "micro-p": 0.9825581395348837,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9629629629629629,
+          "avg. #preds": 2.5294117647058822,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.39,
+          "macro-r": 0.3,
+          "macro-f1": 0.3,
+          "micro-p": 0.32967032967032966,
+          "micro-r": 0.3,
+          "micro-f1": 0.31413612565445026,
+          "avg. #preds": 0.91,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.33,
+          "macro-r": 0.11,
+          "macro-f1": 0.11,
+          "micro-p": 0.14102564102564102,
+          "micro-r": 0.11,
+          "micro-f1": 0.12359550561797754,
+          "avg. #preds": 0.78,
+          "#empty preds": 22
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.8,
+          "macro-r": 0.52,
+          "macro-f1": 0.47,
+          "micro-p": 0.3939393939393939,
+          "micro-r": 0.21311475409836064,
+          "micro-f1": 0.2765957446808511,
+          "avg. #preds": 0.33,
+          "#empty preds": 67
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6563382224470091,
+          "macro-r": 0.49317350098149965,
+          "macro-f1": 0.4773526276141339,
+          "micro-p": 0.5948905109489051,
+          "micro-r": 0.16497975708502025,
+          "micro-f1": 0.25832012678288435,
+          "avg. #preds": 1.1464435146443515,
+          "#empty preds": 166
+        }
+      }
+    },
+    {
+      "name": "final_without_companyTradesAtStockExchange",
+      "note": "Final system with companyTradesAtStockExchange reverted to the definition pack.",
+      "macro_p": 0.6688220569466974,
+      "macro_r": 0.5566431772063796,
+      "macro_f1": 0.499640090807576,
+      "avg_predictions": 2.6841004184100417,
+      "empty_predictions": 173,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7475,
+          "macro-f1": 0.7169047619047619,
+          "micro-p": 0.7966101694915254,
+          "micro-r": 0.6025641025641025,
+          "micro-f1": 0.6861313868613139,
+          "avg. #preds": 0.59,
+          "#empty preds": 47
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6688220569466974,
+          "macro-r": 0.5566431772063796,
+          "macro-f1": 0.499640090807576,
+          "micro-p": 0.338269680436477,
+          "micro-r": 0.21963562753036436,
+          "micro-f1": 0.2663393679042651,
+          "avg. #preds": 2.6841004184100417,
+          "#empty preds": 173
+        }
+      }
+    },
+    {
+      "name": "direct_plus_countryLandBordersCountry",
+      "note": "Direct baseline with only countryLandBordersCountry replaced by its final policy.",
+      "macro_p": 0.6573842475516116,
+      "macro_r": 0.4903841007025596,
+      "macro_f1": 0.4753511423490503,
+      "avg_predictions": 1.1380753138075315,
+      "empty_predictions": 167,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.597967032967033,
+          "macro-r": 0.08476477548711156,
+          "macro-f1": 0.09931929181929182,
+          "micro-p": 0.48672566371681414,
+          "micro-r": 0.03772290809327846,
+          "micro-f1": 0.07001909611712284,
+          "avg. #preds": 11.3,
+          "#empty preds": 4
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7475,
+          "macro-f1": 0.7169047619047619,
+          "micro-p": 0.7966101694915254,
+          "micro-r": 0.6025641025641025,
+          "micro-f1": 0.6861313868613139,
+          "avg. #preds": 0.59,
+          "#empty preds": 47
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.39,
+          "macro-r": 0.3,
+          "macro-f1": 0.3,
+          "micro-p": 0.32967032967032966,
+          "micro-r": 0.3,
+          "micro-f1": 0.31413612565445026,
+          "avg. #preds": 0.91,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.33,
+          "macro-r": 0.11,
+          "macro-f1": 0.11,
+          "micro-p": 0.14102564102564102,
+          "micro-r": 0.11,
+          "micro-f1": 0.12359550561797754,
+          "avg. #preds": 0.78,
+          "#empty preds": 22
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.8,
+          "macro-r": 0.52,
+          "macro-f1": 0.47,
+          "micro-p": 0.3939393939393939,
+          "micro-r": 0.21311475409836064,
+          "micro-f1": 0.2765957446808511,
+          "avg. #preds": 0.33,
+          "#empty preds": 67
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6573842475516116,
+          "macro-r": 0.4903841007025596,
+          "macro-f1": 0.4753511423490503,
+          "micro-p": 0.5974264705882353,
+          "micro-r": 0.16447368421052633,
+          "micro-f1": 0.25793650793650796,
+          "avg. #preds": 1.1380753138075315,
+          "#empty preds": 167
+        }
+      }
+    },
+    {
+      "name": "final_without_countryLandBordersCountry",
+      "note": "Final system with countryLandBordersCountry reverted to the definition pack.",
+      "macro_p": 0.6677760318420949,
+      "macro_r": 0.5594325774853196,
+      "macro_f1": 0.5016415760726596,
+      "avg_predictions": 2.692468619246862,
+      "empty_predictions": 172,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9889705882352942,
+          "macro-r": 0.9726365546218488,
+          "macro-f1": 0.9778071601601013,
+          "micro-p": 0.9825581395348837,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9629629629629629,
+          "avg. #preds": 2.5294117647058822,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6677760318420949,
+          "macro-r": 0.5594325774853196,
+          "macro-f1": 0.5016415760726596,
+          "micro-p": 0.337995337995338,
+          "micro-r": 0.2201417004048583,
+          "micro-f1": 0.2666258044744101,
+          "avg. #preds": 2.692468619246862,
+          "#empty preds": 172
+        }
+      }
+    },
+    {
+      "name": "direct_plus_hasArea",
+      "note": "Direct baseline with only hasArea replaced by its final policy.",
+      "macro_p": 0.6607315278863396,
+      "macro_r": 0.5350145051656001,
+      "macro_f1": 0.4887991309016414,
+      "avg_predictions": 1.4456066945606694,
+      "empty_predictions": 167,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.597967032967033,
+          "macro-r": 0.08476477548711156,
+          "macro-f1": 0.09931929181929182,
+          "micro-p": 0.48672566371681414,
+          "micro-r": 0.03772290809327846,
+          "micro-f1": 0.07001909611712284,
+          "avg. #preds": 11.3,
+          "#empty preds": 4
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7475,
+          "macro-f1": 0.7169047619047619,
+          "micro-p": 0.7966101694915254,
+          "micro-r": 0.6025641025641025,
+          "micro-f1": 0.6861313868613139,
+          "avg. #preds": 0.59,
+          "#empty preds": 47
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9889705882352942,
+          "macro-r": 0.9726365546218488,
+          "macro-f1": 0.9778071601601013,
+          "micro-p": 0.9825581395348837,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9629629629629629,
+          "avg. #preds": 2.5294117647058822,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.33,
+          "macro-r": 0.11,
+          "macro-f1": 0.11,
+          "micro-p": 0.14102564102564102,
+          "micro-r": 0.11,
+          "micro-f1": 0.12359550561797754,
+          "avg. #preds": 0.78,
+          "#empty preds": 22
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.8,
+          "macro-r": 0.52,
+          "macro-f1": 0.47,
+          "micro-p": 0.3939393939393939,
+          "micro-r": 0.21311475409836064,
+          "micro-f1": 0.2765957446808511,
+          "avg. #preds": 0.33,
+          "#empty preds": 67
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6607315278863396,
+          "macro-r": 0.5350145051656001,
+          "macro-f1": 0.4887991309016414,
+          "micro-p": 0.5007235890014472,
+          "micro-r": 0.17510121457489877,
+          "micro-f1": 0.25946756655418074,
+          "avg. #preds": 1.4456066945606694,
+          "#empty preds": 167
+        }
+      }
+    },
+    {
+      "name": "final_without_hasArea",
+      "note": "Final system with hasArea reverted to the definition pack.",
+      "macro_p": 0.6644287515073668,
+      "macro_r": 0.5148021730222792,
+      "macro_f1": 0.48819358752006853,
+      "avg_predictions": 2.3849372384937237,
+      "empty_predictions": 172,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.39,
+          "macro-r": 0.3,
+          "macro-f1": 0.3,
+          "micro-p": 0.32967032967032966,
+          "micro-r": 0.3,
+          "micro-f1": 0.31413612565445026,
+          "avg. #preds": 0.91,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6644287515073668,
+          "macro-r": 0.5148021730222792,
+          "macro-f1": 0.48819358752006853,
+          "micro-p": 0.3631578947368421,
+          "micro-r": 0.20951417004048584,
+          "micro-f1": 0.26572528883183566,
+          "avg. #preds": 2.3849372384937237,
+          "#empty preds": 172
+        }
+      }
+    },
+    {
+      "name": "direct_plus_hasCapacity",
+      "note": "Direct baseline with only hasCapacity replaced by its final policy.",
+      "macro_p": 0.6470568250902979,
+      "macro_r": 0.52664630432878,
+      "macro_f1": 0.491718039050675,
+      "avg_predictions": 1.3535564853556485,
+      "empty_predictions": 158,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.597967032967033,
+          "macro-r": 0.08476477548711156,
+          "macro-f1": 0.09931929181929182,
+          "micro-p": 0.48672566371681414,
+          "micro-r": 0.03772290809327846,
+          "micro-f1": 0.07001909611712284,
+          "avg. #preds": 11.3,
+          "#empty preds": 4
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7475,
+          "macro-f1": 0.7169047619047619,
+          "micro-p": 0.7966101694915254,
+          "micro-r": 0.6025641025641025,
+          "micro-f1": 0.6861313868613139,
+          "avg. #preds": 0.59,
+          "#empty preds": 47
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9889705882352942,
+          "macro-r": 0.9726365546218488,
+          "macro-f1": 0.9778071601601013,
+          "micro-p": 0.9825581395348837,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9629629629629629,
+          "avg. #preds": 2.5294117647058822,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.39,
+          "macro-r": 0.3,
+          "macro-f1": 0.3,
+          "micro-p": 0.32967032967032966,
+          "micro-r": 0.3,
+          "micro-f1": 0.31413612565445026,
+          "avg. #preds": 0.91,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.8,
+          "macro-r": 0.52,
+          "macro-f1": 0.47,
+          "micro-p": 0.3939393939393939,
+          "micro-r": 0.21311475409836064,
+          "micro-f1": 0.2765957446808511,
+          "avg. #preds": 0.33,
+          "#empty preds": 67
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6470568250902979,
+          "macro-r": 0.52664630432878,
+          "macro-f1": 0.491718039050675,
+          "micro-p": 0.5285935085007728,
+          "micro-r": 0.17307692307692307,
+          "micro-f1": 0.260770110560427,
+          "avg. #preds": 1.3535564853556485,
+          "#empty preds": 158
+        }
+      }
+    },
+    {
+      "name": "final_without_hasCapacity",
+      "note": "Final system with hasCapacity reverted to the definition pack.",
+      "macro_p": 0.6781034543034085,
+      "macro_r": 0.5231703738590993,
+      "macro_f1": 0.48527467937103486,
+      "avg_predictions": 2.4769874476987446,
+      "empty_predictions": 181,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.33,
+          "macro-r": 0.11,
+          "macro-f1": 0.11,
+          "micro-p": 0.14102564102564102,
+          "micro-r": 0.11,
+          "micro-f1": 0.12359550561797754,
+          "avg. #preds": 0.78,
+          "#empty preds": 22
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6781034543034085,
+          "macro-r": 0.5231703738590993,
+          "macro-f1": 0.48527467937103486,
+          "micro-p": 0.3530405405405405,
+          "micro-r": 0.21153846153846154,
+          "micro-f1": 0.2645569620253165,
+          "avg. #preds": 2.4769874476987446,
+          "#empty preds": 181
+        }
+      }
+    },
+    {
+      "name": "direct_plus_personHasCityOfDeath",
+      "note": "Direct baseline with only personHasCityOfDeath replaced by its final policy.",
+      "macro_p": 0.6814428249574693,
+      "macro_r": 0.4764370993078595,
+      "macro_f1": 0.4689844267773138,
+      "avg_predictions": 1.102510460251046,
+      "empty_predictions": 186,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.597967032967033,
+          "macro-r": 0.08476477548711156,
+          "macro-f1": 0.09931929181929182,
+          "micro-p": 0.48672566371681414,
+          "micro-r": 0.03772290809327846,
+          "micro-f1": 0.07001909611712284,
+          "avg. #preds": 11.3,
+          "#empty preds": 4
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7475,
+          "macro-f1": 0.7169047619047619,
+          "micro-p": 0.7966101694915254,
+          "micro-r": 0.6025641025641025,
+          "micro-f1": 0.6861313868613139,
+          "avg. #preds": 0.59,
+          "#empty preds": 47
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9889705882352942,
+          "macro-r": 0.9726365546218488,
+          "macro-f1": 0.9778071601601013,
+          "micro-p": 0.9825581395348837,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9629629629629629,
+          "avg. #preds": 2.5294117647058822,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.39,
+          "macro-r": 0.3,
+          "macro-f1": 0.3,
+          "micro-p": 0.32967032967032966,
+          "micro-r": 0.3,
+          "micro-f1": 0.31413612565445026,
+          "avg. #preds": 0.91,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.33,
+          "macro-r": 0.11,
+          "macro-f1": 0.11,
+          "micro-p": 0.14102564102564102,
+          "micro-r": 0.11,
+          "micro-f1": 0.12359550561797754,
+          "avg. #preds": 0.78,
+          "#empty preds": 22
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6814428249574693,
+          "macro-r": 0.4764370993078595,
+          "macro-f1": 0.4689844267773138,
+          "micro-p": 0.603415559772296,
+          "micro-r": 0.16093117408906882,
+          "micro-f1": 0.2540950858969237,
+          "avg. #preds": 1.102510460251046,
+          "#empty preds": 186
+        }
+      }
+    },
+    {
+      "name": "final_without_personHasCityOfDeath",
+      "note": "Final system with personHasCityOfDeath reverted to the definition pack.",
+      "macro_p": 0.6437174544362372,
+      "macro_r": 0.5733795788800198,
+      "macro_f1": 0.5080082916443961,
+      "avg_predictions": 2.728033472803347,
+      "empty_predictions": 153,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.8,
+          "macro-r": 0.52,
+          "macro-f1": 0.47,
+          "micro-p": 0.3939393939393939,
+          "micro-r": 0.21311475409836064,
+          "micro-f1": 0.2765957446808511,
+          "avg. #preds": 0.33,
+          "#empty preds": 67
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6437174544362372,
+          "macro-r": 0.5733795788800198,
+          "macro-f1": 0.5080082916443961,
+          "micro-p": 0.3389570552147239,
+          "micro-r": 0.2236842105263158,
+          "micro-f1": 0.26951219512195124,
+          "avg. #preds": 2.728033472803347,
+          "#empty preds": 153
+        }
+      }
+    },
+    {
+      "name": "relation_awardWonBy__award_decompose",
+      "note": "Retrospective awardWonBy policy comparison; other relations remain final.",
+      "macro_p": 0.6708301971309066,
+      "macro_r": 0.5580149821912807,
+      "macro_f1": 0.5018698548841123,
+      "avg_predictions": 1.9748953974895398,
+      "empty_predictions": 172,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.27433421650812956,
+          "macro-r": 0.1175209106479727,
+          "macro-f1": 0.13310422718573314,
+          "micro-p": 0.323943661971831,
+          "micro-r": 0.06310013717421124,
+          "micro-f1": 0.10562571756601608,
+          "avg. #preds": 28.4,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6708301971309066,
+          "macro-r": 0.5580149821912807,
+          "macro-f1": 0.5018698548841123,
+          "micro-p": 0.4173728813559322,
+          "micro-r": 0.19939271255060728,
+          "micro-f1": 0.26986301369863014,
+          "avg. #preds": 1.9748953974895398,
+          "#empty preds": 172
+        }
+      }
+    },
+    {
+      "name": "relation_awardWonBy__award_concise",
+      "note": "Retrospective awardWonBy policy comparison; other relations remain final.",
+      "macro_p": 0.6707824082326648,
+      "macro_r": 0.5582354697634159,
+      "macro_f1": 0.5020833934865516,
+      "avg_predictions": 2.089958158995816,
+      "empty_predictions": 172,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.2720499071721712,
+          "macro-r": 0.1280602165960441,
+          "macro-f1": 0.14331137238232944,
+          "micro-p": 0.30383480825958703,
+          "micro-r": 0.07064471879286695,
+          "micro-f1": 0.1146355036171397,
+          "avg. #preds": 33.9,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6707824082326648,
+          "macro-r": 0.5582354697634159,
+          "macro-f1": 0.5020833934865516,
+          "micro-p": 0.40540540540540543,
+          "micro-r": 0.2049595141700405,
+          "micro-f1": 0.2722689075630252,
+          "avg. #preds": 2.089958158995816,
+          "#empty preds": 172
+        }
+      }
+    },
+    {
+      "name": "relation_awardWonBy__award_canonical",
+      "note": "Retrospective awardWonBy policy comparison; other relations remain final.",
+      "macro_p": 0.6684929381445743,
+      "macro_r": 0.5572073861450998,
+      "macro_f1": 0.5009889947413091,
+      "avg_predictions": 2.2322175732217575,
+      "empty_predictions": 172,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.16261323696145125,
+          "macro-r": 0.078917819640529,
+          "macro-f1": 0.09099911235973704,
+          "micro-p": 0.24324324324324326,
+          "micro-r": 0.06790123456790123,
+          "micro-f1": 0.10616621983914207,
+          "avg. #preds": 40.7,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6684929381445743,
+          "macro-r": 0.5572073861450998,
+          "macro-f1": 0.5009889947413091,
+          "micro-p": 0.37582005623242737,
+          "micro-r": 0.2029352226720648,
+          "micro-f1": 0.26355570161025305,
+          "avg. #preds": 2.2322175732217575,
+          "#empty preds": 172
+        }
+      }
+    },
+    {
+      "name": "relation_awardWonBy__award_decompose+concise",
+      "note": "Retrospective awardWonBy policy comparison; other relations remain final.",
+      "macro_p": 0.6698588382078531,
+      "macro_r": 0.5586059205122363,
+      "macro_f1": 0.5020031812766648,
+      "avg_predictions": 2.3661087866108788,
+      "empty_predictions": 172,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.22790325998617203,
+          "macro-r": 0.14576776238965547,
+          "macro-f1": 0.1394772287497399,
+          "micro-p": 0.2611464968152866,
+          "micro-r": 0.08436213991769548,
+          "micro-f1": 0.12752721617418353,
+          "avg. #preds": 47.1,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6698588382078531,
+          "macro-r": 0.5586059205122363,
+          "macro-f1": 0.5020031812766648,
+          "micro-p": 0.3757736516357206,
+          "micro-r": 0.21508097165991902,
+          "micro-f1": 0.2735757965883489,
+          "avg. #preds": 2.3661087866108788,
+          "#empty preds": 172
+        }
+      }
+    },
+    {
+      "name": "relation_awardWonBy__award_decompose+canonical",
+      "note": "Retrospective awardWonBy policy comparison; other relations remain final.",
+      "macro_p": 0.6688526656687761,
+      "macro_r": 0.5584244052089501,
+      "macro_f1": 0.5016376949577855,
+      "avg_predictions": 2.493723849372385,
+      "empty_predictions": 172,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.17980821261829238,
+          "macro-r": 0.13709133089257328,
+          "macro-f1": 0.1220069827073161,
+          "micro-p": 0.22556390977443608,
+          "micro-r": 0.0823045267489712,
+          "micro-f1": 0.12060301507537688,
+          "avg. #preds": 53.2,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6688526656687761,
+          "macro-r": 0.5584244052089501,
+          "macro-f1": 0.5016376949577855,
+          "micro-p": 0.3540268456375839,
+          "micro-r": 0.21356275303643724,
+          "micro-f1": 0.26641414141414144,
+          "avg. #preds": 2.493723849372385,
+          "#empty preds": 172
+        }
+      }
+    },
+    {
+      "name": "relation_awardWonBy__award_concise+canonical",
+      "note": "Retrospective awardWonBy policy comparison; other relations remain final.",
+      "macro_p": 0.6691097258229337,
+      "macro_r": 0.5587847281341269,
+      "macro_f1": 0.5019160537528964,
+      "avg_predictions": 2.564853556485356,
+      "empty_predictions": 172,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.19209568798702517,
+          "macro-r": 0.1543147667160314,
+          "macro-f1": 0.1353125331136105,
+          "micro-p": 0.2332155477031802,
+          "micro-r": 0.09053497942386832,
+          "micro-f1": 0.13043478260869565,
+          "avg. #preds": 56.6,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6691097258229337,
+          "macro-r": 0.5587847281341269,
+          "macro-f1": 0.5019160537528964,
+          "micro-p": 0.3539967373572594,
+          "micro-r": 0.21963562753036436,
+          "micro-f1": 0.27108057464084945,
+          "avg. #preds": 2.564853556485356,
+          "#empty preds": 172
+        }
+      }
+    },
+    {
+      "name": "relation_awardWonBy__award_decompose+concise+canonical",
+      "note": "Retrospective awardWonBy policy comparison; other relations remain final.",
+      "macro_p": 0.6688220569466974,
+      "macro_r": 0.5587352274155847,
+      "macro_f1": 0.501732141016781,
+      "avg_predictions": 2.688284518828452,
+      "empty_predictions": 172,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6688220569466974,
+          "macro-r": 0.5587352274155847,
+          "macro-f1": 0.501732141016781,
+          "micro-p": 0.33852140077821014,
+          "micro-r": 0.2201417004048583,
+          "micro-f1": 0.26678932842686287,
+          "avg. #preds": 2.688284518828452,
+          "#empty preds": 172
+        }
+      }
+    },
+    {
+      "name": "relation_companyTradesAtStockExchange__definition",
+      "note": "Retrospective companyTradesAtStockExchange policy comparison; other relations remain final.",
+      "macro_p": 0.6688220569466974,
+      "macro_r": 0.5566431772063796,
+      "macro_f1": 0.499640090807576,
+      "avg_predictions": 2.6841004184100417,
+      "empty_predictions": 173,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7475,
+          "macro-f1": 0.7169047619047619,
+          "micro-p": 0.7966101694915254,
+          "micro-r": 0.6025641025641025,
+          "micro-f1": 0.6861313868613139,
+          "avg. #preds": 0.59,
+          "#empty preds": 47
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6688220569466974,
+          "macro-r": 0.5566431772063796,
+          "macro-f1": 0.499640090807576,
+          "micro-p": 0.338269680436477,
+          "micro-r": 0.21963562753036436,
+          "micro-f1": 0.2663393679042651,
+          "avg. #preds": 2.6841004184100417,
+          "#empty preds": 173
+        }
+      }
+    },
+    {
+      "name": "relation_companyTradesAtStockExchange__stock_direct",
+      "note": "Retrospective companyTradesAtStockExchange policy comparison; other relations remain final.",
+      "macro_p": 0.6771902577835175,
+      "macro_r": 0.5535051018925721,
+      "macro_f1": 0.502429491086516,
+      "avg_predictions": 2.6736401673640167,
+      "empty_predictions": 179,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.925,
+          "macro-r": 0.7325,
+          "macro-f1": 0.7302380952380951,
+          "micro-p": 0.8333333333333334,
+          "micro-r": 0.5769230769230769,
+          "micro-f1": 0.6818181818181818,
+          "avg. #preds": 0.54,
+          "#empty preds": 53
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6771902577835175,
+          "macro-r": 0.5535051018925721,
+          "macro-f1": 0.502429491086516,
+          "micro-p": 0.3380281690140845,
+          "micro-r": 0.21862348178137653,
+          "micro-f1": 0.265519360786724,
+          "avg. #preds": 2.6736401673640167,
+          "#empty preds": 179
+        }
+      }
+    },
+    {
+      "name": "relation_companyTradesAtStockExchange__stock_fallback",
+      "note": "Retrospective companyTradesAtStockExchange policy comparison; other relations remain final.",
+      "macro_p": 0.6688220569466974,
+      "macro_r": 0.5587352274155847,
+      "macro_f1": 0.501732141016781,
+      "avg_predictions": 2.688284518828452,
+      "empty_predictions": 172,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6688220569466974,
+          "macro-r": 0.5587352274155847,
+          "macro-f1": 0.501732141016781,
+          "micro-p": 0.33852140077821014,
+          "micro-r": 0.2201417004048583,
+          "micro-f1": 0.26678932842686287,
+          "avg. #preds": 2.688284518828452,
+          "#empty preds": 172
+        }
+      }
+    },
+    {
+      "name": "relation_countryLandBordersCountry__definition",
+      "note": "Retrospective countryLandBordersCountry policy comparison; other relations remain final.",
+      "macro_p": 0.6677760318420949,
+      "macro_r": 0.5594325774853196,
+      "macro_f1": 0.5016415760726596,
+      "avg_predictions": 2.692468619246862,
+      "empty_predictions": 172,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9889705882352942,
+          "macro-r": 0.9726365546218488,
+          "macro-f1": 0.9778071601601013,
+          "micro-p": 0.9825581395348837,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9629629629629629,
+          "avg. #preds": 2.5294117647058822,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6677760318420949,
+          "macro-r": 0.5594325774853196,
+          "macro-f1": 0.5016415760726596,
+          "micro-p": 0.337995337995338,
+          "micro-r": 0.2201417004048583,
+          "micro-f1": 0.2666258044744101,
+          "avg. #preds": 2.692468619246862,
+          "#empty preds": 172
+        }
+      }
+    },
+    {
+      "name": "relation_countryLandBordersCountry__border_direct",
+      "note": "Retrospective countryLandBordersCountry policy comparison; other relations remain final.",
+      "macro_p": 0.6688220569466974,
+      "macro_r": 0.5587352274155847,
+      "macro_f1": 0.501732141016781,
+      "avg_predictions": 2.688284518828452,
+      "empty_predictions": 172,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6688220569466974,
+          "macro-r": 0.5587352274155847,
+          "macro-f1": 0.501732141016781,
+          "micro-p": 0.33852140077821014,
+          "micro-r": 0.2201417004048583,
+          "micro-f1": 0.26678932842686287,
+          "avg. #preds": 2.688284518828452,
+          "#empty preds": 172
+        }
+      }
+    },
+    {
+      "name": "relation_hasArea__definition",
+      "note": "Retrospective hasArea policy comparison; other relations remain final.",
+      "macro_p": 0.6644287515073668,
+      "macro_r": 0.5148021730222792,
+      "macro_f1": 0.48819358752006853,
+      "avg_predictions": 2.3849372384937237,
+      "empty_predictions": 172,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.39,
+          "macro-r": 0.3,
+          "macro-f1": 0.3,
+          "micro-p": 0.32967032967032966,
+          "micro-r": 0.3,
+          "micro-f1": 0.31413612565445026,
+          "avg. #preds": 0.91,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6644287515073668,
+          "macro-r": 0.5148021730222792,
+          "macro-f1": 0.48819358752006853,
+          "micro-p": 0.3631578947368421,
+          "micro-r": 0.20951417004048584,
+          "micro-f1": 0.26572528883183566,
+          "avg. #preds": 2.3849372384937237,
+          "#empty preds": 172
+        }
+      }
+    },
+    {
+      "name": "relation_hasArea__area_raw",
+      "note": "Retrospective hasArea policy comparison; other relations remain final.",
+      "macro_p": 0.6727969523441869,
+      "macro_r": 0.5231703738590993,
+      "macro_f1": 0.49656178835688863,
+      "avg_predictions": 2.3849372384937237,
+      "empty_predictions": 172,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.43,
+          "macro-r": 0.34,
+          "macro-f1": 0.34,
+          "micro-p": 0.37362637362637363,
+          "micro-r": 0.34,
+          "micro-f1": 0.35602094240837695,
+          "avg. #preds": 0.91,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6727969523441869,
+          "macro-r": 0.5231703738590993,
+          "macro-f1": 0.49656178835688863,
+          "micro-p": 0.36666666666666664,
+          "micro-r": 0.21153846153846154,
+          "micro-f1": 0.26829268292682923,
+          "avg. #preds": 2.3849372384937237,
+          "#empty preds": 172
+        }
+      }
+    },
+    {
+      "name": "relation_hasArea__area_expanded",
+      "note": "Retrospective hasArea policy comparison; other relations remain final.",
+      "macro_p": 0.6688220569466974,
+      "macro_r": 0.5587352274155847,
+      "macro_f1": 0.501732141016781,
+      "avg_predictions": 2.688284518828452,
+      "empty_predictions": 172,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6688220569466974,
+          "macro-r": 0.5587352274155847,
+          "macro-f1": 0.501732141016781,
+          "micro-p": 0.33852140077821014,
+          "micro-r": 0.2201417004048583,
+          "micro-f1": 0.26678932842686287,
+          "avg. #preds": 2.688284518828452,
+          "#empty preds": 172
+        }
+      }
+    },
+    {
+      "name": "relation_hasCapacity__definition",
+      "note": "Retrospective hasCapacity policy comparison; other relations remain final.",
+      "macro_p": 0.6781034543034085,
+      "macro_r": 0.5231703738590993,
+      "macro_f1": 0.48527467937103486,
+      "avg_predictions": 2.4769874476987446,
+      "empty_predictions": 181,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.33,
+          "macro-r": 0.11,
+          "macro-f1": 0.11,
+          "micro-p": 0.14102564102564102,
+          "micro-r": 0.11,
+          "micro-f1": 0.12359550561797754,
+          "avg. #preds": 0.78,
+          "#empty preds": 22
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6781034543034085,
+          "macro-r": 0.5231703738590993,
+          "macro-f1": 0.48527467937103486,
+          "micro-p": 0.3530405405405405,
+          "micro-r": 0.21153846153846154,
+          "micro-f1": 0.2645569620253165,
+          "avg. #preds": 2.4769874476987446,
+          "#empty preds": 181
+        }
+      }
+    },
+    {
+      "name": "relation_hasCapacity__capacity_raw",
+      "note": "Retrospective hasCapacity policy comparison; other relations remain final.",
+      "macro_p": 0.6843796049310236,
+      "macro_r": 0.5252624240683043,
+      "macro_f1": 0.48736672958023985,
+      "avg_predictions": 2.4728033472803346,
+      "empty_predictions": 183,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.36,
+          "macro-r": 0.12,
+          "macro-f1": 0.12,
+          "micro-p": 0.15789473684210525,
+          "micro-r": 0.12,
+          "micro-f1": 0.13636363636363635,
+          "avg. #preds": 0.76,
+          "#empty preds": 24
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6843796049310236,
+          "macro-r": 0.5252624240683043,
+          "macro-f1": 0.48736672958023985,
+          "micro-p": 0.3544839255499154,
+          "micro-r": 0.21204453441295545,
+          "micro-f1": 0.26535782140595315,
+          "avg. #preds": 2.4728033472803346,
+          "#empty preds": 183
+        }
+      }
+    },
+    {
+      "name": "relation_hasCapacity__capacity_expanded",
+      "note": "Retrospective hasCapacity policy comparison; other relations remain final.",
+      "macro_p": 0.6918346092479526,
+      "macro_r": 0.5587352274155847,
+      "macro_f1": 0.501732141016781,
+      "avg_predictions": 2.6652719665271967,
+      "empty_predictions": 183,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.3956349206349206,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.16666666666666666,
+          "micro-r": 0.28,
+          "micro-f1": 0.20895522388059704,
+          "avg. #preds": 1.68,
+          "#empty preds": 24
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6918346092479526,
+          "macro-r": 0.5587352274155847,
+          "macro-f1": 0.501732141016781,
+          "micro-p": 0.3414442700156986,
+          "micro-r": 0.2201417004048583,
+          "micro-f1": 0.26769230769230773,
+          "avg. #preds": 2.6652719665271967,
+          "#empty preds": 183
+        }
+      }
+    },
+    {
+      "name": "relation_hasCapacity__capacity_context",
+      "note": "Retrospective hasCapacity policy comparison; other relations remain final.",
+      "macro_p": 0.6822875547218185,
+      "macro_r": 0.5357226751143294,
+      "macro_f1": 0.49782698062626496,
+      "avg_predictions": 2.485355648535565,
+      "empty_predictions": 177,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.35,
+          "macro-r": 0.17,
+          "macro-f1": 0.17,
+          "micro-p": 0.2073170731707317,
+          "micro-r": 0.17,
+          "micro-f1": 0.18681318681318684,
+          "avg. #preds": 0.82,
+          "#empty preds": 18
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6822875547218185,
+          "macro-r": 0.5357226751143294,
+          "macro-f1": 0.49782698062626496,
+          "micro-p": 0.3569023569023569,
+          "micro-r": 0.2145748987854251,
+          "micro-f1": 0.26801517067003794,
+          "avg. #preds": 2.485355648535565,
+          "#empty preds": 177
+        }
+      }
+    },
+    {
+      "name": "relation_hasCapacity__capacity_final",
+      "note": "Retrospective hasCapacity policy comparison; other relations remain final.",
+      "macro_p": 0.6688220569466974,
+      "macro_r": 0.5587352274155847,
+      "macro_f1": 0.501732141016781,
+      "avg_predictions": 2.688284518828452,
+      "empty_predictions": 172,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6688220569466974,
+          "macro-r": 0.5587352274155847,
+          "macro-f1": 0.501732141016781,
+          "micro-p": 0.33852140077821014,
+          "micro-r": 0.2201417004048583,
+          "micro-f1": 0.26678932842686287,
+          "avg. #preds": 2.688284518828452,
+          "#empty preds": 172
+        }
+      }
+    },
+    {
+      "name": "relation_personHasCityOfDeath__definition",
+      "note": "Retrospective personHasCityOfDeath policy comparison; other relations remain final.",
+      "macro_p": 0.6437174544362372,
+      "macro_r": 0.5733795788800198,
+      "macro_f1": 0.5080082916443961,
+      "avg_predictions": 2.728033472803347,
+      "empty_predictions": 153,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.8,
+          "macro-r": 0.52,
+          "macro-f1": 0.47,
+          "micro-p": 0.3939393939393939,
+          "micro-r": 0.21311475409836064,
+          "micro-f1": 0.2765957446808511,
+          "avg. #preds": 0.33,
+          "#empty preds": 67
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6437174544362372,
+          "macro-r": 0.5733795788800198,
+          "macro-f1": 0.5080082916443961,
+          "micro-p": 0.3389570552147239,
+          "micro-r": 0.2236842105263158,
+          "micro-f1": 0.26951219512195124,
+          "avg. #preds": 2.728033472803347,
+          "#empty preds": 153
+        }
+      }
+    },
+    {
+      "name": "relation_personHasCityOfDeath__death_t1",
+      "note": "Retrospective personHasCityOfDeath policy comparison; other relations remain final.",
+      "macro_p": 0.6479015548546472,
+      "macro_r": 0.5608272776247897,
+      "macro_f1": 0.49545599038916593,
+      "avg_predictions": 2.711297071129707,
+      "empty_predictions": 161,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.82,
+          "macro-r": 0.46,
+          "macro-f1": 0.41,
+          "micro-p": 0.28,
+          "micro-r": 0.11475409836065574,
+          "micro-f1": 0.16279069767441862,
+          "avg. #preds": 0.25,
+          "#empty preds": 75
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6479015548546472,
+          "macro-r": 0.5608272776247897,
+          "macro-f1": 0.49545599038916593,
+          "micro-p": 0.33641975308641975,
+          "micro-r": 0.22064777327935223,
+          "micro-f1": 0.2665036674816626,
+          "avg. #preds": 2.711297071129707,
+          "#empty preds": 161
+        }
+      }
+    },
+    {
+      "name": "relation_personHasCityOfDeath__death_t2",
+      "note": "Retrospective personHasCityOfDeath policy comparison; other relations remain final.",
+      "macro_p": 0.6479015548546472,
+      "macro_r": 0.5608272776247897,
+      "macro_f1": 0.49545599038916593,
+      "avg_predictions": 2.711297071129707,
+      "empty_predictions": 161,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.82,
+          "macro-r": 0.46,
+          "macro-f1": 0.41,
+          "micro-p": 0.28,
+          "micro-r": 0.11475409836065574,
+          "micro-f1": 0.16279069767441862,
+          "avg. #preds": 0.25,
+          "#empty preds": 75
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6479015548546472,
+          "macro-r": 0.5608272776247897,
+          "macro-f1": 0.49545599038916593,
+          "micro-p": 0.33641975308641975,
+          "micro-r": 0.22064777327935223,
+          "micro-f1": 0.2665036674816626,
+          "avg. #preds": 2.711297071129707,
+          "#empty preds": 161
+        }
+      }
+    },
+    {
+      "name": "relation_personHasCityOfDeath__death_t3",
+      "note": "Retrospective personHasCityOfDeath policy comparison; other relations remain final.",
+      "macro_p": 0.6479015548546472,
+      "macro_r": 0.5608272776247897,
+      "macro_f1": 0.49545599038916593,
+      "avg_predictions": 2.711297071129707,
+      "empty_predictions": 161,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.82,
+          "macro-r": 0.46,
+          "macro-f1": 0.41,
+          "micro-p": 0.28,
+          "micro-r": 0.11475409836065574,
+          "micro-f1": 0.16279069767441862,
+          "avg. #preds": 0.25,
+          "#empty preds": 75
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6479015548546472,
+          "macro-r": 0.5608272776247897,
+          "macro-f1": 0.49545599038916593,
+          "micro-p": 0.33641975308641975,
+          "micro-r": 0.22064777327935223,
+          "micro-f1": 0.2665036674816626,
+          "avg. #preds": 2.711297071129707,
+          "#empty preds": 161
+        }
+      }
+    },
+    {
+      "name": "relation_personHasCityOfDeath__death_t4",
+      "note": "Retrospective personHasCityOfDeath policy comparison; other relations remain final.",
+      "macro_p": 0.6688220569466974,
+      "macro_r": 0.5587352274155847,
+      "macro_f1": 0.501732141016781,
+      "avg_predictions": 2.688284518828452,
+      "empty_predictions": 172,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.92,
+          "macro-r": 0.45,
+          "macro-f1": 0.44,
+          "micro-p": 0.42857142857142855,
+          "micro-r": 0.09836065573770492,
+          "micro-f1": 0.16000000000000003,
+          "avg. #preds": 0.14,
+          "#empty preds": 86
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6688220569466974,
+          "macro-r": 0.5587352274155847,
+          "macro-f1": 0.501732141016781,
+          "micro-p": 0.33852140077821014,
+          "micro-r": 0.2201417004048583,
+          "micro-f1": 0.26678932842686287,
+          "avg. #preds": 2.688284518828452,
+          "#empty preds": 172
+        }
+      }
+    },
+    {
+      "name": "relation_personHasCityOfDeath__death_t5",
+      "note": "Retrospective personHasCityOfDeath policy comparison; other relations remain final.",
+      "macro_p": 0.6750982075743125,
+      "macro_r": 0.5566431772063796,
+      "macro_f1": 0.499640090807576,
+      "avg_predictions": 2.6799163179916317,
+      "empty_predictions": 176,
+      "metrics": {
+        "awardWonBy": {
+          "macro-p": 0.1783451157029259,
+          "macro-r": 0.1519486323697058,
+          "macro-f1": 0.12652150432729642,
+          "micro-p": 0.2128,
+          "micro-r": 0.09122085048010974,
+          "micro-f1": 0.12770043206913104,
+          "avg. #preds": 62.5,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.885,
+          "macro-r": 0.7575,
+          "macro-f1": 0.7269047619047619,
+          "micro-p": 0.7868852459016393,
+          "micro-r": 0.6153846153846154,
+          "micro-f1": 0.6906474820143885,
+          "avg. #preds": 0.61,
+          "#empty preds": 46
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9677345938375349,
+          "macro-f1": 0.9784437784437785,
+          "micro-p": 0.9941176470588236,
+          "micro-r": 0.9441340782122905,
+          "micro-f1": 0.9684813753581661,
+          "avg. #preds": 2.5,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.41100000000000003,
+          "macro-r": 0.51,
+          "macro-f1": 0.36471428571428566,
+          "micro-p": 0.21610169491525424,
+          "micro-r": 0.51,
+          "micro-f1": 0.3035714285714286,
+          "avg. #preds": 2.36,
+          "#empty preds": 9
+        },
+        "hasCapacity": {
+          "macro-p": 0.28563492063492063,
+          "macro-r": 0.28,
+          "macro-f1": 0.18866666666666668,
+          "micro-p": 0.1564245810055866,
+          "micro-r": 0.28,
+          "micro-f1": 0.20071684587813624,
+          "avg. #preds": 1.79,
+          "#empty preds": 13
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.95,
+          "macro-r": 0.44,
+          "macro-f1": 0.43,
+          "micro-p": 0.5,
+          "micro-r": 0.08196721311475409,
+          "micro-f1": 0.14084507042253522,
+          "avg. #preds": 0.1,
+          "#empty preds": 90
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.6750982075743125,
+          "macro-r": 0.5566431772063796,
+          "macro-f1": 0.499640090807576,
+          "micro-p": 0.33879781420765026,
+          "micro-r": 0.21963562753036436,
+          "micro-f1": 0.2665029167945963,
+          "avg. #preds": 2.6799163179916317,
+          "#empty preds": 176
+        }
+      }
+    }
+  ],
+  "paired_direct_to_final": {
+    "baseline": "direct_definition_all",
+    "comparison": "final_frozen",
+    "mean_row_f1_difference": 0.02647156361185215,
+    "improved": 56,
+    "degraded": 25,
+    "tied": 397,
+    "rows": 478,
+    "paired_bootstrap": {
+      "seed": 20260806,
+      "samples": 10000,
+      "confidence_level": 0.95,
+      "lower": 0.003307907517734395,
+      "upper": 0.050286140072467685
+    },
+    "by_relation": {
+      "awardWonBy": {
+        "improved": 6,
+        "rows": 10,
+        "degraded": 2,
+        "tied": 2,
+        "mean_row_f1_difference": 0.027202212508004604,
+        "paired_bootstrap": {
+          "seed": 20260807,
+          "samples": 10000,
+          "confidence_level": 0.95,
+          "lower": -0.015390012741455855,
+          "upper": 0.06489778869001701
+        }
+      },
+      "companyTradesAtStockExchange": {
+        "tied": 95,
+        "rows": 100,
+        "degraded": 2,
+        "improved": 3,
+        "mean_row_f1_difference": 0.01,
+        "paired_bootstrap": {
+          "seed": 20260808,
+          "samples": 10000,
+          "confidence_level": 0.95,
+          "lower": -0.03,
+          "upper": 0.05
+        }
+      },
+      "countryLandBordersCountry": {
+        "tied": 64,
+        "rows": 68,
+        "improved": 3,
+        "degraded": 1,
+        "mean_row_f1_difference": 0.0006366182836771085,
+        "paired_bootstrap": {
+          "seed": 20260809,
+          "samples": 10000,
+          "confidence_level": 0.95,
+          "lower": -0.012605042016806723,
+          "upper": 0.011077158135981669
+        }
+      },
+      "hasArea": {
+        "tied": 70,
+        "rows": 100,
+        "improved": 22,
+        "degraded": 8,
+        "mean_row_f1_difference": 0.06471428571428571,
+        "paired_bootstrap": {
+          "seed": 20260810,
+          "samples": 10000,
+          "confidence_level": 0.95,
+          "lower": 0.00928452380952381,
+          "upper": 0.12071547619047618
+        }
+      },
+      "hasCapacity": {
+        "tied": 77,
+        "rows": 100,
+        "improved": 18,
+        "degraded": 5,
+        "mean_row_f1_difference": 0.07866666666666666,
+        "paired_bootstrap": {
+          "seed": 20260811,
+          "samples": 10000,
+          "confidence_level": 0.95,
+          "lower": 0.024499999999999997,
+          "upper": 0.13333333333333333
+        }
+      },
+      "personHasCityOfDeath": {
+        "tied": 89,
+        "rows": 100,
+        "improved": 4,
+        "degraded": 7,
+        "mean_row_f1_difference": -0.03,
+        "paired_bootstrap": {
+          "seed": 20260812,
+          "samples": 10000,
+          "confidence_level": 0.95,
+          "lower": -0.1,
+          "upper": 0.03
+        }
+      }
+    }
+  },
+  "final_error_categories": {
+    "awardWonBy": {
+      "mixed_overlap": 8,
+      "rows": 10,
+      "wrong_nonempty": 2
+    },
+    "companyTradesAtStockExchange": {
+      "correct_empty": 32,
+      "rows": 100,
+      "exact_set": 36,
+      "incomplete_subset": 6,
+      "wrong_nonempty": 7,
+      "false_empty": 14,
+      "false_nonempty": 4,
+      "mixed_overlap": 1
+    },
+    "countryLandBordersCountry": {
+      "exact_set": 40,
+      "rows": 68,
+      "correct_empty": 18,
+      "incomplete_subset": 9,
+      "overcomplete_superset": 1
+    },
+    "hasArea": {
+      "wrong_nonempty": 40,
+      "rows": 100,
+      "overcomplete_superset": 28,
+      "false_empty": 9,
+      "exact_set": 23
+    },
+    "hasCapacity": {
+      "wrong_nonempty": 59,
+      "rows": 100,
+      "overcomplete_superset": 21,
+      "exact_set": 7,
+      "false_empty": 13
+    },
+    "personHasCityOfDeath": {
+      "wrong_nonempty": 7,
+      "rows": 100,
+      "false_empty": 48,
+      "exact_set": 6,
+      "correct_empty": 38,
+      "false_nonempty": 1
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "baseline": "/Users/adrianzimmermann/Documents/shk/dataset2026/runs/rebuild_muse_v8_validation/components/capacity_reasoning_candidates.jsonl",
+  "input": "/Users/adrianzimmermann/Documents/shk/dataset2026/official_release_20260808/val.jsonl",
+  "limit": 0,
+  "max_tokens": 512,
+  "min_candidates": 2,
+  "mode": "capacity_candidate_choice",
+  "model": "meta/muse-glimmer-30b",
+  "output": "/Users/adrianzimmermann/Documents/shk/dataset2026/runs/rebuild_muse_v8_validation/packs/capacity_self_choice.pack.jsonl",
+  "relation": "hasCapacity",
+  "request_count": 70,
+  "samples": 1,
+  "selected_row_count": 70,
+  "sha256": {
+    "output": "03b06836138d644750d4552dcf7f08099bd59b87506ba48212d4eff713c76bfc",
+    "source_rows": "8de7d1990eeca4912f8e2b2e6016592fab3b70d8984520b855b69e331da497ef"
+  },
+  "source_rows": "/Users/adrianzimmermann/Documents/shk/dataset2026/runs/rebuild_muse_v8_validation/packs/capacity_self_choice.pack.source_rows.jsonl",
+  "temperature": 0.0
+}

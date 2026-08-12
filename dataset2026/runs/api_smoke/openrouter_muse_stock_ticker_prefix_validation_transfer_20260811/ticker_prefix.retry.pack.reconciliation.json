@@ -1,0 +1,18 @@
+{
+  "pack": "runs/api_smoke/openrouter_muse_stock_ticker_prefix_validation_transfer_20260811/ticker_prefix.pack.jsonl",
+  "pack_sha256": "29d0472fa62f6f754d55ddc464f11effab9ffc7907ca108b370950bccdf38331",
+  "attempts": [
+    {
+      "path": "runs/api_smoke/openrouter_muse_stock_ticker_prefix_validation_transfer_20260811/ticker_prefix.responses.jsonl",
+      "sha256": "596a7cf6c3c31e38400a13821cb2366500189640e4630313e63404171523972a",
+      "rows": 100
+    }
+  ],
+  "request_count": 100,
+  "valid_response_count": 98,
+  "filled_terminal_empty_count": 0,
+  "filled_terminal_empty_request_ids": [],
+  "retry_count": 2,
+  "retry_pack": "runs/api_smoke/openrouter_muse_stock_ticker_prefix_validation_transfer_20260811/ticker_prefix.retry.pack.jsonl",
+  "retry_pack_sha256": "129d3067a8e3861bee7dcc0743767216a4f3084f827d1f2a06fb515853abc570"
+}

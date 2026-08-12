@@ -1,0 +1,114 @@
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v8-capacity-self-adjudication",
+  "split": "validation",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/Users/adrianzimmermann/Documents/shk/dataset2026/official_release_20260808/val.jsonl",
+  "input_sha256": "ba86b53ac38eb4b23b80391b291e5987ff4bbfe79827596fc09751b1bb0ce2be",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "5b3ea058141ea1ddf5004946385272a942056b464967e882fdd703f3abd725ae",
+  "submission_zip_sha256": "5250690b073a270cb7116aa33e7168b34a5ca1668aae79cb751c7585fae81322",
+  "base_v7_report": "/Users/adrianzimmermann/Documents/shk/dataset2026/runs/rebuild_muse_v8_validation/base_v7/reconstruction_report.json",
+  "direct_nonaward_responses_sha256": "9584283e125e9bf880be5b7789a014af144bcd215b5403875a8e90d1c8f88c1e",
+  "capacity_candidates_sha256": "842ef8c6a8883a3b41e1f6959745c0f63d01d52f9447e0b794577cb5d4d4a2ec",
+  "capacity_choice_pack_sha256": "03b06836138d644750d4552dcf7f08099bd59b87506ba48212d4eff713c76bfc",
+  "capacity_choice_responses_sha256": "af91c94a72f75918c0e28206c4e70154c85f82fede758f33b55f6f5cecca9310",
+  "capacity_choice_component_sha256": "7be58dbe74679bbbb903e312c862325284a06a1c64a4628405a464442cb0561d",
+  "capacity_choice_eligible_rows": 70,
+  "capacity_choice_changed_rows": 6,
+  "response_audit": {
+    "requests": 70,
+    "errors": 0,
+    "blank_final_content": 0
+  },
+  "frozen_policy": "fallback_nonempty_strict_single_listed_candidate",
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 68,
+      "hasArea": 100,
+      "hasCapacity": 97,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 142,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  },
+  "metrics": {
+    "awardWonBy": {
+      "macro-p": 0.7300566176532671,
+      "macro-r": 0.213620213158123,
+      "macro-f1": 0.20527477335948646,
+      "micro-p": 0.5621301775147929,
+      "micro-r": 0.13031550068587106,
+      "micro-f1": 0.21158129175946547,
+      "avg. #preds": 33.8,
+      "#empty preds": 4
+    },
+    "companyTradesAtStockExchange": {
+      "macro-p": 0.905,
+      "macro-r": 0.8275,
+      "macro-f1": 0.7969047619047619,
+      "micro-p": 0.84375,
+      "micro-r": 0.7105263157894737,
+      "micro-f1": 0.7714285714285714,
+      "avg. #preds": 0.64,
+      "#empty preds": 43
+    },
+    "countryLandBordersCountry": {
+      "macro-p": 0.9963235294117647,
+      "macro-r": 0.9933823529411764,
+      "macro-f1": 0.9941643323996265,
+      "micro-p": 0.9943820224719101,
+      "micro-r": 0.9888268156424581,
+      "micro-f1": 0.9915966386554622,
+      "avg. #preds": 2.6176470588235294,
+      "#empty preds": 18
+    },
+    "hasArea": {
+      "macro-p": 0.83,
+      "macro-r": 0.82,
+      "macro-f1": 0.82,
+      "micro-p": 0.8282828282828283,
+      "micro-r": 0.82,
+      "micro-f1": 0.8241206030150754,
+      "avg. #preds": 0.99,
+      "#empty preds": 1
+    },
+    "hasCapacity": {
+      "macro-p": 0.4484536082474227,
+      "macro-r": 0.30927835051546393,
+      "macro-f1": 0.30584192439862545,
+      "micro-p": 0.35714285714285715,
+      "micro-r": 0.30927835051546393,
+      "micro-f1": 0.3314917127071823,
+      "avg. #preds": 0.865979381443299,
+      "#empty preds": 14
+    },
+    "personHasCityOfDeath": {
+      "macro-p": 0.83,
+      "macro-r": 0.6,
+      "macro-f1": 0.55,
+      "micro-p": 0.5526315789473685,
+      "micro-r": 0.3442622950819672,
+      "micro-f1": 0.4242424242424242,
+      "avg. #preds": 0.38,
+      "#empty preds": 62
+    },
+    "*** All Relations ***": {
+      "macro-p": 0.7895801393190162,
+      "macro-r": 0.6830235834349079,
+      "macro-f1": 0.6652906635661312,
+      "micro-p": 0.6916354556803995,
+      "micro-r": 0.2810755961440893,
+      "micro-f1": 0.3997113997113997,
+      "avg. #preds": 1.6863157894736842,
+      "#empty preds": 142
+    }
+  }
+}

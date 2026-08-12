@@ -1,0 +1,53 @@
+{
+  "base": "runs/candidate_muse_v12_award_residual_round2_validation/award_union.jsonl",
+  "alternate": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_validation_20260812/evaluation/consensus_min2.predictions.jsonl",
+  "relation": "awardWonBy",
+  "matching_keys": 10,
+  "policies": {
+    "base": {
+      "macro_f1": 0.23182089205545253,
+      "macro_precision": 0.43767785759068356,
+      "macro_recall": 0.2284769703903124,
+      "avg_predictions": 40.8,
+      "empty_predictions": 0,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_validation_20260812/pair_v12/base.predictions.jsonl",
+      "predictions_sha256": "8959d45a1c83a0980a2b150f34ae2e7f84e177ef48fa6498c6bcebaf979c6d2b"
+    },
+    "alternate": {
+      "macro_f1": 0.04409722274281322,
+      "macro_precision": 0.8857142857142858,
+      "macro_recall": 0.02484548927342643,
+      "avg_predictions": 2.7,
+      "empty_predictions": 6,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_validation_20260812/pair_v12/alternate.predictions.jsonl",
+      "predictions_sha256": "530ec3024fb2cec0eafab3f2a2f1504bda95fa9caf4149904888d205baa5f866"
+    },
+    "fallback_on_base_empty": {
+      "macro_f1": 0.23182089205545253,
+      "macro_precision": 0.43767785759068356,
+      "macro_recall": 0.2284769703903124,
+      "avg_predictions": 40.8,
+      "empty_predictions": 0,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_validation_20260812/pair_v12/fallback_on_base_empty.predictions.jsonl",
+      "predictions_sha256": "8959d45a1c83a0980a2b150f34ae2e7f84e177ef48fa6498c6bcebaf979c6d2b"
+    },
+    "union": {
+      "macro_f1": 0.23133128060607708,
+      "macro_precision": 0.4368573231913568,
+      "macro_recall": 0.2284769703903124,
+      "avg_predictions": 40.9,
+      "empty_predictions": 0,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_validation_20260812/pair_v12/union.predictions.jsonl",
+      "predictions_sha256": "6a42c30bc9be2e15e5db21fc819bf0a6fe8fb51d4fb9539f4311a173618b6186"
+    },
+    "intersection": {
+      "macro_f1": 0.042244099887631344,
+      "macro_precision": 0.8857142857142858,
+      "macro_recall": 0.02361092137219186,
+      "avg_predictions": 2.6,
+      "empty_predictions": 6,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_validation_20260812/pair_v12/intersection.predictions.jsonl",
+      "predictions_sha256": "5b97f9fc6a5129105c18e277824f64ee5175c8c1b12ac4d36e4de00997c0b66e"
+    }
+  }
+}

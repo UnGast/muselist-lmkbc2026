@@ -1,0 +1,8 @@
+{
+  "prediction_file": "runs/verification_packs/test_deathcity_8b_fallback_added.jsonl",
+  "request_count": 11,
+  "model": "mlx-community/Qwen3-8B-4bit",
+  "temperature": 0.0,
+  "max_tokens": 64,
+  "output": "runs/verification_packs/test_deathcity_8b_fallback_added.verify.jsonl"
+}

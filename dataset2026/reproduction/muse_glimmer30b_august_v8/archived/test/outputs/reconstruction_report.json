@@ -1,0 +1,42 @@
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v8-capacity-self-adjudication",
+  "split": "test",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/Users/adrianzimmermann/Documents/shk/dataset2026/official_release_20260808/test.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "5670ebb6d1541b7ca10e464c39e6c5bc1ddc2d3d693eebaf623af2c663689daa",
+  "submission_zip_sha256": "f9da1fc4faf1c136a58c028b3000f74721e5297270802ff49c166dd9da6a264b",
+  "base_v7_report": "/Users/adrianzimmermann/Documents/shk/dataset2026/runs/rebuild_muse_v8_test/base_v7/reconstruction_report.json",
+  "direct_nonaward_responses_sha256": "0d454639447e404c4ed227d02c35678781b312bb6b08d62714d678043f868de2",
+  "capacity_candidates_sha256": "7339eef3a04dcba54933eb4ee9bcf878befcae43943b57e529c33c8432a805cf",
+  "capacity_choice_pack_sha256": "31646d752fbc94c38c3d9e5e5be58e6db2e0ec6507e27f1c45eb05293a0d2859",
+  "capacity_choice_responses_sha256": "f1b8658957e7df45f690f2a4ef14fb7a9d8d31797b6e44e7b804053eff163495",
+  "capacity_choice_component_sha256": "b9ff7b434851dc17bd2e019e5a6b8b7c045680e108383f8e51c8be8d8de36150",
+  "capacity_choice_eligible_rows": 67,
+  "capacity_choice_changed_rows": 10,
+  "response_audit": {
+    "requests": 67,
+    "errors": 0,
+    "blank_final_content": 0
+  },
+  "frozen_policy": "fallback_nonempty_strict_single_listed_candidate",
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 67,
+      "hasArea": 100,
+      "hasCapacity": 98,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 149,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  }
+}

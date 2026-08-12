@@ -1,0 +1,32 @@
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v7-stock-rdf-fallback",
+  "split": "test",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/Users/adrianzimmermann/Documents/shk/dataset2026/official_release_20260808/test.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "1dc32c833c7fc5a3bb3c4b5e5aaaaa9e3bdda0e8bfa9ca7f4ab836845ff8f3b8",
+  "submission_zip_sha256": "de8346e93a53d995c3de84daf17c0db435bb899e9377bf9cedd4e61075f7cadb",
+  "base_v6_report": "/Users/adrianzimmermann/Documents/shk/dataset2026/runs/api_smoke/openrouter_muse_glimmer30b_august_candidate_v7_test_20260811/rebuild/base_v6/reconstruction_report.json",
+  "stock_rdf_pack_sha256": "88ed36b183976647a60e572f3a11bd0da4de84f7f077933a72dfedf7fd74a31a",
+  "stock_rdf_responses_sha256": "ac0038c1649962d87432d0023d0afdf764f76a8a05a56f5673d18f7c3f836456",
+  "stock_fallback_changed_rows": 9,
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 67,
+      "hasArea": 100,
+      "hasCapacity": 98,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 149,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  }
+}

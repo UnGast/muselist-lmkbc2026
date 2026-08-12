@@ -1,0 +1,181 @@
+{
+  "metrics": {
+    "*** All Relations ***": {
+      "#empty preds": 160,
+      "avg. #preds": 1.9246861924686192,
+      "macro-f1": 0.5135797074933258,
+      "macro-p": 0.6609912811821235,
+      "macro-r": 0.5571894446588134,
+      "micro-f1": 0.27900552486187846,
+      "micro-p": 0.4391304347826087,
+      "micro-r": 0.20445344129554655
+    },
+    "awardWonBy": {
+      "#empty preds": 0,
+      "avg. #preds": 33.9,
+      "macro-f1": 0.14331137238232944,
+      "macro-p": 0.2720499071721712,
+      "macro-r": 0.1280602165960441,
+      "micro-f1": 0.1146355036171397,
+      "micro-p": 0.30383480825958703,
+      "micro-r": 0.07064471879286695
+    },
+    "companyTradesAtStockExchange": {
+      "#empty preds": 53,
+      "avg. #preds": 0.54,
+      "macro-f1": 0.7302380952380951,
+      "macro-p": 0.925,
+      "macro-r": 0.7325,
+      "micro-f1": 0.6818181818181818,
+      "micro-p": 0.8333333333333334,
+      "micro-r": 0.5769230769230769
+    },
+    "countryLandBordersCountry": {
+      "#empty preds": 18,
+      "avg. #preds": 2.5,
+      "macro-f1": 0.9784437784437785,
+      "macro-p": 0.9963235294117647,
+      "macro-r": 0.9677345938375349,
+      "micro-f1": 0.9684813753581661,
+      "micro-p": 0.9941176470588236,
+      "micro-r": 0.9441340782122905
+    },
+    "hasArea": {
+      "#empty preds": 9,
+      "avg. #preds": 1.8,
+      "macro-f1": 0.36766666666666664,
+      "macro-p": 0.4206666666666667,
+      "macro-r": 0.47,
+      "micro-f1": 0.33571428571428574,
+      "micro-p": 0.2611111111111111,
+      "micro-r": 0.47
+    },
+    "hasCapacity": {
+      "#empty preds": 13,
+      "avg. #preds": 1.44,
+      "macro-f1": 0.20733333333333334,
+      "macro-p": 0.3091666666666667,
+      "macro-r": 0.27,
+      "micro-f1": 0.22131147540983606,
+      "micro-p": 0.1875,
+      "micro-r": 0.27
+    },
+    "personHasCityOfDeath": {
+      "#empty preds": 67,
+      "avg. #preds": 0.33,
+      "macro-f1": 0.47,
+      "macro-p": 0.8,
+      "macro-r": 0.52,
+      "micro-f1": 0.2765957446808511,
+      "micro-p": 0.3939393939393939,
+      "micro-r": 0.21311475409836064
+    }
+  },
+  "model": "google/gemma-4-31B-it",
+  "policies": {
+    "awardWonBy": "award_concise",
+    "companyTradesAtStockExchange": "stock_direct",
+    "countryLandBordersCountry": "border_direct",
+    "hasArea": "area_expanded",
+    "hasCapacity": "capacity_final",
+    "personHasCityOfDeath": "definition"
+  },
+  "predictions": "/Users/adrianzimmermann/Documents/shk/dataset2026/runs/alternative_gemma_supported_v1_clean_20260810/validation/predictions.jsonl",
+  "predictions_sha256": "1fbf33792532aeac68eff2111f8f8b7d02cf445111217d9edd2c7233a0483fa0",
+  "response_audit": {
+    "area_numeric": {
+      "actual": 100,
+      "duplicate_request_ids": 0,
+      "empty_raw": 0,
+      "errors": 0,
+      "expected": 100
+    },
+    "award_concise": {
+      "actual": 30,
+      "duplicate_request_ids": 0,
+      "empty_raw": 0,
+      "errors": 0,
+      "expected": 30
+    },
+    "border_direct": {
+      "actual": 68,
+      "duplicate_request_ids": 0,
+      "empty_raw": 0,
+      "errors": 0,
+      "expected": 68
+    },
+    "capacity_context_fewshot3": {
+      "actual": 100,
+      "duplicate_request_ids": 0,
+      "empty_raw": 0,
+      "errors": 0,
+      "expected": 100
+    },
+    "capacity_numeric": {
+      "actual": 100,
+      "duplicate_request_ids": 0,
+      "empty_raw": 0,
+      "errors": 0,
+      "expected": 100
+    },
+    "definition": {
+      "actual": 478,
+      "duplicate_request_ids": 0,
+      "empty_raw": 0,
+      "errors": 0,
+      "expected": 478
+    },
+    "stock_direct": {
+      "actual": 100,
+      "duplicate_request_ids": 0,
+      "empty_raw": 0,
+      "errors": 0,
+      "expected": 100
+    }
+  },
+  "split": "validation",
+  "structure": {
+    "duplicate_object_rows": 0,
+    "empty_row_count": 160,
+    "exact_input_key_order": true,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 68,
+      "hasArea": 100,
+      "hasCapacity": 100,
+      "personHasCityOfDeath": 100
+    },
+    "row_count": 478,
+    "schema_errors": 0,
+    "unique_key_count": 478
+  },
+  "submission_zip": "/Users/adrianzimmermann/Documents/shk/dataset2026/runs/alternative_gemma_supported_v1_clean_20260810/validation/submission.zip",
+  "submission_zip_sha256": "e8eac9d4ea0b4570e4334d46aea40efca0a4a1724395b6008c3fd0d7eb77d2b3",
+  "support_changes": {
+    "hasArea": 26,
+    "hasCapacity": 18
+  },
+  "support_policies": {
+    "hasArea": {
+      "min_sources": 1,
+      "min_total": 2,
+      "sources": [
+        "area_numeric",
+        "definition"
+      ],
+      "tolerance": 0.2
+    },
+    "hasCapacity": {
+      "min_sources": 1,
+      "min_total": 3,
+      "sources": [
+        "capacity_numeric",
+        "capacity_context_fewshot3",
+        "definition"
+      ],
+      "tolerance": 0.33
+    }
+  },
+  "system_id": "lmkbc2026-gemma31b-supported-v1"
+}

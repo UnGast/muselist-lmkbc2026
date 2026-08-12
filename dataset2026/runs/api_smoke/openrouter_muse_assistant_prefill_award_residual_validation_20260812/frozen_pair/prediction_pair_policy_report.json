@@ -1,0 +1,53 @@
+{
+  "base": "runs/candidate_muse_v9_stock_ticker_prefix_validation/companyTradesAtStockExchange_replace_covered.jsonl",
+  "alternate": "runs/api_smoke/openrouter_muse_assistant_prefill_award_residual_validation_20260812/evaluation/wikitext_residual_prefill.predictions.jsonl",
+  "relation": "awardWonBy",
+  "matching_keys": 10,
+  "policies": {
+    "base": {
+      "macro_f1": 0.20527477335948646,
+      "macro_precision": 0.7300566176532671,
+      "macro_recall": 0.213620213158123,
+      "avg_predictions": 33.8,
+      "empty_predictions": 4,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_residual_validation_20260812/frozen_pair/base.predictions.jsonl",
+      "predictions_sha256": "40c76521b06bf16f8cd45c61016efa5298ccf5c48a58314b7c8c465a3011e9fd"
+    },
+    "alternate": {
+      "macro_f1": 0.019578627743447687,
+      "macro_precision": 0.6575757575757576,
+      "macro_recall": 0.0105288883797304,
+      "avg_predictions": 3.1,
+      "empty_predictions": 4,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_residual_validation_20260812/frozen_pair/alternate.predictions.jsonl",
+      "predictions_sha256": "8ba97ffbe01ff0a284b403e1417b0208d70334236a5919795e27069070620889"
+    },
+    "fallback_on_base_empty": {
+      "macro_f1": 0.219313234897948,
+      "macro_precision": 0.4967232843199338,
+      "macro_recall": 0.22129195868071055,
+      "avg_predictions": 35.4,
+      "empty_predictions": 0,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_residual_validation_20260812/frozen_pair/fallback_on_base_empty.predictions.jsonl",
+      "predictions_sha256": "4dff90530eb8e209af06a0ba9293d4a9c2dea8fc827966c46581cf7f085fd8b7"
+    },
+    "union": {
+      "macro_f1": 0.22460021807546057,
+      "macro_precision": 0.4904937091565351,
+      "macro_recall": 0.2241491015378534,
+      "avg_predictions": 36.9,
+      "empty_predictions": 0,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_residual_validation_20260812/frozen_pair/union.predictions.jsonl",
+      "predictions_sha256": "4941f64130a519ad0fc2d5e369e3834baef7d067c867565611315668426f5365"
+    },
+    "intersection": {
+      "macro_f1": 0.0,
+      "macro_precision": 1.0,
+      "macro_recall": 0.0,
+      "avg_predictions": 0.0,
+      "empty_predictions": 10,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_residual_validation_20260812/frozen_pair/intersection.predictions.jsonl",
+      "predictions_sha256": "9ee193c32472c89bb94a2612fb7f2e1fcad64dbf958e7a80e852445c8e6eff64"
+    }
+  }
+}

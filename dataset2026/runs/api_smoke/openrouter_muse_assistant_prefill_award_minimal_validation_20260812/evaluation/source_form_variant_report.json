@@ -1,0 +1,158 @@
+{
+  "consensus": {
+    "1": {
+      "avg_predictions": 22.9,
+      "empty_predictions": 0,
+      "macro_f1": 0.16956797322760414,
+      "macro_precision": 0.3904800068086072,
+      "macro_recall": 0.14588290162396159,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_validation_20260812/evaluation/consensus_min1.predictions.jsonl",
+      "predictions_sha256": "cbac38bdd71069b2601f8ad70445ac28b1dabdd4d47314be8ee84ee140222133"
+    },
+    "2": {
+      "avg_predictions": 2.7,
+      "empty_predictions": 6,
+      "macro_f1": 0.04409722274281322,
+      "macro_precision": 0.8857142857142858,
+      "macro_recall": 0.02484548927342643,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_validation_20260812/evaluation/consensus_min2.predictions.jsonl",
+      "predictions_sha256": "2f1a20b605dca90363ab3ff93a1f37ac5ef26d38d8553a3f73392d4317b91049"
+    },
+    "3": {
+      "avg_predictions": 0.0,
+      "empty_predictions": 10,
+      "macro_f1": 0.0,
+      "macro_precision": 1.0,
+      "macro_recall": 0.0,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_validation_20260812/evaluation/consensus_min3.predictions.jsonl",
+      "predictions_sha256": "9f7cf0bd3d12e46009810133b995ee8a92dee7410908143c2ec4be1e1d4625f8"
+    }
+  },
+  "errors_or_empty_raw": 0,
+  "gold": "official_release_20260808/val.jsonl",
+  "individual": {
+    "json_ledger": {
+      "avg_predictions": 1.0,
+      "empty_predictions": 0,
+      "macro_f1": 0.0,
+      "macro_precision": 0.0,
+      "macro_recall": 0.0,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_validation_20260812/evaluation/json_ledger.predictions.jsonl",
+      "predictions_sha256": "d0108b8e2e537b6c7ef9839123bdd37994eab8e61125b4fa6ca88b556c737015"
+    },
+    "tsv_ledger": {
+      "avg_predictions": 9.2,
+      "empty_predictions": 1,
+      "macro_f1": 0.09799189368770764,
+      "macro_precision": 0.33192570869990223,
+      "macro_recall": 0.06647351244687309,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_validation_20260812/evaluation/tsv_ledger.predictions.jsonl",
+      "predictions_sha256": "6e4728f9ae1a39a028ffac0b7128d4610ceb48a06692f6f0f1b42e59a6fe319c"
+    },
+    "wikitext_ledger": {
+      "avg_predictions": 15.4,
+      "empty_predictions": 0,
+      "macro_f1": 0.14313977568115505,
+      "macro_precision": 0.44248102877514645,
+      "macro_recall": 0.10795858215421861,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_validation_20260812/evaluation/wikitext_ledger.predictions.jsonl",
+      "predictions_sha256": "a35bee4c7567c955d0c08fc0232fd9f9b35400043ccf8707af90411450d42d8e"
+    }
+  },
+  "leave_one_subject_out": {
+    "avg_predictions": 22.9,
+    "empty_predictions": 0,
+    "folds": [
+      {
+        "heldout_subject": "honorary doctor of Stockholm University",
+        "selected_policy": "consensus_min1",
+        "train_macro_f1": 0.1884088591417824,
+        "train_macro_precision": 0.4338666742317858,
+        "train_macro_recall": 0.16209211291551287
+      },
+      {
+        "heldout_subject": "Grammy Award for Best Rock Album",
+        "selected_policy": "consensus_min1",
+        "train_macro_f1": 0.1487263194592427,
+        "train_macro_precision": 0.40118693566969427,
+        "train_macro_recall": 0.11158706241046239
+      },
+      {
+        "heldout_subject": "honorary doctor of the Yale University",
+        "selected_policy": "consensus_min1",
+        "train_macro_f1": 0.1884088591417824,
+        "train_macro_precision": 0.4338666742317858,
+        "train_macro_recall": 0.16209211291551287
+      },
+      {
+        "heldout_subject": "Order of the Aztec Eagle",
+        "selected_policy": "consensus_min1",
+        "train_macro_f1": 0.18635124597305813,
+        "train_macro_precision": 0.4298984202635318,
+        "train_macro_recall": 0.160703224026624
+      },
+      {
+        "heldout_subject": "AAAI Fellow",
+        "selected_policy": "consensus_min1",
+        "train_macro_f1": 0.18225311891402002,
+        "train_macro_precision": 0.33285657322168477,
+        "train_macro_recall": 0.1589175097409097
+      },
+      {
+        "heldout_subject": "Sakharov Prize",
+        "selected_policy": "consensus_min1",
+        "train_macro_f1": 0.148004818737742,
+        "train_macro_precision": 0.37672381708892866,
+        "train_macro_recall": 0.13084211291551287
+      },
+      {
+        "heldout_subject": "Presidential Medal of Freedom",
+        "selected_policy": "consensus_min1",
+        "train_macro_f1": 0.18249684384009573,
+        "train_macro_precision": 0.36873257461492753,
+        "train_macro_recall": 0.15899557375339995
+      },
+      {
+        "heldout_subject": "Turing Award",
+        "selected_policy": "consensus_min1",
+        "train_macro_f1": 0.11656257676918422,
+        "train_macro_precision": 0.3419863323514439,
+        "train_macro_recall": 0.10310720207875018
+      },
+      {
+        "heldout_subject": "Félix Houphouët-Boigny Peace Prize",
+        "selected_policy": "consensus_min1",
+        "train_macro_f1": 0.17701284774577097,
+        "train_macro_precision": 0.41164445200956357,
+        "train_macro_recall": 0.15442927766647074
+      },
+      {
+        "heldout_subject": "American Library Association Honorary Membership",
+        "selected_policy": "consensus_min1",
+        "train_macro_f1": 0.177454242553363,
+        "train_macro_precision": 0.3740376144027259,
+        "train_macro_recall": 0.15606282781646033
+      }
+    ],
+    "macro_f1": 0.16956797322760414,
+    "macro_precision": 0.3904800068086072,
+    "macro_recall": 0.14588290162396159,
+    "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_validation_20260812/evaluation/leave_one_subject_out.predictions.jsonl",
+    "predictions_sha256": "cbac38bdd71069b2601f8ad70445ac28b1dabdd4d47314be8ee84ee140222133",
+    "selection_counts": {
+      "consensus_min1": 10
+    },
+    "selection_rule": "Highest train-fold macro-F1, then precision, recall, fewer predictions, and policy name."
+  },
+  "relation": "awardWonBy",
+  "response_count": 30,
+  "responses": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_validation_20260812/prefill.parsed.responses.jsonl",
+  "responses_sha256": "74d0e7f8f240307539c5cbdcdd261931779e105acebd826ed389990b7e2166d9",
+  "subject_count": 10,
+  "variant_field": "variant",
+  "variants": [
+    "json_ledger",
+    "tsv_ledger",
+    "wikitext_ledger"
+  ]
+}

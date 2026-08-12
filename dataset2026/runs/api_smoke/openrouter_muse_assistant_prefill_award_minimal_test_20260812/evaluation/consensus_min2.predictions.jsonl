@@ -1,0 +1,10 @@
+{"SubjectEntity": "Max Planck Medal", "Relation": "awardWonBy", "ObjectEntities": ["Albert Einstein", "Arnold Sommerfeld", "Enrico Fermi", "Erwin Schrödinger", "Fritz London", "Hans Bethe", "Hans Jensen", "Lise Meitner", "Maria Goeppert-Mayer", "Max Born", "Max Planck", "Max von Laue", "Otto Hahn", "Paul Dirac", "Peter Debye", "Victor Weisskopf", "Walther Bothe", "Werner Heisenberg", "Wolfgang Pauli"]}
+{"SubjectEntity": "Best Female Tennis Player ESPY Award", "Relation": "awardWonBy", "ObjectEntities": ["Amélie Mauresmo", "Angelique Kerber", "Justine Henin", "Kim Clijsters", "Maria Sharapova", "Naomi Osaka", "Serena Williams", "Simona Halep", "Venus Williams"]}
+{"SubjectEntity": "Franklin Medal (Franklin Institute)", "Relation": "awardWonBy", "ObjectEntities": ["Alexander Graham Bell", "Edward Teller", "John Bardeen", "Richard Feynman", "William Shockley"]}
+{"SubjectEntity": "BBC World Sport Star of the Year", "Relation": "awardWonBy", "ObjectEntities": ["Cristiano Ronaldo", "Lewis Hamilton", "Lionel Messi", "Michael Schumacher", "Roger Federer", "Tiger Woods", "Usain Bolt"]}
+{"SubjectEntity": "Pulitzer Prize for Biography", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Nobel Prize in Literature", "Relation": "awardWonBy", "ObjectEntities": ["Anatole France", "Bjørnstjerne Bjørnson", "Carl Spitteler", "Frederic Mistral", "Gerhart Hauptmann", "Grazia Deledda", "Henrik Pontoppidan", "Jacinto Benavente", "Karl Adolph Gjellerup", "Knut Hamsun", "Rabindranath Tagore", "Romain Rolland", "Rudyard Kipling", "Selma Lagerlöf", "Sully Prudhomme", "Theodor Mommsen", "Verner von Heidenstam", "William Butler Yeats"]}
+{"SubjectEntity": "Sydney Peace Prize", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Aga Khan Award for Architecture", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Mark Twain Prize for American Humor", "Relation": "awardWonBy", "ObjectEntities": ["Billy Crystal", "David Letterman", "Ellen DeGeneres", "Jon Stewart", "Richard Pryor", "Steve Martin", "Tina Fey", "Whoopi Goldberg"]}
+{"SubjectEntity": "iF product design award", "Relation": "awardWonBy", "ObjectEntities": []}

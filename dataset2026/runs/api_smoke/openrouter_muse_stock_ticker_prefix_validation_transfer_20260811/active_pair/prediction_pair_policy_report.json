@@ -1,0 +1,53 @@
+{
+  "base": "reproduction/muse_glimmer30b_august_v8/archived/validation/outputs/predictions.jsonl",
+  "alternate": "runs/api_smoke/openrouter_muse_stock_ticker_prefix_validation_transfer_20260811/evaluation/ticker_prefix.predictions.jsonl",
+  "relation": "companyTradesAtStockExchange",
+  "matching_keys": 100,
+  "policies": {
+    "base": {
+      "macro_f1": 0.7969047619047619,
+      "macro_precision": 0.905,
+      "macro_recall": 0.8275,
+      "avg_predictions": 0.64,
+      "empty_predictions": 43,
+      "predictions": "runs/api_smoke/openrouter_muse_stock_ticker_prefix_validation_transfer_20260811/active_pair/base.predictions.jsonl",
+      "predictions_sha256": "782f9e9ca980c861819a14250bcb48155868e3c8fa4dcc6f653481e310c5a640"
+    },
+    "alternate": {
+      "macro_f1": 0.804,
+      "macro_precision": 0.91,
+      "macro_recall": 0.8375,
+      "avg_predictions": 0.6,
+      "empty_predictions": 40,
+      "predictions": "runs/api_smoke/openrouter_muse_stock_ticker_prefix_validation_transfer_20260811/active_pair/alternate.predictions.jsonl",
+      "predictions_sha256": "35d008ed9e0551c252e56ab7592a0ab8c2a12859e9f6624fb3dc21087c0cb3d1"
+    },
+    "fallback_on_base_empty": {
+      "macro_f1": 0.8269047619047619,
+      "macro_precision": 0.885,
+      "macro_recall": 0.8775,
+      "avg_predictions": 0.71,
+      "empty_predictions": 36,
+      "predictions": "runs/api_smoke/openrouter_muse_stock_ticker_prefix_validation_transfer_20260811/active_pair/fallback_on_base_empty.predictions.jsonl",
+      "predictions_sha256": "22ee28ed87a49a51e4111f7d241eeb3fb45f2712ca5effda96dab61567d20bc2"
+    },
+    "union": {
+      "macro_f1": 0.8359047619047619,
+      "macro_precision": 0.8883333333333333,
+      "macro_recall": 0.8975,
+      "avg_predictions": 0.76,
+      "empty_predictions": 36,
+      "predictions": "runs/api_smoke/openrouter_muse_stock_ticker_prefix_validation_transfer_20260811/active_pair/union.predictions.jsonl",
+      "predictions_sha256": "35916e9991cdd52efc6e53af9113453049e71e9f0774eb56e69cf24346e8f695"
+    },
+    "intersection": {
+      "macro_f1": 0.7440000000000001,
+      "macro_precision": 0.95,
+      "macro_recall": 0.7575,
+      "avg_predictions": 0.48,
+      "empty_predictions": 52,
+      "predictions": "runs/api_smoke/openrouter_muse_stock_ticker_prefix_validation_transfer_20260811/active_pair/intersection.predictions.jsonl",
+      "predictions_sha256": "57741fbab2068c94394f21cc76d344c22cb91dbe9bf9d5af93cc5265b2b721d8"
+    }
+  }
+}

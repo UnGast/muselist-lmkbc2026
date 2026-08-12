@@ -1,0 +1,10 @@
+{"SubjectEntity": "honorary doctor of Stockholm University", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Grammy Award for Best Rock Album", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "honorary doctor of the Yale University", "Relation": "awardWonBy", "ObjectEntities": ["Kofi Annan", "Jane Goodall", "Elie Wiesel", "Muhammad Yunus", "Bill Gates", "Jimmy Carter"]}
+{"SubjectEntity": "Order of the Aztec Eagle", "Relation": "awardWonBy", "ObjectEntities": ["King Harald V", "King Carl XVI Gustaf", "Queen Margrethe II", "Emperor Akihito", "François Mitterrand", "Jacques Chirac", "Mikhail Gorbachev", "Lech Wałęsa", "Shimon Peres"]}
+{"SubjectEntity": "AAAI Fellow", "Relation": "awardWonBy", "ObjectEntities": ["Raj Reddy", "Patrick Henry Winston", "James Allen", "Geoffrey E. Hinton", "Yoshua Bengio", "Moshe Y. Vardi", "Joseph Y. Halpern", "Henry A. Kautz", "Daniel S. Weld", "Eric Horvitz", "David Heckerman", "Peter Norvig", "Craig Boutilier", "John H. Holland", "David Waltz"]}
+{"SubjectEntity": "Sakharov Prize", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Presidential Medal of Freedom", "Relation": "awardWonBy", "ObjectEntities": ["Winston Churchill", "George C. Marshall", "Eleanor Roosevelt", "Pope John Paul II", "Leonard Bernstein", "Pelé", "Jack Nicklaus", "James Earl Jones"]}
+{"SubjectEntity": "Turing Award", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Félix Houphouët-Boigny Peace Prize", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "American Library Association Honorary Membership", "Relation": "awardWonBy", "ObjectEntities": ["Andrew Carnegie", "John D. Rockefeller Jr"]}

@@ -1,0 +1,158 @@
+{
+  "consensus": {
+    "1": {
+      "avg_predictions": 26.7,
+      "empty_predictions": 0,
+      "macro_f1": 0.0,
+      "macro_precision": 0.0,
+      "macro_recall": 1.0,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_test_20260812/evaluation/consensus_min1.predictions.jsonl",
+      "predictions_sha256": "80c5d0b7b805a093eac2828d2f2d25f3223a3b29d38e2b392abe979935276ccd"
+    },
+    "2": {
+      "avg_predictions": 6.6,
+      "empty_predictions": 4,
+      "macro_f1": 0.4,
+      "macro_precision": 0.4,
+      "macro_recall": 1.0,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_test_20260812/evaluation/consensus_min2.predictions.jsonl",
+      "predictions_sha256": "3b96556641ae1305e7220b4ab824fb0c159d0f8448f975b74316e184e5317156"
+    },
+    "3": {
+      "avg_predictions": 2.7,
+      "empty_predictions": 5,
+      "macro_f1": 0.5,
+      "macro_precision": 0.5,
+      "macro_recall": 1.0,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_test_20260812/evaluation/consensus_min3.predictions.jsonl",
+      "predictions_sha256": "7771ed2038914ff8d2c0bf7d978fc0c1d7b6d178db7c98bae1bb2611e67dd3ce"
+    }
+  },
+  "errors_or_empty_raw": 0,
+  "gold": "official_release_20260808/test.jsonl",
+  "individual": {
+    "json_ledger": {
+      "avg_predictions": 8.0,
+      "empty_predictions": 2,
+      "macro_f1": 0.2,
+      "macro_precision": 0.2,
+      "macro_recall": 1.0,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_test_20260812/evaluation/json_ledger.predictions.jsonl",
+      "predictions_sha256": "df4a6c8d705e8d1c159b10aab7ddaa6aada131a30fc2289a0b8a5df21be62646"
+    },
+    "tsv_ledger": {
+      "avg_predictions": 10.6,
+      "empty_predictions": 0,
+      "macro_f1": 0.0,
+      "macro_precision": 0.0,
+      "macro_recall": 1.0,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_test_20260812/evaluation/tsv_ledger.predictions.jsonl",
+      "predictions_sha256": "2f399a9707291a87d818ad5d1cde2d2c311f65259f7de0e00f0a7daa12cc8006"
+    },
+    "wikitext_ledger": {
+      "avg_predictions": 17.4,
+      "empty_predictions": 0,
+      "macro_f1": 0.0,
+      "macro_precision": 0.0,
+      "macro_recall": 1.0,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_test_20260812/evaluation/wikitext_ledger.predictions.jsonl",
+      "predictions_sha256": "afab0730fbf943caf924d8139793c2b150e622fa4ce6f9ecd9dbb63a17614f3d"
+    }
+  },
+  "leave_one_subject_out": {
+    "avg_predictions": 2.7,
+    "empty_predictions": 5,
+    "folds": [
+      {
+        "heldout_subject": "Max Planck Medal",
+        "selected_policy": "consensus_min3",
+        "train_macro_f1": 0.5555555555555556,
+        "train_macro_precision": 0.5555555555555556,
+        "train_macro_recall": 1.0
+      },
+      {
+        "heldout_subject": "Best Female Tennis Player ESPY Award",
+        "selected_policy": "consensus_min3",
+        "train_macro_f1": 0.5555555555555556,
+        "train_macro_precision": 0.5555555555555556,
+        "train_macro_recall": 1.0
+      },
+      {
+        "heldout_subject": "Franklin Medal (Franklin Institute)",
+        "selected_policy": "consensus_min3",
+        "train_macro_f1": 0.4444444444444444,
+        "train_macro_precision": 0.4444444444444444,
+        "train_macro_recall": 1.0
+      },
+      {
+        "heldout_subject": "BBC World Sport Star of the Year",
+        "selected_policy": "consensus_min3",
+        "train_macro_f1": 0.5555555555555556,
+        "train_macro_precision": 0.5555555555555556,
+        "train_macro_recall": 1.0
+      },
+      {
+        "heldout_subject": "Pulitzer Prize for Biography",
+        "selected_policy": "consensus_min3",
+        "train_macro_f1": 0.4444444444444444,
+        "train_macro_precision": 0.4444444444444444,
+        "train_macro_recall": 1.0
+      },
+      {
+        "heldout_subject": "Nobel Prize in Literature",
+        "selected_policy": "consensus_min3",
+        "train_macro_f1": 0.5555555555555556,
+        "train_macro_precision": 0.5555555555555556,
+        "train_macro_recall": 1.0
+      },
+      {
+        "heldout_subject": "Sydney Peace Prize",
+        "selected_policy": "consensus_min3",
+        "train_macro_f1": 0.4444444444444444,
+        "train_macro_precision": 0.4444444444444444,
+        "train_macro_recall": 1.0
+      },
+      {
+        "heldout_subject": "Aga Khan Award for Architecture",
+        "selected_policy": "consensus_min3",
+        "train_macro_f1": 0.4444444444444444,
+        "train_macro_precision": 0.4444444444444444,
+        "train_macro_recall": 1.0
+      },
+      {
+        "heldout_subject": "Mark Twain Prize for American Humor",
+        "selected_policy": "consensus_min3",
+        "train_macro_f1": 0.5555555555555556,
+        "train_macro_precision": 0.5555555555555556,
+        "train_macro_recall": 1.0
+      },
+      {
+        "heldout_subject": "iF product design award",
+        "selected_policy": "consensus_min3",
+        "train_macro_f1": 0.4444444444444444,
+        "train_macro_precision": 0.4444444444444444,
+        "train_macro_recall": 1.0
+      }
+    ],
+    "macro_f1": 0.5,
+    "macro_precision": 0.5,
+    "macro_recall": 1.0,
+    "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_test_20260812/evaluation/leave_one_subject_out.predictions.jsonl",
+    "predictions_sha256": "7771ed2038914ff8d2c0bf7d978fc0c1d7b6d178db7c98bae1bb2611e67dd3ce",
+    "selection_counts": {
+      "consensus_min3": 10
+    },
+    "selection_rule": "Highest train-fold macro-F1, then precision, recall, fewer predictions, and policy name."
+  },
+  "relation": "awardWonBy",
+  "response_count": 30,
+  "responses": "runs/api_smoke/openrouter_muse_assistant_prefill_award_minimal_test_20260812/prefill.parsed.responses.jsonl",
+  "responses_sha256": "d037bc80a72a6a4667441dc8ffa5bd953b7ec05bdb607cafa4a66a00a2b25119",
+  "subject_count": 10,
+  "variant_field": "variant",
+  "variants": [
+    "json_ledger",
+    "tsv_ledger",
+    "wikitext_ledger"
+  ]
+}

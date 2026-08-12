@@ -1,0 +1,10 @@
+{"SubjectEntity": "honorary doctor of Stockholm University", "Relation": "awardWonBy", "ObjectEntities": ["Dag Hammarskjöld", "Bertrand Russell", "Linus Pauling", "Albert Schweitzer"]}
+{"SubjectEntity": "Grammy Award for Best Rock Album", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "honorary doctor of the Yale University", "Relation": "awardWonBy", "ObjectEntities": ["Winston Churchill", "Albert Einstein", "Nelson Mandela", "Desmond Tutu", "Malala Yousafzai", "Yo-Yo Ma", "Maya Angelou", "Toni Morrison"]}
+{"SubjectEntity": "Order of the Aztec Eagle", "Relation": "awardWonBy", "ObjectEntities": ["Juan Carlos I", "Queen Beatrix", "Helmut Schmidt", "Willy Brandt"]}
+{"SubjectEntity": "AAAI Fellow", "Relation": "awardWonBy", "ObjectEntities": ["Judea Pearl", "Yoav Shoham", "Barbara J. Grosz", "Hector J. Levesque", "Jerry A. Feldman", "Edward A. Feigenbaum", "Nils J. Nilsson", "John McCarthy", "Marvin Minsky", "Allen Newell", "Herbert A. Simon"]}
+{"SubjectEntity": "Sakharov Prize", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Presidential Medal of Freedom", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Turing Award", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Félix Houphouët-Boigny Peace Prize", "Relation": "awardWonBy", "ObjectEntities": ["Mikhail Gorbachev", "Nelson Mandela", "Frederik Willem de Klerk"]}
+{"SubjectEntity": "American Library Association Honorary Membership", "Relation": "awardWonBy", "ObjectEntities": ["Andrew Carnegie"]}

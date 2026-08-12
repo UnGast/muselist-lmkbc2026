@@ -1,0 +1,88 @@
+{
+  "policy": {
+    "mode": "replace_only_substantial_dedicated_list_article",
+    "slug_prefix": "List_of_",
+    "min_unique_wikipedia_count": 50
+  },
+  "base": "runs/candidate_muse_v13_award_minimal_ledger_consensus_test/predictions.jsonl",
+  "base_sha256": "8422dbdb22b10a2acaa9f4776f000236e4345d5f89d05a2d62acbd11130d2bad",
+  "wikipedia": "runs/api_smoke/openrouter_muse_award_wikipedia_list_test_20260812/award.predictions.jsonl",
+  "wikipedia_sha256": "ba639f3344226b9f34d3bb8b615fd1407efd100162b99115bb875fbbcff0f865",
+  "identity_responses": "runs/api_smoke/openrouter_muse_award_wikipedia_list_test_20260812/slugs.responses.jsonl",
+  "identity_responses_sha256": "b4fb46ad030bd174e39f9e4beac441965efc1c55b76cf9fe4271fcae4dc76922",
+  "output": "runs/api_smoke/openrouter_muse_award_wikipedia_list_test_20260812/frozen_substantial_list_article.predictions.jsonl",
+  "output_sha256": "8e2a3da6930f1d80a1d28e63546f9f7feccef6359e7f471764699cb80d2a6d16",
+  "replaced_rows": 1,
+  "audit": [
+    {
+      "SubjectEntity": "Max Planck Medal",
+      "list_article_slug": null,
+      "base_count": 82,
+      "wikipedia_count": 0,
+      "replaced": false
+    },
+    {
+      "SubjectEntity": "Best Female Tennis Player ESPY Award",
+      "list_article_slug": null,
+      "base_count": 15,
+      "wikipedia_count": 0,
+      "replaced": false
+    },
+    {
+      "SubjectEntity": "Franklin Medal (Franklin Institute)",
+      "list_article_slug": null,
+      "base_count": 23,
+      "wikipedia_count": 0,
+      "replaced": false
+    },
+    {
+      "SubjectEntity": "BBC World Sport Star of the Year",
+      "list_article_slug": null,
+      "base_count": 13,
+      "wikipedia_count": 0,
+      "replaced": false
+    },
+    {
+      "SubjectEntity": "Pulitzer Prize for Biography",
+      "list_article_slug": null,
+      "base_count": 43,
+      "wikipedia_count": 0,
+      "replaced": false
+    },
+    {
+      "SubjectEntity": "Nobel Prize in Literature",
+      "list_article_slug": "List_of_Nobel_laureates_in_Literature",
+      "base_count": 127,
+      "wikipedia_count": 119,
+      "replaced": true
+    },
+    {
+      "SubjectEntity": "Sydney Peace Prize",
+      "list_article_slug": null,
+      "base_count": 3,
+      "wikipedia_count": 0,
+      "replaced": false
+    },
+    {
+      "SubjectEntity": "Aga Khan Award for Architecture",
+      "list_article_slug": null,
+      "base_count": 0,
+      "wikipedia_count": 0,
+      "replaced": false
+    },
+    {
+      "SubjectEntity": "Mark Twain Prize for American Humor",
+      "list_article_slug": null,
+      "base_count": 21,
+      "wikipedia_count": 0,
+      "replaced": false
+    },
+    {
+      "SubjectEntity": "iF product design award",
+      "list_article_slug": null,
+      "base_count": 22,
+      "wikipedia_count": 0,
+      "replaced": false
+    }
+  ]
+}

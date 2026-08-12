@@ -1,0 +1,104 @@
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v7-stock-rdf-fallback",
+  "split": "validation",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/Users/adrianzimmermann/Documents/shk/dataset2026/official_release_20260808/val.jsonl",
+  "input_sha256": "ba86b53ac38eb4b23b80391b291e5987ff4bbfe79827596fc09751b1bb0ce2be",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "ee4c2b72d526ed68a946f12524600a955912df38b83269cf722c96df480068bb",
+  "submission_zip_sha256": "33259e360bcf94c2183c3083d2037432b9d503ce9c5a023da1c2446c57f21e4e",
+  "base_v6_report": "/Users/adrianzimmermann/Documents/shk/dataset2026/runs/api_smoke/openrouter_muse_glimmer30b_august_candidate_v7_validation_20260811/rebuild/base_v6/reconstruction_report.json",
+  "stock_rdf_pack_sha256": "c81f6dd8974c5397ae13646847bd49ee9ce3a552be23f511115d706c01ea1279",
+  "stock_rdf_responses_sha256": "8fa1c944b193a7d9b1205abd72860a95d05520ee75819ebaffb5dd2c5bd392de",
+  "stock_fallback_changed_rows": 8,
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 68,
+      "hasArea": 100,
+      "hasCapacity": 97,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 142,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  },
+  "metrics": {
+    "awardWonBy": {
+      "macro-p": 0.7300566176532671,
+      "macro-r": 0.213620213158123,
+      "macro-f1": 0.20527477335948646,
+      "micro-p": 0.5621301775147929,
+      "micro-r": 0.13031550068587106,
+      "micro-f1": 0.21158129175946547,
+      "avg. #preds": 33.8,
+      "#empty preds": 4
+    },
+    "companyTradesAtStockExchange": {
+      "macro-p": 0.905,
+      "macro-r": 0.8275,
+      "macro-f1": 0.7969047619047619,
+      "micro-p": 0.84375,
+      "micro-r": 0.7105263157894737,
+      "micro-f1": 0.7714285714285714,
+      "avg. #preds": 0.64,
+      "#empty preds": 43
+    },
+    "countryLandBordersCountry": {
+      "macro-p": 0.9963235294117647,
+      "macro-r": 0.9933823529411764,
+      "macro-f1": 0.9941643323996265,
+      "micro-p": 0.9943820224719101,
+      "micro-r": 0.9888268156424581,
+      "micro-f1": 0.9915966386554622,
+      "avg. #preds": 2.6176470588235294,
+      "#empty preds": 18
+    },
+    "hasArea": {
+      "macro-p": 0.83,
+      "macro-r": 0.82,
+      "macro-f1": 0.82,
+      "micro-p": 0.8282828282828283,
+      "micro-r": 0.82,
+      "micro-f1": 0.8241206030150754,
+      "avg. #preds": 0.99,
+      "#empty preds": 1
+    },
+    "hasCapacity": {
+      "macro-p": 0.44329896907216493,
+      "macro-r": 0.30927835051546393,
+      "macro-f1": 0.3024054982817869,
+      "micro-p": 0.33707865168539325,
+      "micro-r": 0.30927835051546393,
+      "micro-f1": 0.32258064516129037,
+      "avg. #preds": 0.9175257731958762,
+      "#empty preds": 14
+    },
+    "personHasCityOfDeath": {
+      "macro-p": 0.83,
+      "macro-r": 0.6,
+      "macro-f1": 0.55,
+      "micro-p": 0.5526315789473685,
+      "micro-r": 0.3442622950819672,
+      "micro-f1": 0.4242424242424242,
+      "avg. #preds": 0.38,
+      "#empty preds": 62
+    },
+    "*** All Relations ***": {
+      "macro-p": 0.7885275077400689,
+      "macro-r": 0.6830235834349079,
+      "macro-f1": 0.6645889091801663,
+      "micro-p": 0.6873449131513648,
+      "micro-r": 0.2810755961440893,
+      "micro-f1": 0.39899171768095065,
+      "avg. #preds": 1.696842105263158,
+      "#empty preds": 142
+    }
+  }
+}

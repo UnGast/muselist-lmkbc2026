@@ -1,0 +1,53 @@
+{
+  "base": "runs/candidate_muse_v11_award_residual_prefill_test/predictions.jsonl",
+  "alternate": "runs/api_smoke/openrouter_muse_assistant_prefill_award_residual_round2_test_20260812/evaluation/wikitext_residual_prefill.predictions.jsonl",
+  "relation": "awardWonBy",
+  "matching_keys": 10,
+  "policies": {
+    "base": {
+      "macro_f1": 0.1,
+      "macro_precision": 0.1,
+      "macro_recall": 1.0,
+      "avg_predictions": 31.2,
+      "empty_predictions": 1,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_residual_round2_test_20260812/frozen_pair/base.predictions.jsonl",
+      "predictions_sha256": "4b0b60ba11d820701d8a954a58cc6c961a17dacb17f7a0c3ddad6ae28d989c67"
+    },
+    "alternate": {
+      "macro_f1": 0.5,
+      "macro_precision": 0.5,
+      "macro_recall": 1.0,
+      "avg_predictions": 4.8,
+      "empty_predictions": 5,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_residual_round2_test_20260812/frozen_pair/alternate.predictions.jsonl",
+      "predictions_sha256": "295969d6e2cb357fcf012679dde4ca0d1c9533c75a8becd32f0139822fbc8dcd"
+    },
+    "fallback_on_base_empty": {
+      "macro_f1": 0.1,
+      "macro_precision": 0.1,
+      "macro_recall": 1.0,
+      "avg_predictions": 31.2,
+      "empty_predictions": 1,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_residual_round2_test_20260812/frozen_pair/fallback_on_base_empty.predictions.jsonl",
+      "predictions_sha256": "4b0b60ba11d820701d8a954a58cc6c961a17dacb17f7a0c3ddad6ae28d989c67"
+    },
+    "union": {
+      "macro_f1": 0.1,
+      "macro_precision": 0.1,
+      "macro_recall": 1.0,
+      "avg_predictions": 34.5,
+      "empty_predictions": 1,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_residual_round2_test_20260812/frozen_pair/union.predictions.jsonl",
+      "predictions_sha256": "6799250a4aefcff4d4ce7c8185d434eb24fc0b4f005eda8a6a4b74f14f005ca4"
+    },
+    "intersection": {
+      "macro_f1": 0.8,
+      "macro_precision": 0.8,
+      "macro_recall": 1.0,
+      "avg_predictions": 1.5,
+      "empty_predictions": 8,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_residual_round2_test_20260812/frozen_pair/intersection.predictions.jsonl",
+      "predictions_sha256": "a8ce8c02d8f4b90dce022d455e4519f22943d3eb1af4199c0b09cb0a93851816"
+    }
+  }
+}

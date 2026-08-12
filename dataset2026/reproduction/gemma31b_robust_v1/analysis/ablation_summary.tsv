@@ -1,0 +1,41 @@
+name	macro_p	macro_r	macro_f1	avg_predictions	empty_predictions	note
+direct_definition_all	0.6563382224470091	0.49108145077229465	0.47526057740492883	1.1422594142259415	167	One zero-shot definition prompt per row.
+final_frozen	0.6688220569466974	0.5587352274155847	0.501732141016781	2.688284518828452	172	Exact frozen candidate.
+direct_plus_awardWonBy	0.6475595212490152	0.4924869707907589	0.47582966134861093	2.213389121338912	163	Direct baseline with only awardWonBy replaced by its final policy.
+final_without_awardWonBy	0.6776007581446912	0.5573297073971203	0.5011630570730989	1.6171548117154813	176	Final system with awardWonBy reverted to the definition pack.
+direct_plus_companyTradesAtStockExchange	0.6563382224470091	0.49317350098149965	0.4773526276141339	1.1464435146443515	166	Direct baseline with only companyTradesAtStockExchange replaced by its final policy.
+final_without_companyTradesAtStockExchange	0.6688220569466974	0.5566431772063796	0.499640090807576	2.6841004184100417	173	Final system with companyTradesAtStockExchange reverted to the definition pack.
+direct_plus_countryLandBordersCountry	0.6573842475516116	0.4903841007025596	0.4753511423490503	1.1380753138075315	167	Direct baseline with only countryLandBordersCountry replaced by its final policy.
+final_without_countryLandBordersCountry	0.6677760318420949	0.5594325774853196	0.5016415760726596	2.692468619246862	172	Final system with countryLandBordersCountry reverted to the definition pack.
+direct_plus_hasArea	0.6607315278863396	0.5350145051656001	0.4887991309016414	1.4456066945606694	167	Direct baseline with only hasArea replaced by its final policy.
+final_without_hasArea	0.6644287515073668	0.5148021730222792	0.48819358752006853	2.3849372384937237	172	Final system with hasArea reverted to the definition pack.
+direct_plus_hasCapacity	0.6470568250902979	0.52664630432878	0.491718039050675	1.3535564853556485	158	Direct baseline with only hasCapacity replaced by its final policy.
+final_without_hasCapacity	0.6781034543034085	0.5231703738590993	0.48527467937103486	2.4769874476987446	181	Final system with hasCapacity reverted to the definition pack.
+direct_plus_personHasCityOfDeath	0.6814428249574693	0.4764370993078595	0.4689844267773138	1.102510460251046	186	Direct baseline with only personHasCityOfDeath replaced by its final policy.
+final_without_personHasCityOfDeath	0.6437174544362372	0.5733795788800198	0.5080082916443961	2.728033472803347	153	Final system with personHasCityOfDeath reverted to the definition pack.
+relation_awardWonBy__award_decompose	0.6708301971309066	0.5580149821912807	0.5018698548841123	1.9748953974895398	172	Retrospective awardWonBy policy comparison; other relations remain final.
+relation_awardWonBy__award_concise	0.6707824082326648	0.5582354697634159	0.5020833934865516	2.089958158995816	172	Retrospective awardWonBy policy comparison; other relations remain final.
+relation_awardWonBy__award_canonical	0.6684929381445743	0.5572073861450998	0.5009889947413091	2.2322175732217575	172	Retrospective awardWonBy policy comparison; other relations remain final.
+relation_awardWonBy__award_decompose+concise	0.6698588382078531	0.5586059205122363	0.5020031812766648	2.3661087866108788	172	Retrospective awardWonBy policy comparison; other relations remain final.
+relation_awardWonBy__award_decompose+canonical	0.6688526656687761	0.5584244052089501	0.5016376949577855	2.493723849372385	172	Retrospective awardWonBy policy comparison; other relations remain final.
+relation_awardWonBy__award_concise+canonical	0.6691097258229337	0.5587847281341269	0.5019160537528964	2.564853556485356	172	Retrospective awardWonBy policy comparison; other relations remain final.
+relation_awardWonBy__award_decompose+concise+canonical	0.6688220569466974	0.5587352274155847	0.501732141016781	2.688284518828452	172	Retrospective awardWonBy policy comparison; other relations remain final.
+relation_companyTradesAtStockExchange__definition	0.6688220569466974	0.5566431772063796	0.499640090807576	2.6841004184100417	173	Retrospective companyTradesAtStockExchange policy comparison; other relations remain final.
+relation_companyTradesAtStockExchange__stock_direct	0.6771902577835175	0.5535051018925721	0.502429491086516	2.6736401673640167	179	Retrospective companyTradesAtStockExchange policy comparison; other relations remain final.
+relation_companyTradesAtStockExchange__stock_fallback	0.6688220569466974	0.5587352274155847	0.501732141016781	2.688284518828452	172	Retrospective companyTradesAtStockExchange policy comparison; other relations remain final.
+relation_countryLandBordersCountry__definition	0.6677760318420949	0.5594325774853196	0.5016415760726596	2.692468619246862	172	Retrospective countryLandBordersCountry policy comparison; other relations remain final.
+relation_countryLandBordersCountry__border_direct	0.6688220569466974	0.5587352274155847	0.501732141016781	2.688284518828452	172	Retrospective countryLandBordersCountry policy comparison; other relations remain final.
+relation_hasArea__definition	0.6644287515073668	0.5148021730222792	0.48819358752006853	2.3849372384937237	172	Retrospective hasArea policy comparison; other relations remain final.
+relation_hasArea__area_raw	0.6727969523441869	0.5231703738590993	0.49656178835688863	2.3849372384937237	172	Retrospective hasArea policy comparison; other relations remain final.
+relation_hasArea__area_expanded	0.6688220569466974	0.5587352274155847	0.501732141016781	2.688284518828452	172	Retrospective hasArea policy comparison; other relations remain final.
+relation_hasCapacity__definition	0.6781034543034085	0.5231703738590993	0.48527467937103486	2.4769874476987446	181	Retrospective hasCapacity policy comparison; other relations remain final.
+relation_hasCapacity__capacity_raw	0.6843796049310236	0.5252624240683043	0.48736672958023985	2.4728033472803346	183	Retrospective hasCapacity policy comparison; other relations remain final.
+relation_hasCapacity__capacity_expanded	0.6918346092479526	0.5587352274155847	0.501732141016781	2.6652719665271967	183	Retrospective hasCapacity policy comparison; other relations remain final.
+relation_hasCapacity__capacity_context	0.6822875547218185	0.5357226751143294	0.49782698062626496	2.485355648535565	177	Retrospective hasCapacity policy comparison; other relations remain final.
+relation_hasCapacity__capacity_final	0.6688220569466974	0.5587352274155847	0.501732141016781	2.688284518828452	172	Retrospective hasCapacity policy comparison; other relations remain final.
+relation_personHasCityOfDeath__definition	0.6437174544362372	0.5733795788800198	0.5080082916443961	2.728033472803347	153	Retrospective personHasCityOfDeath policy comparison; other relations remain final.
+relation_personHasCityOfDeath__death_t1	0.6479015548546472	0.5608272776247897	0.49545599038916593	2.711297071129707	161	Retrospective personHasCityOfDeath policy comparison; other relations remain final.
+relation_personHasCityOfDeath__death_t2	0.6479015548546472	0.5608272776247897	0.49545599038916593	2.711297071129707	161	Retrospective personHasCityOfDeath policy comparison; other relations remain final.
+relation_personHasCityOfDeath__death_t3	0.6479015548546472	0.5608272776247897	0.49545599038916593	2.711297071129707	161	Retrospective personHasCityOfDeath policy comparison; other relations remain final.
+relation_personHasCityOfDeath__death_t4	0.6688220569466974	0.5587352274155847	0.501732141016781	2.688284518828452	172	Retrospective personHasCityOfDeath policy comparison; other relations remain final.
+relation_personHasCityOfDeath__death_t5	0.6750982075743125	0.5566431772063796	0.499640090807576	2.6799163179916317	176	Retrospective personHasCityOfDeath policy comparison; other relations remain final.

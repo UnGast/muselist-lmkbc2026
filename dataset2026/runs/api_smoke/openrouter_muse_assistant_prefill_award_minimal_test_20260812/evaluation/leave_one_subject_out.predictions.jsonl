@@ -1,0 +1,10 @@
+{"SubjectEntity": "Max Planck Medal", "Relation": "awardWonBy", "ObjectEntities": ["Albert Einstein", "Arnold Sommerfeld", "Erwin Schrödinger", "Hans Bethe", "Lise Meitner", "Max Born", "Max Planck", "Max von Laue", "Otto Hahn", "Peter Debye", "Walther Bothe", "Werner Heisenberg", "Wolfgang Pauli"]}
+{"SubjectEntity": "Best Female Tennis Player ESPY Award", "Relation": "awardWonBy", "ObjectEntities": ["Serena Williams"]}
+{"SubjectEntity": "Franklin Medal (Franklin Institute)", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "BBC World Sport Star of the Year", "Relation": "awardWonBy", "ObjectEntities": ["Roger Federer"]}
+{"SubjectEntity": "Pulitzer Prize for Biography", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Nobel Prize in Literature", "Relation": "awardWonBy", "ObjectEntities": ["Bjørnstjerne Bjørnson", "Henrik Pontoppidan", "Karl Adolph Gjellerup", "Rabindranath Tagore", "Romain Rolland", "Selma Lagerlöf", "Verner von Heidenstam"]}
+{"SubjectEntity": "Sydney Peace Prize", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Aga Khan Award for Architecture", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Mark Twain Prize for American Humor", "Relation": "awardWonBy", "ObjectEntities": ["Billy Crystal", "Ellen DeGeneres", "Jon Stewart", "Steve Martin", "Whoopi Goldberg"]}
+{"SubjectEntity": "iF product design award", "Relation": "awardWonBy", "ObjectEntities": []}

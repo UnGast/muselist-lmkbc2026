@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v8-capacity-self-adjudication",
+  "status": "promoted_test_ready_not_uploaded",
+  "selected_at": "2026-08-11",
+  "hidden_test_score": null,
+  "model": {
+    "id": "meta/muse-glimmer-30b",
+    "provider": "OpenRouter",
+    "published_total_parameters": 29776626688
+  },
+  "validation": {
+    "row_count": 475,
+    "macro_f1": 0.6652906635661312,
+    "predictions_path": "reproduction/muse_glimmer30b_august_v8/archived/validation/outputs/predictions.jsonl",
+    "predictions_sha256": "5b3ea058141ea1ddf5004946385272a942056b464967e882fdd703f3abd725ae"
+  },
+  "official_test_input": {
+    "path": "official_release_20260808/test.jsonl",
+    "sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+    "row_count": 475
+  },
+  "outputs": {
+    "predictions": {
+      "path": "reproduction/muse_glimmer30b_august_v8/archived/test/outputs/predictions.jsonl",
+      "sha256": "5670ebb6d1541b7ca10e464c39e6c5bc1ddc2d3d693eebaf623af2c663689daa"
+    },
+    "submission_zip": {
+      "path": "reproduction/muse_glimmer30b_august_v8/archived/test/outputs/submission.zip",
+      "sha256": "f9da1fc4faf1c136a58c028b3000f74721e5297270802ff49c166dd9da6a264b"
+    }
+  },
+  "build_command": ".venv/bin/python scripts/run_fresh_muse_v8_pipeline.py --split test --responses-dir reproduction/muse_glimmer30b_august_v8/archived/test/responses --output-dir runs/rebuild_muse_v8_test",
+  "fresh_inference_command": ".venv/bin/python scripts/run_fresh_muse_v8_pipeline.py --split test --output-dir runs/fresh_muse_v8_test",
+  "human_entry_point": "../FINAL_CANDIDATE.md",
+  "reproduction_readme": "reproduction/muse_glimmer30b_august_v8/README.md",
+  "method": "reproduction/muse_glimmer30b_august_v8/method.json",
+  "paper_source": "../paper/lmkbc2026_system_draft.tex",
+  "paper_pdf": {
+    "path": "../paper/lmkbc2026_system_draft.pdf",
+    "sha256": "db1594d570e0c81f9b47f3d41fd8520a0b6eaf835f2b26bf7b59f3710cece3f8"
+  },
+  "supplement_source": "../paper/FINAL_SYSTEM_SUPPLEMENT.tex",
+  "supplement_pdf": {
+    "path": "../paper/FINAL_SYSTEM_SUPPLEMENT.pdf",
+    "sha256": "2186b18afbef41356d8468de88c4d86b7d98cb2f15626c51f294154ab825e090"
+  },
+  "replacement_workflow": "../CANDIDATE_TO_PAPER_WORKFLOW.md"
+}

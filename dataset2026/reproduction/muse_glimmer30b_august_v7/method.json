@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v7-stock-rdf-fallback",
+  "parent_system_id": "lmkbc2026-muse-glimmer30b-august-v6-award-era-union",
+  "model": {"id": "meta/muse-glimmer-30b", "provider": "OpenRouter", "published_total_parameters": 29776626688, "distinct_neural_models": 1, "provider_fallbacks": false},
+  "change_from_v6": {"relation": "companyTradesAtStockExchange", "prompt": "closed-book RDF-style completion of Wikidata property P414", "policy": "use the RDF answer only when the complete v6 stock answer is empty", "calls_per_stock_row_added": 1, "validation_changed_rows": 8, "test_changed_rows": 9},
+  "validation": {"rows": 475, "calls": 782, "macro_f1": 0.6645889091801663, "stock_macro_f1": 0.7969047619047619, "predictions_sha256": "ee4c2b72d526ed68a946f12524600a955912df38b83269cf722c96df480068bb"},
+  "test": {"rows": 475, "calls": 783, "hidden_score": null, "predictions_sha256": "1dc32c833c7fc5a3bb3c4b5e5aaaaa9e3bdda0e8bfa9ca7f4ab836845ff8f3b8", "submission_zip_sha256": "de8346e93a53d995c3de84daf17c0db435bb899e9377bf9cedd4e61075f7cadb"}
+}

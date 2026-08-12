@@ -1,0 +1,151 @@
+{
+  "old_input": "data/val.jsonl",
+  "old_input_sha256": "90e4f2475e7e69caf9316ffd3b2e0bc4fe2cd428a99027f2abf08c9f88c18d02",
+  "new_input": "official_release_20260808/val.jsonl",
+  "new_input_sha256": "ba86b53ac38eb4b23b80391b291e5987ff4bbfe79827596fc09751b1bb0ce2be",
+  "output": "official_release_20260808/val_renamed_rows.jsonl",
+  "output_sha256": "e2a033cbceeb0296c60e5506f9dbff1a66abac51a582b5c6c520560c07d96ab7",
+  "rows": 20,
+  "relations": {
+    "companyTradesAtStockExchange": 3,
+    "hasArea": 7,
+    "personHasCityOfDeath": 10
+  },
+  "renames": [
+    {
+      "action": "rename",
+      "old": "BDO",
+      "new": "BDO Unibank",
+      "relation": "companyTradesAtStockExchange"
+    },
+    {
+      "action": "rename",
+      "old": "Toho",
+      "new": "Toho Co., Ltd.",
+      "relation": "companyTradesAtStockExchange"
+    },
+    {
+      "action": "rename",
+      "old": "Orbis",
+      "new": "Orbis S.A. (hotel group)",
+      "relation": "companyTradesAtStockExchange"
+    },
+    {
+      "action": "rename",
+      "old": "Coco Island",
+      "new": "Cocos Island, Costa Rica",
+      "relation": "hasArea"
+    },
+    {
+      "action": "rename",
+      "old": "Basque Country",
+      "new": "Basque Country (greater region)",
+      "relation": "hasArea"
+    },
+    {
+      "action": "rename",
+      "old": "San Michele",
+      "new": "Isola di San Michele",
+      "relation": "hasArea"
+    },
+    {
+      "action": "rename",
+      "old": "Lake Prespa",
+      "new": "Great Prespa Lake",
+      "relation": "hasArea"
+    },
+    {
+      "action": "rename",
+      "old": "Mainland",
+      "new": "Mainland, Orkney",
+      "relation": "hasArea"
+    },
+    {
+      "action": "rename",
+      "old": "Lough Erne",
+      "new": "Lower Lough Erne",
+      "relation": "hasArea"
+    },
+    {
+      "action": "rename",
+      "old": "Grande Terre",
+      "new": "Grande Terre (New Caledonia)",
+      "relation": "hasArea"
+    },
+    {
+      "action": "remove",
+      "old": "University Stadium in Georgia",
+      "relation": "hasCapacity"
+    },
+    {
+      "action": "remove",
+      "old": "League Park in Ohio",
+      "relation": "hasCapacity"
+    },
+    {
+      "action": "remove",
+      "old": "Tiger Stadium in Texas",
+      "relation": "hasCapacity"
+    },
+    {
+      "action": "rename",
+      "old": "Erich Bethe",
+      "new": "Erich Bethe (philanthropist)",
+      "relation": "personHasCityOfDeath"
+    },
+    {
+      "action": "rename",
+      "old": "Bernard Shaw",
+      "new": "Bernard Shaw (journalist)",
+      "relation": "personHasCityOfDeath"
+    },
+    {
+      "action": "rename",
+      "old": "Sultan Khan",
+      "new": "Sultan Khan (musician)",
+      "relation": "personHasCityOfDeath"
+    },
+    {
+      "action": "rename",
+      "old": "Peter Gregg",
+      "new": "Peter Gregg (racing driver)",
+      "relation": "personHasCityOfDeath"
+    },
+    {
+      "action": "rename",
+      "old": "Terry Harper",
+      "new": "Terry Harper (ice hockey)",
+      "relation": "personHasCityOfDeath"
+    },
+    {
+      "action": "rename",
+      "old": "Thomas Köhler",
+      "new": "Thomas Köhler (luger)",
+      "relation": "personHasCityOfDeath"
+    },
+    {
+      "action": "rename",
+      "old": "James Caan",
+      "new": "James Caan (actor)",
+      "relation": "personHasCityOfDeath"
+    },
+    {
+      "action": "rename",
+      "old": "Peter Diamond",
+      "new": "Peter Diamond (economist)",
+      "relation": "personHasCityOfDeath"
+    },
+    {
+      "action": "rename",
+      "old": "Vitaly Efimov",
+      "new": "Vitaly Efimov (politician)",
+      "relation": "personHasCityOfDeath"
+    },
+    {
+      "action": "rename",
+      "old": "Vladimir Vasiliev",
+      "new": "Vladimir Vasiliev (dancer)",
+      "relation": "personHasCityOfDeath"
+    }
+  ]
+}

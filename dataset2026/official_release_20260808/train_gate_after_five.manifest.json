@@ -1,0 +1,84 @@
+{
+  "source": "/Users/adrianzimmermann/Documents/shk/dataset2026/official_release_20260808/train.jsonl",
+  "source_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "output": "/Users/adrianzimmermann/Documents/shk/dataset2026/official_release_20260808/train_gate_after_five.jsonl",
+  "output_sha256": "ba00bb675a7b9fed8fc7256c9cdd5607909e40bcc38c7821c9995d7f5159d9b3",
+  "selection": "Within each relation in source order, reserve the first five rows as prompt demonstrations and score the next ten rows (or all remaining rows for awards).",
+  "demonstrations": 5,
+  "rows_per_relation": 10,
+  "rows": 55,
+  "relations": {
+    "awardWonBy": {
+      "available": 10,
+      "demonstration_indices": [
+        0,
+        4
+      ],
+      "gate_indices": [
+        5,
+        9
+      ],
+      "gate_rows": 5
+    },
+    "companyTradesAtStockExchange": {
+      "available": 100,
+      "demonstration_indices": [
+        0,
+        4
+      ],
+      "gate_indices": [
+        5,
+        14
+      ],
+      "gate_rows": 10
+    },
+    "countryLandBordersCountry": {
+      "available": 67,
+      "demonstration_indices": [
+        0,
+        4
+      ],
+      "gate_indices": [
+        5,
+        14
+      ],
+      "gate_rows": 10
+    },
+    "hasArea": {
+      "available": 100,
+      "demonstration_indices": [
+        0,
+        4
+      ],
+      "gate_indices": [
+        5,
+        14
+      ],
+      "gate_rows": 10
+    },
+    "hasCapacity": {
+      "available": 100,
+      "demonstration_indices": [
+        0,
+        4
+      ],
+      "gate_indices": [
+        5,
+        14
+      ],
+      "gate_rows": 10
+    },
+    "personHasCityOfDeath": {
+      "available": 100,
+      "demonstration_indices": [
+        0,
+        4
+      ],
+      "gate_indices": [
+        5,
+        14
+      ],
+      "gate_rows": 10
+    }
+  }
+}

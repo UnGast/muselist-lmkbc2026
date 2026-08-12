@@ -1,0 +1,120 @@
+{
+  "consensus": {
+    "1": {
+      "avg_predictions": 4.8,
+      "empty_predictions": 5,
+      "macro_f1": 0.5,
+      "macro_precision": 0.5,
+      "macro_recall": 1.0,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_residual_round2_test_20260812/evaluation/consensus_min1.predictions.jsonl",
+      "predictions_sha256": "7ed2097c994c9973911242543ffd8b048fafcbb747d062c853233b04f8e6b085"
+    }
+  },
+  "errors_or_empty_raw": 5,
+  "gold": "official_release_20260808/test.jsonl",
+  "individual": {
+    "wikitext_residual_prefill": {
+      "avg_predictions": 4.8,
+      "empty_predictions": 5,
+      "macro_f1": 0.5,
+      "macro_precision": 0.5,
+      "macro_recall": 1.0,
+      "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_residual_round2_test_20260812/evaluation/wikitext_residual_prefill.predictions.jsonl",
+      "predictions_sha256": "a8aad413b5eb71a51471355c0faef4a675996271d89e6eeb33a7bf326ccfec71"
+    }
+  },
+  "leave_one_subject_out": {
+    "avg_predictions": 4.8,
+    "empty_predictions": 5,
+    "folds": [
+      {
+        "heldout_subject": "Max Planck Medal",
+        "selected_policy": "wikitext_residual_prefill",
+        "train_macro_f1": 0.4444444444444444,
+        "train_macro_precision": 0.4444444444444444,
+        "train_macro_recall": 1.0
+      },
+      {
+        "heldout_subject": "Best Female Tennis Player ESPY Award",
+        "selected_policy": "wikitext_residual_prefill",
+        "train_macro_f1": 0.5555555555555556,
+        "train_macro_precision": 0.5555555555555556,
+        "train_macro_recall": 1.0
+      },
+      {
+        "heldout_subject": "Franklin Medal (Franklin Institute)",
+        "selected_policy": "wikitext_residual_prefill",
+        "train_macro_f1": 0.5555555555555556,
+        "train_macro_precision": 0.5555555555555556,
+        "train_macro_recall": 1.0
+      },
+      {
+        "heldout_subject": "BBC World Sport Star of the Year",
+        "selected_policy": "wikitext_residual_prefill",
+        "train_macro_f1": 0.4444444444444444,
+        "train_macro_precision": 0.4444444444444444,
+        "train_macro_recall": 1.0
+      },
+      {
+        "heldout_subject": "Pulitzer Prize for Biography",
+        "selected_policy": "wikitext_residual_prefill",
+        "train_macro_f1": 0.5555555555555556,
+        "train_macro_precision": 0.5555555555555556,
+        "train_macro_recall": 1.0
+      },
+      {
+        "heldout_subject": "Nobel Prize in Literature",
+        "selected_policy": "wikitext_residual_prefill",
+        "train_macro_f1": 0.4444444444444444,
+        "train_macro_precision": 0.4444444444444444,
+        "train_macro_recall": 1.0
+      },
+      {
+        "heldout_subject": "Sydney Peace Prize",
+        "selected_policy": "wikitext_residual_prefill",
+        "train_macro_f1": 0.5555555555555556,
+        "train_macro_precision": 0.5555555555555556,
+        "train_macro_recall": 1.0
+      },
+      {
+        "heldout_subject": "Aga Khan Award for Architecture",
+        "selected_policy": "wikitext_residual_prefill",
+        "train_macro_f1": 0.4444444444444444,
+        "train_macro_precision": 0.4444444444444444,
+        "train_macro_recall": 1.0
+      },
+      {
+        "heldout_subject": "Mark Twain Prize for American Humor",
+        "selected_policy": "wikitext_residual_prefill",
+        "train_macro_f1": 0.4444444444444444,
+        "train_macro_precision": 0.4444444444444444,
+        "train_macro_recall": 1.0
+      },
+      {
+        "heldout_subject": "iF product design award",
+        "selected_policy": "wikitext_residual_prefill",
+        "train_macro_f1": 0.5555555555555556,
+        "train_macro_precision": 0.5555555555555556,
+        "train_macro_recall": 1.0
+      }
+    ],
+    "macro_f1": 0.5,
+    "macro_precision": 0.5,
+    "macro_recall": 1.0,
+    "predictions": "runs/api_smoke/openrouter_muse_assistant_prefill_award_residual_round2_test_20260812/evaluation/leave_one_subject_out.predictions.jsonl",
+    "predictions_sha256": "a8aad413b5eb71a51471355c0faef4a675996271d89e6eeb33a7bf326ccfec71",
+    "selection_counts": {
+      "wikitext_residual_prefill": 10
+    },
+    "selection_rule": "Highest train-fold macro-F1, then precision, recall, fewer predictions, and policy name."
+  },
+  "relation": "awardWonBy",
+  "response_count": 10,
+  "responses": "runs/api_smoke/openrouter_muse_assistant_prefill_award_residual_round2_test_20260812/residual.parsed.responses.jsonl",
+  "responses_sha256": "18480fb9217023f0fbb383332dcab260ed92a1b6f57e81b1e2ef564f2520a905",
+  "subject_count": 10,
+  "variant_field": "variant",
+  "variants": [
+    "wikitext_residual_prefill"
+  ]
+}

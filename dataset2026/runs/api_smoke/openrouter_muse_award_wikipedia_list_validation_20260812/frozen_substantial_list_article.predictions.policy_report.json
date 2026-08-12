@@ -1,0 +1,88 @@
+{
+  "policy": {
+    "mode": "replace_only_substantial_dedicated_list_article",
+    "slug_prefix": "List_of_",
+    "min_unique_wikipedia_count": 50
+  },
+  "base": "runs/candidate_muse_v13_award_minimal_ledger_consensus_validation/award_union.jsonl",
+  "base_sha256": "f3be4592725abd8c5169cfa75d17f230d3390bc577911412f3e2be801640c602",
+  "wikipedia": "runs/api_smoke/openrouter_muse_award_wikipedia_list_validation_20260812/award.predictions.jsonl",
+  "wikipedia_sha256": "0d6be02f70a7606f723bd14324d8a4b68d58c0a5c9d2339cbf10e9b22b965197",
+  "identity_responses": "runs/api_smoke/openrouter_muse_award_wikipedia_list_validation_20260812/slugs.responses.jsonl",
+  "identity_responses_sha256": "fd7cdfcbfcb68777a610ee5d0fbd4db083f30d5be8c42f2a9865abb29039a7b6",
+  "output": "runs/api_smoke/openrouter_muse_award_wikipedia_list_validation_20260812/frozen_substantial_list_article.predictions.jsonl",
+  "output_sha256": "c097217c548beeaea21b50ad3fb4bb00aeae90a29216e0da2890b9bf87d82de4",
+  "replaced_rows": 1,
+  "audit": [
+    {
+      "SubjectEntity": "honorary doctor of Stockholm University",
+      "list_article_slug": null,
+      "base_count": 8,
+      "wikipedia_count": 0,
+      "replaced": false
+    },
+    {
+      "SubjectEntity": "Grammy Award for Best Rock Album",
+      "list_article_slug": null,
+      "base_count": 43,
+      "wikipedia_count": 0,
+      "replaced": false
+    },
+    {
+      "SubjectEntity": "honorary doctor of the Yale University",
+      "list_article_slug": "List_of_honorary_degree_recipients_of_Yale_University",
+      "base_count": 14,
+      "wikipedia_count": 5,
+      "replaced": false
+    },
+    {
+      "SubjectEntity": "Order of the Aztec Eagle",
+      "list_article_slug": null,
+      "base_count": 45,
+      "wikipedia_count": 0,
+      "replaced": false
+    },
+    {
+      "SubjectEntity": "AAAI Fellow",
+      "list_article_slug": "AAAI_Fellows",
+      "base_count": 33,
+      "wikipedia_count": 5,
+      "replaced": false
+    },
+    {
+      "SubjectEntity": "Sakharov Prize",
+      "list_article_slug": "Sakharov_Prize",
+      "base_count": 55,
+      "wikipedia_count": 23,
+      "replaced": false
+    },
+    {
+      "SubjectEntity": "Presidential Medal of Freedom",
+      "list_article_slug": "List_of_Presidential_Medal_of_Freedom_recipients",
+      "base_count": 120,
+      "wikipedia_count": 9,
+      "replaced": false
+    },
+    {
+      "SubjectEntity": "Turing Award",
+      "list_article_slug": "List_of_Turing_Award_laureates",
+      "base_count": 99,
+      "wikipedia_count": 78,
+      "replaced": true
+    },
+    {
+      "SubjectEntity": "Félix Houphouët-Boigny Peace Prize",
+      "list_article_slug": null,
+      "base_count": 8,
+      "wikipedia_count": 0,
+      "replaced": false
+    },
+    {
+      "SubjectEntity": "American Library Association Honorary Membership",
+      "list_article_slug": null,
+      "base_count": 6,
+      "wikipedia_count": 0,
+      "replaced": false
+    }
+  ]
+}

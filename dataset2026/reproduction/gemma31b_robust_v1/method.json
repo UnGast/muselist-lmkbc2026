@@ -1,0 +1,43 @@
+{
+  "system_id": "lmkbc2026-gemma31b-robust-v1",
+  "status": "fresh-inference reconstruction candidate",
+  "model": "google/gemma-4-31B-it",
+  "model_parameter_count": "31B",
+  "provider": "SCADS",
+  "random_seed": null,
+  "random_seed_note": "The SCADS OpenAI-compatible endpoint did not expose or accept a pinned seed; sampled calls are reproducible as a procedure, not guaranteed byte-identical across fresh runs.",
+  "packs": [
+    {"id": "definition", "mode": "definition", "relations": "", "samples": 1, "few_shot": 0, "temperature": 0.0, "max_tokens": 512},
+    {"id": "award_concise", "mode": "award_concise", "relations": "awardWonBy", "samples": 3, "few_shot": 0, "temperature": 0.4, "max_tokens": 1536},
+    {"id": "award_canonical", "mode": "award_canonical", "relations": "awardWonBy", "samples": 3, "few_shot": 0, "temperature": 0.4, "max_tokens": 1536},
+    {"id": "award_decompose", "mode": "award_decompose", "relations": "awardWonBy", "samples": 5, "few_shot": 0, "temperature": 0.5, "max_tokens": 1536},
+    {"id": "stock_direct", "mode": "direct", "relations": "companyTradesAtStockExchange", "samples": 1, "few_shot": 0, "temperature": 0.0, "max_tokens": 512},
+    {"id": "border_direct", "mode": "direct", "relations": "countryLandBordersCountry", "samples": 1, "few_shot": 0, "temperature": 0.0, "max_tokens": 512},
+    {"id": "area_numeric", "mode": "numeric_conservative", "relations": "hasArea", "samples": 1, "few_shot": 0, "temperature": 0.0, "max_tokens": 256},
+    {"id": "capacity_numeric", "mode": "numeric_conservative", "relations": "hasCapacity", "samples": 1, "few_shot": 0, "temperature": 0.0, "max_tokens": 256},
+    {"id": "capacity_context_fewshot3", "mode": "capacity_context", "relations": "hasCapacity", "samples": 1, "few_shot": 3, "temperature": 0.0, "max_tokens": 384},
+    {"id": "death_consensus", "mode": "consensus", "relations": "personHasCityOfDeath", "samples": 5, "few_shot": 0, "temperature": 0.7, "max_tokens": 512}
+  ],
+  "aggregation": {
+    "award": "ordered union decompose, concise, canonical; first 90 unique values",
+    "stock": "direct when non-empty, otherwise definition",
+    "borders": "direct",
+    "area": "numeric median followed by the frozen ordered expansion schedule",
+    "capacity": "numeric median followed by the frozen ordered expansion schedule; context is an empty-row fallback",
+    "death_city": "retain values occurring in at least four of five samples"
+  },
+  "historical_validation_target": {
+    "path": "runs/api_smoke/scads_20260625_robust/gemma_robust_capacity_context_fewshot3_fallback.jsonl",
+    "sha256": "b052171a4bc26423f95206c6335d4b592d1f8301a0f286194ffa4e239c03bbda",
+    "reported_before_july_correction_macro_f1": 0.5493837095,
+    "rescored_with_corrected_july_data_macro_f1": 0.5442445544
+  },
+  "fresh_reconstruction_20260805": {
+    "validation_calls": 1556,
+    "validation_macro_f1": 0.501732141016781,
+    "validation_predictions_sha256": "d2121ec88865553a1c495d44a5e58567f056c90960c4ed6f6345028ff38ad1f1",
+    "test_calls": 1554,
+    "test_predictions_sha256": "0f0cbe0afec4afeb65f164eadc61216e2e6c225fde88bf7ea87d9056617cfcea",
+    "test_submission_zip_sha256": "c58f1bce9334e8af846780ca2ec8a584332d0ab47df1af1b9a96309d612ac7aa"
+  }
+}

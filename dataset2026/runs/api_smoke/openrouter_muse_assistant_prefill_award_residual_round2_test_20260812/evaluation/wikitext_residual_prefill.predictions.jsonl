@@ -1,0 +1,10 @@
+{"SubjectEntity": "Max Planck Medal", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Best Female Tennis Player ESPY Award", "Relation": "awardWonBy", "ObjectEntities": ["Amélie Mauresmo", "Angelique Kerber", "Ashleigh Barty", "Coco Gauff", "Iga Swiatek", "Justine Henin", "Kim Clijsters", "Lindsay Davenport", "Maria Sharapova", "Martina Hingis", "Naomi Osaka", "Serena Williams", "Steffi Graf", "Venus Williams"]}
+{"SubjectEntity": "Franklin Medal (Franklin Institute)", "Relation": "awardWonBy", "ObjectEntities": ["Ernest Rutherford", "Enrico Fermi", "Isidor Isaac Rabi", "Niels Bohr", "Marie Curie", "James Chadwick"]}
+{"SubjectEntity": "BBC World Sport Star of the Year", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Pulitzer Prize for Biography", "Relation": "awardWonBy", "ObjectEntities": ["T.J. Stiles", "Megan Marshall", "Elizabeth A. Fenn", "Laurel Thatcher Ulrich", "John Toland", "Douglas Southall Freeman", "Carl Van Doren", "Marquis James", "Henry F. Pringle", "Allan Nevins", "Tyler Dennett", "Michael Josephson", "Ray Stannard Baker"]}
+{"SubjectEntity": "Nobel Prize in Literature", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Sydney Peace Prize", "Relation": "awardWonBy", "ObjectEntities": ["Adolfo Pérez Esquivel", "Mairead Maguire", "Malala Yousafzai"]}
+{"SubjectEntity": "Aga Khan Award for Architecture", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "Mark Twain Prize for American Humor", "Relation": "awardWonBy", "ObjectEntities": []}
+{"SubjectEntity": "iF product design award", "Relation": "awardWonBy", "ObjectEntities": ["Xiaomi Corporation", "Huawei Technologies Co., Ltd", "Lenovo Group Ltd", "OPPO Electronics Corp", "Vivo Communication Technology Co., Ltd", "Volkswagen AG", "Audi AG", "Porsche AG", "Robert Bosch GmbH", "Siemens AG", "Miele & Cie. KG", "Festo AG & Co. KG"]}

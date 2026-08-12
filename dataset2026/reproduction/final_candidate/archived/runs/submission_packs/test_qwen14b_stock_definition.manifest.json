@@ -1,0 +1,15 @@
+{
+  "input": "/Users/adrianzimmermann/Documents/shk/dataset2026/data/test.jsonl",
+  "train": "/Users/adrianzimmermann/Documents/shk/dataset2026/data/train.jsonl",
+  "mode": "definition",
+  "samples": 1,
+  "few_shot": 0,
+  "relations": "companyTradesAtStockExchange",
+  "limit": 0,
+  "offset": 0,
+  "model": "mlx-community/Qwen3-14B-4bit",
+  "temperature": 0.0,
+  "max_tokens": 384,
+  "request_count": 100,
+  "output": "/Users/adrianzimmermann/Documents/shk/dataset2026/runs/submission_packs/test_qwen14b_stock_definition.jsonl"
+}

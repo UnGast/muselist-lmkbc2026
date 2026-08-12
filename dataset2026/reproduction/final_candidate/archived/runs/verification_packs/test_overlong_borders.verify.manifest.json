@@ -1,0 +1,8 @@
+{
+  "prediction_file": "runs/verification_packs/test_overlong_borders.jsonl",
+  "request_count": 32,
+  "model": "mlx-community/Qwen3-8B-4bit",
+  "temperature": 0.0,
+  "max_tokens": 64,
+  "output": "runs/verification_packs/test_overlong_borders.verify.jsonl"
+}

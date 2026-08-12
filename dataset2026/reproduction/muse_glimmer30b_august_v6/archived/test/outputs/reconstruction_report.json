@@ -1,0 +1,31 @@
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v6-award-era-union",
+  "split": "test",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/Users/adrianzimmermann/Documents/shk/dataset2026/official_release_20260808/test.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "1dc757acc486257c0fef45d6349b2a910da5e27bdfab59880600db56d29ebbf8",
+  "submission_zip_sha256": "741cffd68ea18504527644e7713a1f33101eb7b276068388fa49e1b0554a109d",
+  "base_v5_report": "/Users/adrianzimmermann/Documents/shk/dataset2026/runs/rebuild_muse_v6_test_20260811/base_v5/reconstruction_report.json",
+  "award_era_pack_sha256": "ded9bc25c2f49cf19cb7e83ec5650e3e64583222e528b453205c8ca14dbcc2cf",
+  "award_era_responses_sha256": "9ca0c70e2c5dfc0999803a967093750455e98258e8091a34ecf3821ead167ccf",
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 67,
+      "hasArea": 100,
+      "hasCapacity": 98,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 158,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  }
+}

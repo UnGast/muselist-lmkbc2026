@@ -1,0 +1,12 @@
+{
+  "purpose": "Released-train-only ticker/MIC intermediate-representation stock-exchange gate.",
+  "input": "official_release_20260808/val.jsonl",
+  "output": "runs/api_smoke/openrouter_muse_stock_ticker_prefix_validation_transfer_20260811/ticker_prefix.pack.jsonl",
+  "output_sha256": "29d0472fa62f6f754d55ddc464f11effab9ffc7907ca108b370950bccdf38331",
+  "routes": [
+    "ticker_prefix"
+  ],
+  "subjects": 100,
+  "requests": 100,
+  "model": "meta/muse-glimmer-30b"
+}

@@ -1,0 +1,45 @@
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v5-evidence-unions",
+  "split": "test",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/Users/adrianzimmermann/Documents/shk/dataset2026/official_release_20260808/test.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "be74e915567f439b157bc85cdaa5ea1717e5b4844591e114d01099e71d7d5f53",
+  "submission_zip_sha256": "335bc7f8759629019748380b3372627e3534e8ab0cd332f3d5893f983bd17a00",
+  "packs": {
+    "award_long_precise_4frame.pack": "305c6b571db8919337235c6e9b02b64b67f06be47f5b8a103f3346d41267c16c",
+    "award_long_precise_4frame.pack.selections": "b052496513333adedd263a7c49390c963a6b0b2f2596d3aab5b45abea7751678",
+    "award_year.pack": "17b47c259a4d82736f989a3e4a11cd6dd9c58bf077739b94aae08300cce80e77",
+    "capacity_counter.pack": "945fee107886c818fe566f728f19c26259cf5a75fd112524ab8ef069db0a0356",
+    "nonaward.pack": "ed277ccf8e3b2e97c21b72b0ffd480247148c906029de330473096118fddab30",
+    "relevant_diverse_direct.pack": "95ffc57edb48920ff8f4abae83ac967182ffcd425715a209384535e9bf2fe01d",
+    "relevant_diverse_direct.pack.selections": "f4fdd0c640161b425ca15dca836d200966d31d506344e0e58aed856645bd2cf4",
+    "source_direct.pack": "0b57d616877aef7ca699ae242e7ef614ac187da10f9c65596638d52f2319d3fd",
+    "source_direct.pack.selections": "edba919a3585164583679d3a97cdf8ad1032839570a3a5c003fb9874281b23ac"
+  },
+  "responses": {
+    "award.responses": "c1cda807ec525aa3aa898f9d27c67f753d10efb265a452bf29d795b3cf8b3d89",
+    "award_year.responses": "77678b09cc6a574eba953264df91cbee8c6a94a3d6f9fd24dce47ffcd211d18a",
+    "capacity_counter.responses": "fcaad49168b2fa4cdc917d6c67be1c9bd655d78e7bfcd1a9dc26e223dda54e95",
+    "nonaward.responses": "0d454639447e404c4ed227d02c35678781b312bb6b08d62714d678043f868de2"
+  },
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 67,
+      "hasArea": 100,
+      "hasCapacity": 98,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 160,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  }
+}

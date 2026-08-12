@@ -1,0 +1,213 @@
+{
+  "system_id": "lmkbc2026-gemma31b-robust-v1",
+  "split": "validation",
+  "input": "/Users/adrianzimmermann/Documents/shk/dataset2026/data/val.jsonl",
+  "input_sha256": "90e4f2475e7e69caf9316ffd3b2e0bc4fe2cd428a99027f2abf08c9f88c18d02",
+  "rows": 478,
+  "predictions": "/Users/adrianzimmermann/Documents/shk/dataset2026/runs/fresh_gemma_audit/fresh_validation_20260805/predictions.jsonl",
+  "predictions_sha256": "d2121ec88865553a1c495d44a5e58567f056c90960c4ed6f6345028ff38ad1f1",
+  "submission_zip_sha256": "c505a17387a1f132f7b0006652c9b28a7e679d144c3475512b735d6ba9112446",
+  "response_audit": {
+    "definition": {
+      "expected": 478,
+      "actual": 478,
+      "errors": 0,
+      "empty_raw": 0,
+      "duplicate_request_ids": 0
+    },
+    "award_concise": {
+      "expected": 30,
+      "actual": 30,
+      "errors": 0,
+      "empty_raw": 0,
+      "duplicate_request_ids": 0
+    },
+    "award_canonical": {
+      "expected": 30,
+      "actual": 30,
+      "errors": 0,
+      "empty_raw": 0,
+      "duplicate_request_ids": 0
+    },
+    "award_decompose": {
+      "expected": 50,
+      "actual": 50,
+      "errors": 0,
+      "empty_raw": 0,
+      "duplicate_request_ids": 0
+    },
+    "stock_direct": {
+      "expected": 100,
+      "actual": 100,
+      "errors": 0,
+      "empty_raw": 0,
+      "duplicate_request_ids": 0
+    },
+    "border_direct": {
+      "expected": 68,
+      "actual": 68,
+      "errors": 0,
+      "empty_raw": 0,
+      "duplicate_request_ids": 0
+    },
+    "area_numeric": {
+      "expected": 100,
+      "actual": 100,
+      "errors": 0,
+      "empty_raw": 0,
+      "duplicate_request_ids": 0
+    },
+    "capacity_numeric": {
+      "expected": 100,
+      "actual": 100,
+      "errors": 0,
+      "empty_raw": 0,
+      "duplicate_request_ids": 0
+    },
+    "capacity_context_fewshot3": {
+      "expected": 100,
+      "actual": 100,
+      "errors": 0,
+      "empty_raw": 0,
+      "duplicate_request_ids": 0
+    },
+    "death_consensus": {
+      "expected": 500,
+      "actual": 500,
+      "errors": 0,
+      "empty_raw": 0,
+      "duplicate_request_ids": 0
+    }
+  },
+  "submission_validation": {
+    "row_count": 478,
+    "unique_key_count": 478,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 68,
+      "hasArea": 100,
+      "hasCapacity": 100,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 172,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  },
+  "packs": {
+    "definition": {
+      "pack_sha256": "820addc037289d4b9571970842af04403b42d4e7339b282642bc789b4b880157",
+      "responses_sha256": "18ecf2ce1395c1e0262bf7b3730be2ba0230a1ded93d2301309eef5a40b89c00"
+    },
+    "award_concise": {
+      "pack_sha256": "7ad8d90a362a8520824c6a3bd2d27dc719c17ca3471d5642b54ff12a2b9f4cc1",
+      "responses_sha256": "c10677a2584b25a3b4208d7da1c086b617618b0871d6fc3092b0575d4e62233c"
+    },
+    "award_canonical": {
+      "pack_sha256": "669f51bde8af1b9f41dfbc842d052775d9fc221857ed3e977a63177917436e1b",
+      "responses_sha256": "23214b997e5f9e31534d710cbae8d8de6dd2c72eb132aecd1896f86443635ee8"
+    },
+    "award_decompose": {
+      "pack_sha256": "9434e0890e7421943e74cabbfcf5ef58ad40656c3463368944b218380a6dbdf2",
+      "responses_sha256": "26422173cc78db8b877fd73d854c6d2e3137a78fc9ef5d58f8dec9d168e5a889"
+    },
+    "stock_direct": {
+      "pack_sha256": "f57f81123f3ee2fa5f644a7d6579f530602863f5e8d41db7c13a128c17b7e416",
+      "responses_sha256": "3d80cc5d84756e9ae0a9c166eb4e451c5b66d9b4e68d83402ffa63fb88266d76"
+    },
+    "border_direct": {
+      "pack_sha256": "a5c1de9965e2ddfbbeba8bfb21f045346e986c0f9271ec29bab01a0187803691",
+      "responses_sha256": "2574cab455e0c3a90897a924c14632a80f0b4b49094fc49c14d6dbf5df8a5a6e"
+    },
+    "area_numeric": {
+      "pack_sha256": "3c548a9e664a6104645927e476b8cba122f61e2214bf918d7d006f536320057c",
+      "responses_sha256": "b3b891b4dedc06f7ad93f37fd717c26a27d8ed0377fb21c80b10029e145eb611"
+    },
+    "capacity_numeric": {
+      "pack_sha256": "2c345a47951ca74433768cb83f698b52eee725bfe5e431b4d8dee8564d419d0b",
+      "responses_sha256": "d2fbd0aaa812b60d60d6192d5e7effa19fecffe7a251d8057137459bd2410f02"
+    },
+    "capacity_context_fewshot3": {
+      "pack_sha256": "dd9c2cc04210d1b3d49a484f5194258ad46d4d8c0fee739d652175e0bb0150d2",
+      "responses_sha256": "b4ae35075b7a7d772d9843d8f653a6e4ba54947bfa779048af43032349d8e3f5"
+    },
+    "death_consensus": {
+      "pack_sha256": "10479db611b3116ea1bf76f32c33fa984680497e6ceb3abceee2a9f7efab4443",
+      "responses_sha256": "561497b08888e27f475c04e8ce0cedfb0af7226ea07ebb3733a4e2272a2d2065"
+    }
+  },
+  "metrics": {
+    "awardWonBy": {
+      "macro-p": 0.1783451157029259,
+      "macro-r": 0.1519486323697058,
+      "macro-f1": 0.12652150432729642,
+      "micro-p": 0.2128,
+      "micro-r": 0.09122085048010974,
+      "micro-f1": 0.12770043206913104,
+      "avg. #preds": 62.5,
+      "#empty preds": 0
+    },
+    "companyTradesAtStockExchange": {
+      "macro-p": 0.885,
+      "macro-r": 0.7575,
+      "macro-f1": 0.7269047619047619,
+      "micro-p": 0.7868852459016393,
+      "micro-r": 0.6153846153846154,
+      "micro-f1": 0.6906474820143885,
+      "avg. #preds": 0.61,
+      "#empty preds": 46
+    },
+    "countryLandBordersCountry": {
+      "macro-p": 0.9963235294117647,
+      "macro-r": 0.9677345938375349,
+      "macro-f1": 0.9784437784437785,
+      "micro-p": 0.9941176470588236,
+      "micro-r": 0.9441340782122905,
+      "micro-f1": 0.9684813753581661,
+      "avg. #preds": 2.5,
+      "#empty preds": 18
+    },
+    "hasArea": {
+      "macro-p": 0.41100000000000003,
+      "macro-r": 0.51,
+      "macro-f1": 0.36471428571428566,
+      "micro-p": 0.21610169491525424,
+      "micro-r": 0.51,
+      "micro-f1": 0.3035714285714286,
+      "avg. #preds": 2.36,
+      "#empty preds": 9
+    },
+    "hasCapacity": {
+      "macro-p": 0.28563492063492063,
+      "macro-r": 0.28,
+      "macro-f1": 0.18866666666666668,
+      "micro-p": 0.1564245810055866,
+      "micro-r": 0.28,
+      "micro-f1": 0.20071684587813624,
+      "avg. #preds": 1.79,
+      "#empty preds": 13
+    },
+    "personHasCityOfDeath": {
+      "macro-p": 0.92,
+      "macro-r": 0.45,
+      "macro-f1": 0.44,
+      "micro-p": 0.42857142857142855,
+      "micro-r": 0.09836065573770492,
+      "micro-f1": 0.16000000000000003,
+      "avg. #preds": 0.14,
+      "#empty preds": 86
+    },
+    "*** All Relations ***": {
+      "macro-p": 0.6688220569466974,
+      "macro-r": 0.5587352274155847,
+      "macro-f1": 0.501732141016781,
+      "micro-p": 0.33852140077821014,
+      "micro-r": 0.2201417004048583,
+      "micro-f1": 0.26678932842686287,
+      "avg. #preds": 2.688284518828452,
+      "#empty preds": 172
+    }
+  }
+}
