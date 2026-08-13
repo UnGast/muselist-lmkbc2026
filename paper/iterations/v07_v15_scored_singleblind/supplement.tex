@@ -6,12 +6,22 @@
 \hypersetup{hidelinks}
 \usepackage{fvextra}
 \usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.geometric}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
 \DefineVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,breakanywhere=true,fontsize=\footnotesize}
-\title{Reproduction Supplement: MuseList at the AKBC Shared Task 2026}
-\author{Adrian Zimmermann\\Technische Universit\"at Dresden, ScaDS.AI Dresden/Leipzig\\\texttt{adrian.zimmermann@mailbox.tu-dresden.de}}
+\title{Method and Reproduction Appendix: MuseList at the AKBC Shared Task 2026}
+\ifdefined\MUSEANONYMOUS
+  \author{Anonymous submission}
+  \newcommand{\releaseurl}{Repository URL withheld for anonymous review}
+\else
+  \author{Adrian Zimmermann\\Technische Universit\"at Dresden, ScaDS.AI Dresden/Leipzig\\\texttt{adrian.zimmermann@mailbox.tu-dresden.de}}
+  \newcommand{\releaseurl}{\url{https://github.com/UnGast/muselist-lmkbc2026}}
+\fi
 \date{}
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
-\newcommand{\hash}[1]{{\scriptsize\nolinkurl{#1}}}
 
 \begin{document}
 \setlength{\emergencystretch}{3em}
@@ -20,49 +30,22 @@
 
 \section{Scope and System Identity}
 
-This supplement completely specifies the exact scored submission
-\path{lmkbc2026-muse-glimmer30b-v15-award-substantial-list}.  It covers the
+This appendix completely specifies the scored \textsc{MuseList} submission.  It covers the
 post-disambiguation August release: 477 train, 475 validation, and 475 test
-rows; validation/test capacity counts are 97/98.  Test objects remain private,
-but Codabench reports macro-F1 0.6663 for the exact ZIP identified below.  The
-system is an auditable chain: the reproducible base bundle, the train-frozen
-stock replacement, two residual award passes, syntax consensus, and the
-dedicated-list gate.
+rows; validation/test capacity counts are 97/98.  Hidden test labels remain
+private, but Codabench reports macro-F1 0.6663 for the released ZIP.  The system is an
+auditable chain: direct relation prompts, train-frozen stock replacement,
+capacity self-adjudication, two residual award passes, syntax consensus, and
+the dedicated-list gate.
 Archived packs and responses permit exact deterministic reconstruction through
 the submitted ZIP.  Rejected historical experiments are not inputs to this
 reconstruction and need not be reproduced.
 
-\begin{center}\small
-\begin{tabularx}{\textwidth}{lX}
-\toprule
-Artifact & SHA-256 \\
-\midrule
-Released train & \hash{ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e} \\
-Validation input & \hash{ba86b53ac38eb4b23b80391b291e5987ff4bbfe79827596fc09751b1bb0ce2be} \\
-Test input & \hash{67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1} \\
-Validation predictions & \hash{24154b08a29a93c9e2a25fcffa67f52b73878d59bff2963a64e6bd5a1141eff5} \\
-Test predictions & \hash{c03c2fb6063471174e43e378f8b6ea58b66ff9d2b799313977589718749c6182} \\
-Test deterministic ZIP & \hash{ce1364c80aaa53ca8523edf588a4f3fc39b15743348af86692d2a7675f291c61} \\
-Official evaluator & \hash{2d592ae177c7b230922bf959da7a8ee1c4c662bf72a99d4dbd0cf62170ff9e22} \\
-v13 validation parent & \hash{f3be4592725abd8c5169cfa75d17f230d3390bc577911412f3e2be801640c602} \\
-v13 test parent & \hash{8422dbdb22b10a2acaa9f4776f000236e4345d5f89d05a2d62acbd11130d2bad} \\
-\midrule
-\multicolumn{2}{l}{\emph{Inherited v8 implementation identities}} \\
-Top-level runner & \hash{8815205f81b5fe0eaae504da170e77f274a487ef512eedf18aa528ec29397453} \\
-Prompt definitions & \hash{53750cc35775c3e876dec21aa0654a8b08102bd51040b984e4805c54d2a3bd37} \\
-Demonstration selector & \hash{7d9652edb32afca0ec06e4078ce80c8f1a524998aea9c5d82a479a15f51b76d6} \\
-Award-year exporter & \hash{ce6b75e3e293d23bf1a2a543ad7a3f5ba2441c22879b1749b80c0b220416df5d} \\
-Capacity-correction exporter & \hash{3a85e9dae2d4768b2eb5f91a509a385a7624996b59164b17689019cbaa3c66a1} \\
-Frozen award-era exporter & \hash{215d034f1313b9fe8d496d8df30df7667bf3163721e49b5fae1ef7f181461c2f} \\
-Stock RDF exporter & \hash{0bce5c9aa0df43dfe73cb9cba56d8d2391463b6e0a1e45bbb1dbfdd2b6314ff9} \\
-Capacity-choice exporter & \hash{b18e8415eb2e8eda95815b9b59a07e9f6dcb14c25b8213d1a2a34dbf82af57a9} \\
-Reasoning-candidate extractor & \hash{1aecbd06ffb0689306858bfcd7eb4b2e4308fea5476855e0e333ff8edcb52b7a} \\
-API runner & \hash{120335789ccb7e9db2b68bead496bc65a7b6e026cce5775d66103e614cd38e02} \\
-Replay lock & \hash{5e8078856f1177aec709fd539801ab2146da4547b8adb49c08d2853c8a69c7bf} \\
-Execution accounting & \hash{0e4d57d26cdfd9e21f2c45575291c1237666bb74d9c7414bf7ba7367150abcf2} \\
-\bottomrule
-\end{tabularx}
-\end{center}
+Reproducibility here means that a reader can identify every call, rerun the
+model or replay the archived raw responses, execute every transformation, and
+obtain a schema-valid ZIP and the reported validation score.  File digests are
+useful for automated integrity checks but not as exposition; the release
+manifest stores them in one machine-readable place.
 
 \section{Task, Score, and Legality Boundary}
 
@@ -91,20 +74,32 @@ demonstrations, train-side policy selection, and train-side evaluation.  For
 train experiments and any coincident target, the exact subject--relation key
 is excluded before demonstration ranking.
 
+\paragraph{Model-selection rationale.}
+Muse Glimmer was selected from eligible open-weight routes because it fits
+under the 32B total-parameter ceiling while using almost the full budget, has
+an Apache-2.0 public weight reference, supports long structured generations,
+and allowed a provider-pinned route with fallback disabled.  Released-train
+probes established that it could complete all representations required by the
+planned method: JSON, ticker codes, recipient--year rows, wikitext, TSV, and
+raw tables.  The choice was then fixed so the study could isolate prompting
+and aggregation effects.  It is a constraint-compatible engineering choice,
+not the winner of a controlled model benchmark.
+
 The released reproduction code is licensed under Apache-2.0.  Bundled official
 task files and evaluator code retain their upstream Apache-2.0 attribution in
-the repository's \\texttt{NOTICE}; archived hosted-model responses are distributed
+the repository's \texttt{NOTICE}; archived hosted-model responses are distributed
 only as experiment records needed to audit the scored artifact.
 
 This distinction matters: recipient-year pairs and the tentative capacity
 guess are generated by the same model during inference.  They are not injected
 facts.  Deterministic code merely validates their syntax and combines them.
 
-Validation was repeatedly observed at complete-system checkpoints and is
+Validation was repeatedly observed while selecting complete systems and is
 therefore development evidence rather than an untouched test.  The exact
 final validation macro scores are precision 0.7838959846, recall
-0.6855474143, and F1 0.6675598617.  The v8 ancestor scores 0.6652906636;
-the immediate v13 parent scores 0.6673453632.  A v14 capacity diagnostic
+0.6855474143, and F1 0.6675598617.  The initial complete pipeline scores
+0.6652906636; the immediate multi-syntax parent scores 0.6673453632.  A
+capacity-ranker diagnostic
 scores 0.6680471176 but is excluded because its positive validation
 replacement is not supported by the closest active-method train
 reconstruction.  The exact submitted test ZIP scores 0.6663 macro-F1 on
@@ -141,6 +136,144 @@ provider billing token counts or charged amounts, so an exact historical cost
 cannot be reconstructed without the private account ledger.  We report this
 absence rather than estimate a false-precision cost from token ceilings.
 
+\section{Expanded End-to-End Execution Graph}
+
+Figure~\ref{fig:expanded-pipeline} expands the paper's Figure~1 into the
+actual executable branches.  Blue nodes are Muse calls; gray nodes are
+deterministic.  Every call consumes only the subject, relation, frozen
+instructions, permitted released-train demonstrations, and same-run model
+outputs shown on its incoming edges.  No source-looking string is opened.
+
+\begin{figure}[htbp]
+\centering
+\scriptsize
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[
+  call/.style={draw,rounded corners,fill=blue!7,align=center,text width=5.1cm,minimum height=9mm},
+  det/.style={draw,rounded corners,fill=black!4,align=center,text width=5.1cm,minimum height=9mm},
+  rel/.style={draw,rounded corners,fill=white,align=center,text width=2.0cm,minimum height=9mm,font=\bfseries},
+  rowout/.style={draw,rounded corners,fill=black!4,align=center,text width=2.3cm,minimum height=9mm},
+  arr/.style={-{Stealth[length=1.7mm]},thick}]
+\node[det,text width=4.5cm] (input) at (2.3,1.0) {Official unlabeled row\\\code{SubjectEntity}, \code{Relation}, empty objects};
+\node[det,text width=2.5cm] (router) at (7.0,1.0) {Relation router};
+\node[det,text width=4.5cm] (replay) at (12.0,1.0) {Fresh model responses, or archived raw responses for exact replay};
+\draw[arr] (input)--(router);
+\draw[arr] (router)--(replay);
+
+\node[rel]  (br) at (1.1,-0.5) {Borders};
+\node[call] (bc) at (5.3,-0.5) {Direct land-border set prompt};
+\node[det]  (bp) at (11.0,-0.5) {JSON parse $\rightarrow$ normalize $\rightarrow$ deduplicate; no symmetry closure};
+\node[rowout]  (bo) at (15.2,-0.5) {Border objects};
+
+\node[rel]  (ar) at (1.1,-1.9) {Area};
+\node[call] (ac) at (5.3,-1.9) {Direct numeric prompt};
+\node[det]  (ap) at (11.0,-1.9) {Parse one finite number $\rightarrow$ canonical km$^2$ surface};
+\node[rowout]  (ao) at (15.2,-1.9) {Area object};
+
+\node[rel]  (dr) at (1.1,-3.3) {Death locality};
+\node[call] (dc) at (5.3,-3.3) {Direct locality prompt or abstention};
+\node[det]  (dp) at (11.0,-3.3) {Parse at most one locality $\rightarrow$ normalize; empty allowed};
+\node[rowout]  (do) at (15.2,-3.3) {Locality object};
+
+\node[rel]  (sr) at (1.1,-4.7) {Stock};
+\node[call] (sc) at (5.3,-4.7) {Ticker-qualified listing-code recall};
+\node[det]  (sp) at (11.0,-4.7) {Decode canonical exchange $\rightarrow$ replace complete stock row};
+\node[rowout]  (so) at (15.2,-4.7) {Exchange object};
+
+\node[rel,minimum height=14mm]  (cr) at (1.1,-6.5) {Capacity};
+\node[call,minimum height=14mm] (cc) at (5.3,-6.5) {Direct value $\rightarrow$ counter-anchor\\$\rightarrow$ conditional two-number choice};
+\node[det,minimum height=14mm]  (cp) at (11.0,-6.5) {Numeric union; choice only for a distinct reasoning alternative; exactly one listed choice replaces union, otherwise preserve it};
+\node[rowout,minimum height=14mm]  (co) at (15.2,-6.5) {Capacity object(s)};
+
+\node[rel,minimum height=25mm]  (wr) at (1.1,-9.0) {Award};
+\node[call,minimum height=25mm] (wc) at (5.3,-9.0) {Recall/year/era prompts $\rightarrow$ residual ledgers 1--2 $\rightarrow$ wikitext/TSV/JSON continuations $\rightarrow$ dedicated-list identity $\rightarrow$ conditional raw table};
+\node[det,minimum height=25mm]  (wp) at (11.0,-9.0) {Typed parsing and specified support-2 unions; replace complete parent only if slug begins \code{List_of_} and $n\geq50$, otherwise preserve parent};
+\node[rowout,minimum height=25mm]  (wo) at (15.2,-9.0) {Recipient objects};
+
+\foreach \a/\b/\c/\d in {br/bc/bp/bo,ar/ac/ap/ao,dr/dc/dp/do,sr/sc/sp/so,cr/cc/cp/co,wr/wc/wp/wo}{
+  \draw[arr] (\a)--(\b); \draw[arr] (\b)--(\c); \draw[arr] (\c)--(\d);
+}
+\node[draw,dashed,rounded corners,fit=(bo)(ao)(do)(so)(co)(wo),inner sep=2mm,label=below:{six relation-specific \code{ObjectEntities} lists}] (rows) {};
+\node[det,text width=10.5cm,below=8mm of rows] (assembly) {Restore official input order $\rightarrow$ validate row count, keys, schema, strings, and duplicates $\rightarrow$ write \code{predictions.jsonl} $\rightarrow$ deterministic one-member ZIP};
+\draw[arr] (rows)--(assembly);
+\end{tikzpicture}
+}
+\caption{Expanded relation-routing graph.  The six horizontal lanes expose
+the call families, parsers, relation policies, and common assembly.  The
+multi-call capacity and award branches are expanded in
+Figure~\ref{fig:complex-branches}.}
+\label{fig:expanded-pipeline}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\scriptsize
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  call/.style={draw,rounded corners,fill=blue!7,align=center,text width=4.15cm,minimum height=9mm},
+  det/.style={draw,rounded corners,fill=black!4,align=center,text width=4.15cm,minimum height=9mm},
+  gate/.style={draw,diamond,aspect=2.2,fill=orange!9,align=center,text width=2.8cm,inner sep=1pt},
+  final/.style={draw,rounded corners,very thick,fill=green!8,align=center,text width=3.8cm,minimum height=9mm},
+  arr/.style={-{Stealth[length=1.7mm]},thick},
+  lab/.style={font=\bfseries}]
+\node[lab] at (3.4,0.9) {(a) Capacity branch};
+\node[call] (cdirect) at (3.4,0.0) {Direct capacity call};
+\node[det] (cparse) at (3.4,-1.3) {Parse final answer $d$ and, from reasoning only, one distinct alternative $r$};
+\node[call] (ccounter) at (3.4,-2.6) {Counter-anchor call receives the direct list};
+\node[det] (cunion) at (3.4,-3.9) {Parse first correction $c$; base union $U=\{d,c\}$};
+\node[gate] (cgate1) at (3.4,-5.5) {valid $r\ne d$?};
+\node[call] (cchoice) at (3.4,-7.1) {Conditional choice call receives only $d$ and $r$};
+\node[gate] (cgate2) at (3.4,-8.7) {exactly one listed choice?};
+\node[final] (cchosen) at (1.2,-10.3) {Replace with chosen value};
+\node[final] (cpreserve) at (5.6,-10.3) {Preserve union $U$};
+\draw[arr] (cdirect)--(cparse);
+\draw[arr] (cparse)--(ccounter);
+\draw[arr] (ccounter)--(cunion);
+\draw[arr] (cunion)--(cgate1);
+\draw[arr] (cgate1)--node[right]{yes}(cchoice);
+\draw[arr] (cchoice)--(cgate2);
+\draw[arr] (cgate2)--node[above left]{yes}(cchosen);
+\draw[arr] (cgate2)--node[above right]{no}(cpreserve);
+\draw[arr] (cgate1.east) -| node[pos=.25,above]{no} (cpreserve.north);
+
+\node[lab] at (11.7,0.9) {(b) Award branch};
+\node[call] (arecall) at (11.7,0.0) {4 recall + 3 recipient--year + 5 era calls};
+\node[det] (a0) at (11.7,-1.3) {Typed parse, normalize, support rules $\rightarrow$ ledger $B_0$};
+\node[call] (ar1) at (11.7,-2.6) {Residual continuation 1 on $B_0$};
+\node[call] (ar2) at (11.7,-3.9) {Residual continuation 2 on expanded $B_1$};
+\node[call] (asyntax) at (11.7,-5.2) {Wikitext, TSV, and JSON continuations on $B_2$};
+\node[det] (aparent) at (11.7,-6.5) {Support-2 syntax union $\rightarrow$ complete parent row $P$};
+\node[call] (aid) at (11.7,-7.8) {Dedicated-list identity call};
+\node[gate] (aslug) at (11.7,-9.3) {strict nonempty slug?};
+\node[call] (atable) at (9.1,-10.9) {Raw table continuation};
+\node[det] (aparse) at (9.1,-12.2) {Parse unique recipients; count $n$};
+\node[gate] (alist) at (9.1,-13.7) {\code{List_of_} and $n\geq50$?};
+\node[final] (areplace) at (7.0,-15.3) {Replace $P$ with table row};
+\node[final] (apreserve) at (12.0,-15.3) {Preserve complete parent $P$};
+\draw[arr] (arecall)--(a0);
+\draw[arr] (a0)--(ar1);
+\draw[arr] (ar1)--node[right]{$B_1$}(ar2);
+\draw[arr] (ar2)--node[right]{$B_2$}(asyntax);
+\draw[arr] (asyntax)--(aparent);
+\draw[arr] (aparent)--(aid);
+\draw[arr] (aid)--(aslug);
+\draw[arr] (aslug)--node[above left]{yes}(atable);
+\draw[arr] (atable)--(aparse);
+\draw[arr] (aparse)--(alist);
+\draw[arr] (alist)--node[above left]{yes}(areplace);
+\draw[arr] (alist)--node[above right]{no}(apreserve);
+\draw[arr] (aslug.east) -| node[pos=.2,above]{no}(apreserve.north);
+\end{tikzpicture}
+}
+\caption{Branch-level expansion for the two multi-call relations.  Blue boxes
+are Muse calls, gray boxes are deterministic transformations, diamonds are
+executable decisions, and green boxes are the only final outcomes.  The
+capacity choice never receives the counter-anchor value; the award table call
+exists only after a valid identity result.}
+\label{fig:complex-branches}
+\end{figure}
+\clearpage
+
 \section{Final Relation Coverage Matrix}
 
 \begin{longtable}{p{2.45cm}p{4.2cm}p{4.1cm}p{1.45cm}p{1.35cm}}
@@ -148,12 +281,12 @@ absence rather than estimate a false-precision cost from token ceilings.
 Relation & Final call families & Parser and deterministic policy & Val. calls & Test calls \\
 \midrule
 \endhead
-Award & v8 recall/year/era; residual ledgers 1--2; three minimal ledger syntaxes; list identity and conditional raw-table continuation & Typed name/year parsing, normalized unions, support 2 for selected families, then whole-row replacement only at \code{List_of_} and at least 50 unique names & 185 & 181 \\
+Award & Recall/year/era prompts; residual ledgers 1--2; three ledger syntaxes; list identity and conditional raw-table continuation & Typed name/year parsing, normalized unions, support 2 for selected families, then whole-row replacement only at \code{List_of_} and at least 50 unique names & 185 & 181 \\
 Stock exchange & One exchange-qualified ticker/code surface call & Decode to canonical exchange name; replace every stock row under the train-frozen policy & 100 & 100 \\
-Land borders & v8 direct call & Normalize/deduplicate; no symmetry closure & 68 & 67 \\
-Area & v8 direct numeric call & Numeric parse and normalization & 100 & 100 \\
-Capacity & v8 direct, counter-anchor, and eligible constrained choice & Numeric union; exact single-choice replacement; preserve prior on invalid choice & 264 & 263 \\
-Death city & v8 direct city/abstention call & Conservative one-city parsing and normalization & 100 & 100 \\
+Land borders & Direct call & Normalize/deduplicate; no symmetry closure & 68 & 67 \\
+Area & Direct numeric call & Numeric parse and normalization & 100 & 100 \\
+Capacity & Direct, counter-anchor, and eligible constrained choice & Numeric union; exact single-choice replacement; preserve prior on invalid choice & 264 & 263 \\
+Death city & Direct locality/abstention call & Conservative one-locality parsing and normalization & 100 & 100 \\
 \midrule
 Final contributing calls & & & 817 & 811 \\
 \bottomrule
@@ -164,7 +297,7 @@ Final contributing calls & & & 817 & 811 \\
 The prompt registry below reproduces the frozen text that generated the
 submission; it is not claimed to be a verbatim copy of the final organizer
 definitions.
-The final relation audit found three material differences.  First, the v9
+The final relation audit found three material differences.  First, the ticker
 stock replacement below requests one primary listing, whereas the final task
 requires all current exchange listings and explicitly counts ADR/GDR/CDI
 venues.  Second, the death prompt requests a city, whereas the final definition
@@ -174,9 +307,9 @@ awards, and is necessarily partial for a small number of open-ended awards.
 The submitted prompts and outputs are preserved unchanged for byte identity;
 these differences are documented limitations, not post-score corrections.
 
-The archived lineage also contains the 200 v8 stock calls that v9 replaces.
+The archive also contains 200 earlier stock calls that the ticker route replaces.
 Counting those historical-but-discarded calls gives 1,017 validation and 1,011
-test calls.  The table counts only responses that can contribute to final v15
+test calls.  The table counts only responses that can contribute to final
 objects.
 
 \begin{longtable}{p{2.2cm}p{4.7cm}p{3.6cm}p{3.3cm}}
@@ -184,16 +317,16 @@ objects.
 Relation & Prompt IDs & Threshold provenance & Trace / replay \\
 \midrule
 \endhead
-Award & \path{AWARD-V8-RECALL/YEAR/ERA}, \path{AWARD-V11-RESID1}, \path{AWARD-V12-RESID2}, \path{AWARD-V13-SYNTAX}, \path{AWARD-V15-IDENTITY/LIST} & Support 2, typed unions, and substantial-output gate selected on released train & Award and V11--V15 sections; \path{reproduce_full_v15.sh} \\
-Stock & \path{STOCK-V9-TICKER} & Whole-relation replacement selected on released train & V9 stock section; same replay command \\
-Borders & \path{BORDER-V8-DIRECT} & No threshold; fixed released-train demonstrations & Shared prompt examples; same replay command \\
-Area & \path{AREA-V8-DIRECT} & No threshold; target-excluded train demonstration selector & Shared prompt examples; same replay command \\
-Capacity & \path{CAPACITY-V8-DIRECT/COUNTER/CHOICE} & Choice eligibility and replacement frozen on released train & Capacity sections; same replay command \\
-Death locality & \path{DEATH-V8-DIRECT} & No threshold; conservative one-value parse & Shared prompt examples; same replay command \\
+Award & recall/year/era; residual passes; syntax consensus; list identity/table & Support 2, typed unions, and substantial-output gate selected on released train & Award sections; \path{reproduce_scored_submission.sh} \\
+Stock & ticker-mediated listing recall & Whole-relation replacement selected on released train & Stock section; same replay command \\
+Borders & direct set prompt & No threshold; fixed released-train demonstrations & Worked trace; same replay command \\
+Area & direct numeric prompt & No threshold; target-excluded train demonstration selector & Worked trace; same replay command \\
+Capacity & direct/counter-anchor/choice & Choice eligibility and replacement frozen on released train & Capacity trace; same replay command \\
+Death locality & direct locality prompt & No threshold; conservative one-value parse & Worked trace; same replay command \\
 \bottomrule
 \end{longtable}
 
-\section{Reproducible v8 Ancestor}
+\section{Initial Six-Relation Pipeline}
 
 \begin{longtable}{p{3.2cm}p{7.6cm}p{1.6cm}p{1.5cm}}
 \toprule
@@ -482,7 +615,7 @@ The five literal substitutions for \code{ERA}, in fixed order, are
 Parsing requires a nonempty recipient and an integer year in 1000--2100.  The
 assembler does not separately re-check the prompt's era boundary.  The year is
 discarded, every syntactically valid name from the five calls is normalized and unioned, and that
-component is unioned with the complete v5 award result.  No support threshold,
+component is unioned with the complete preceding award result.  No support threshold,
 era selection, or row fallback is applied.
 
 For test subject \code{Max Planck Medal}, the pre-1950 call returns seven pairs,
@@ -527,7 +660,7 @@ changed correction would produce two candidates, trading precision for recall.
 
 \section{Capacity Reasoning Self-Adjudication}
 
-V8 adds one same-model call only when the saved direct response exposes two
+Capacity self-adjudication adds one same-model call only when the saved direct response exposes two
 distinct candidates.  Candidate extraction is deterministic.  From the final
 answer segment, parse the first numeric value as \code{direct}.  From the
 provider-returned reasoning, discard everything before the final literal
@@ -578,7 +711,7 @@ unlisted value, or two listed values is an abstention.  The frozen
 if adjudication_component contains exactly one listed candidate:
     final_capacity_objects = adjudication_component
 else:
-    final_capacity_objects = complete_v7_capacity_objects
+    final_capacity_objects = pre_adjudication_capacity_objects
 \end{verbatim}
 
 The call does not receive the counter-anchor output, validation gold, a
@@ -586,7 +719,8 @@ retrieved value, or an external candidate vocabulary.  Both candidates were
 already generated inside the same direct Muse call.
 
 For validation subject \code{St Andrew's in Birmingham}, the direct answer is
-\code{29409} and the top distinct reasoning mention is \code{30079}.  The v7
+\code{29409} and the top distinct reasoning mention is \code{30079}.  The
+pre-adjudication
 union contains both numbers; the frozen choice call returns only
 \code{30079}.  The released validation value is \code{30016}, so both old
 numbers fall within the evaluator's 5\% tolerance but the second false-positive
@@ -597,9 +731,9 @@ inference.  The frozen validation transfer made 70 calls, changed six complete
 rows, and raised capacity F1 from 0.30241 to 0.30584.  Test has 67 eligible
 rows and ten replacements; its answers and score remain private.
 
-\section{Stock Ticker-Surface Replacement (checkpoint v9)}
+\section{Stock Ticker-Surface Replacement}
 
-V9 replaces the entire v8 stock relation.  It makes one temperature-zero,
+The ticker surface replaces the entire preceding stock relation.  It makes one temperature-zero,
 4,096-token call per stock row.  Provider fallback is disabled.  The system
 message is verbatim:
 
@@ -639,21 +773,11 @@ exchange although multiple current listings and exchange-traded ADR/GDR/CDI
 venues count.  The resulting recall loss is part of the scored method, not a
 reason to rewrite the archived prompt after evaluation.
 
-\begin{center}\scriptsize
-\begin{tabularx}{\textwidth}{lXX}
-\toprule
-Split & Pack SHA-256 & Merged response SHA-256 \\
-\midrule
-Validation & \hash{29d0472fa62f6f754d55ddc464f11effab9ffc7907ca108b370950bccdf38331} & \hash{593d24851d292d67dcdcab8279980bcbedf57fa009a6edb753151a16703573e2} \\
-Test & \hash{c572cb89a68fbd815770783720083694cf564d16de9bc950cc9d1757decb3fa6} & \hash{352c5a1cfc178d2d7308461d1c8a59368952e8121dd4a732337e7723947361ea} \\
-\bottomrule
-\end{tabularx}
-\end{center}
+\section{Residual Award Ledgers}
 
-\section{Residual Award Ledgers (checkpoints v11--v12)}
-
-V11 starts from the complete v9 award candidates.  V12 repeats the same
-operation from the expanded v11 candidates.  Each split uses ten
+The first pass starts from the complete award candidate set after stock
+replacement.  The second repeats the same operation from the expanded
+first-pass candidates.  Each split uses ten
 temperature-zero, 4,096-token calls.  The system and user templates are:
 
 \begin{verbatim}
@@ -677,27 +801,14 @@ ASSISTANT PREFILL:
 
 Only text after the final empty bullet is parsed.  Bullet markers are removed;
 blank, malformed, repeated, and normalized duplicate values are rejected.  All
-distinct residual names are unioned with the parent row.  V11 raises released-
+distinct residual names are unioned with the parent row.  The first pass raises released-
 train award F1 from 0.5528621 to 0.5573066 and validation award F1 from
-0.2052748 to 0.2246002.  V12 raises train F1 to 0.5684942 and validation F1
+0.2052748 to 0.2246002.  The second raises train F1 to 0.5684942 and validation F1
 to 0.2318209.  No output is selected or reverted row by row.
 
-\begin{center}\scriptsize
-\begin{tabularx}{\textwidth}{llXX}
-\toprule
-Stage & Split & Pack SHA-256 & Response SHA-256 \\
-\midrule
-Residual 1 & Validation & \hash{f438122355dea65c8ef6d9f15ea2c5ca6d429fe43892209b24cff7fc90e2e7b5} & \hash{ae3487ef26a87d511eac6d504b1ca885ac6109bf67fb1eee197d81d0beae3e5d} \\
-Residual 1 & Test & \hash{c3adc604ce8afa160e18da3262b83556feb1206d3cd99649a14c00d30c067b6f} & \hash{60c8e64b8d146c784ad25b6231c203763c75e4be724493dfc16a674ee43b4551} \\
-Residual 2 & Validation & \hash{b1d8e56e021b1bcbaf43a7a151545571ba2d406e96464025a8cbc901f586bbcc} & \hash{0f24d22ddac3d3b0bc682b80167691d8415d07712f8cce4e7e3a816ca35a8576} \\
-Residual 2 & Test & \hash{10fbd52529ecb4a7afcad30266ecc6fc217f0afffb8bd99ac04d98c24725387d} & \hash{7899b84efc6928c2a2feff1e516cc164408d1cdd016e15a9b629bd8e9f45504e} \\
-\bottomrule
-\end{tabularx}
-\end{center}
+\section{Three-Syntax Minimal Ledger Consensus}
 
-\section{Three-Syntax Minimal Ledger Consensus (checkpoint v13)}
-
-V13 makes three temperature-zero, 4,096-token calls per award row with minimal
+This stage makes three temperature-zero, 4,096-token calls per award row with minimal
 reasoning effort.  All variants share this system message:
 
 \begin{verbatim}
@@ -735,25 +846,15 @@ PREFILL: {"award": "{SubjectEntity}", "recipients": ["
 \end{verbatim}
 
 Each syntax is parsed independently.  A normalized name contributes at most
-one vote per syntax; names with support at least two are unioned with v12.
+one vote per syntax; names with support at least two are unioned with the
+second residual-pass parent.
 The threshold was selected on released train, where award F1 rises from
 0.5684942 to 0.5700759.  Validation award F1 rises from 0.2318209 to
 0.2319206.
 
-\begin{center}\scriptsize
-\begin{tabularx}{\textwidth}{lXX}
-\toprule
-Split & Pack SHA-256 & Response SHA-256 \\
-\midrule
-Validation & \hash{fd12452b7aee14fba83ca05dd7de552a9b2bc0b0b2af83a1f1863e70273db8d0} & \hash{55ed676a43ae4db95011832aadd23890ef9e492ad236a9ac99273f56d7a7ff87} \\
-Test & \hash{d56c1f5e4b4aa42d176fbea451f5d4925e425c47fb8ffd976b5378c7ef9f9f43} & \hash{91d8d23bad6ca09e68fcba092e176bd4fa1523eeaf9873c51ec5a1a83f2582ed} \\
-\bottomrule
-\end{tabularx}
-\end{center}
+\section{Dedicated-List Identity and Continuation}
 
-\section{Dedicated-List Identity and Continuation (checkpoint v15)}
-
-V15 adds no non-award calls.  Identity uses temperature 0 with provider
+This final stage adds no non-award calls.  Identity uses temperature 0 with provider
 fallback disabled and this exact prompt pair.  The test call ceiling is 768
 tokens; validation uses 1,536 after the same frozen prompt was rerun to correct
 reasoning-budget exhaustion.  No top-p or reasoning-effort override is sent.
@@ -791,7 +892,7 @@ RAW WIKITABLE EXPORT FOR EXACT AWARD: {SubjectEntity}
 \end{verbatim}
 
 This is the initial deterministic traversal used for the scored validation
-checkpoint.  The scored test artifact uses the independently train-positive
+candidate.  The scored test artifact uses the independently train-positive
 forward traversal.  Its system message adds ``Begin with the oldest remembered
 recipient and move forward chronologically,'' and its assistant prefix adds
 \code{ORDER: CHRONOLOGICAL (OLDEST TO NEWEST)} before the raw-table heading.
@@ -806,35 +907,106 @@ The URL-shaped string is never dereferenced.  Slug parsing requires one JSON
 object and a conservative character grammar.  Ledger parsing accepts only
 well-formed rows with integer year 1000--2100 and nonempty recipient.  The
 parent row is replaced iff the slug begins \code{List_of_} and at least 50
-unique normalized recipients parse.  Otherwise the complete v13 row survives.
+unique normalized recipients parse.  Otherwise the complete multi-syntax row survives.
 These predicates are target-label-independent after train-side selection.  The
 50-name cutoff is a substantial-output gate; it does not prove that the list is
 complete, factually correct, or longer than its parent.
-
-\begin{center}\scriptsize
-\begin{tabularx}{\textwidth}{llXX}
-\toprule
-Split & Stage & Pack SHA-256 & Response SHA-256 \\
-\midrule
-Validation & Identity & \hash{0866b9cc32d696b8c26b3c7fcdc10c27a38e7d0c6e7c67702ad835e55306266a} & \hash{fd7cdfcbfcb68777a610ee5d0fbd4db083f30d5be8c42f2a9865abb29039a7b6} \\
-Validation & Ledger & \hash{56f447e260b7edc321991988387fc0351048df84e3418e6f572e82ac14ba9f3e} & \hash{0a9b59c66531e1de6f9b15ad99c49adbdc417658694e971b5abcc0293e6aee95} \\
-Test & Identity & \hash{ecac9a1952d81fca0bab6751e45640292839121e484a0be306c819f9f51d5ccd} & \hash{b4fb46ad030bd174e39f9e4beac441965efc1c55b76cf9fe4271fcae4dc76922} \\
-Test & Ledger & \hash{d04487a1ccefca4631d43c3aeebbf0adaaa8bf5aab48442bead1274bce033777} & \hash{12b107f33249d1aa58c32251d32a2494d23806aa624a0a256c42dfd2035051dd} \\
-\bottomrule
-\end{tabularx}
-\end{center}
 
 \subsection{Worked success and fallback traces}
 
 For validation Turing Award, identity returns
 \code{List_of_Turing_Award_laureates}.  Strict ledger parsing yields 78 unique
-recipients.  Both gate predicates pass, so the 99-name v13 row is replaced.
+recipients.  Both gate predicates pass, so the 99-name multi-syntax row is replaced.
 For Presidential Medal of Freedom, identity returns
 \code{List_of_Presidential_Medal_of_Freedom_recipients}, but only nine names
 parse; the parent count of 120 is preserved.  For test Nobel Prize in
 Literature, identity returns \code{List_of_Nobel_laureates_in_Literature}, 119
 names parse, and the 127-name parent is replaced.  Thus success, short-ledger
 fallback, and null/invalid-slug fallback are all executable paths.
+
+\section{Six End-to-End Row Traces}
+
+Each trace below follows one released validation row from official input to
+final JSONL.  Prompt templates are given verbatim in the preceding sections;
+here the instantiated subject, raw answer, parser decision, and final policy
+make the complete path visible.  The validation gold shown only for evaluation
+was never present in a model prompt.
+
+\subsection{Land border: The Gambia}
+
+\textbf{Input:} \code{"The Gambia", countryLandBordersCountry}.  The direct
+prompt inserts the subject after five fixed released-train demonstrations and
+asks for all land-bordering countries, excluding maritime borders.
+\textbf{Raw response:} the parsed JSON object list is \code{["Senegal"]}.
+\textbf{Transformation:} strict JSON extraction yields one string; Unicode,
+case, punctuation, and whitespace normalization find no duplicate; no reverse
+or symmetry rule adds a country.  \textbf{Final output:}
+\code{["Senegal"]}.  The evaluator matches this to the released alias set for
+Senegal.
+
+\subsection{Area: Walensee}
+
+\textbf{Input:} \code{"Walensee", hasArea}.  The deterministic selector
+chooses five target-excluded area demonstrations (including Ammersee and
+Cornwallis Island); the user prompt requests square kilometres.
+\textbf{Raw response:} \code{{"ObjectEntities":["24.3"]}}.
+\textbf{Transformation:} the parser accepts one finite numeric string,
+canonicalizes it as \code{24.3}, and emits no unit text.  There is no secondary
+call or fallback.  \textbf{Final output:} \code{["24.3"]}; the released value
+24 is within the evaluator's 5\% tolerance.
+
+\subsection{Death locality: Nerses Bedros XIX Tarmouni}
+
+\textbf{Input:} \code{"Nerses Bedros XIX Tarmouni", personHasCityOfDeath}.
+Five target-excluded demonstrations are selected before the direct
+city-or-abstain prompt is instantiated.  \textbf{Raw response:}
+\code{{"ObjectEntities":["Beirut"]}}.  \textbf{Transformation:} the parser
+retains one nonempty locality, normalization leaves \code{Beirut} unchanged,
+and the conservative policy performs no expansion.  \textbf{Final output:}
+\code{["Beirut"]}, which matches the released alias set.
+
+\subsection{Stock exchange: XIBEI BEARING CO.,LTD.}
+
+\textbf{Input:} \code{"XIBEI BEARING CO.,LTD.",
+companyTradesAtStockExchange}.  The archived direct response parses to
+\code{[]} and the RDF-shaped completion also parses to \code{[]}; the
+preceding stock row is therefore empty.  The final stock route asks Muse to
+reconstruct an exchange-qualified ticker internally and emit only its decoded exchange.  The reasoning trace
+recalls \code{002168.SZ}; the \textbf{raw answer} is
+\code{{"ObjectEntities":["Shenzhen Stock Exchange"]}}.
+\textbf{Transformation:} strict JSON parsing and exchange-name normalization
+yield one object; the train-selected whole-relation policy replaces the earlier
+empty row.  \textbf{Final output:} \code{["Shenzhen Stock Exchange"]}.
+
+\subsection{Capacity: St Andrew's in Birmingham}
+
+\textbf{Input:} \code{"St Andrew's in Birmingham", hasCapacity}.  The direct
+call returns \code{["29409"]}; a counter-anchor call, explicitly treating that
+value as untrusted, returns \code{["30079"]}.  Numeric parsing forms the union
+\code{["29409","30079"]}.  Because the direct reasoning exposed the second,
+distinct candidate, the conditional chooser receives exactly these two
+numbers and returns \code{{"ObjectEntities":["30079"]}}.
+\textbf{Transformation:} exactly one listed candidate is valid, so it replaces
+the two-number union; an invalid, empty, or out-of-list answer would preserve
+the union.  \textbf{Final output:} \code{["30079"]}, within 5\% of the released
+value 30016.
+
+\subsection{Award recipients: Turing Award}
+
+\textbf{Input:} \code{"Turing Award", awardWonBy}.  The four recall,
+three recipient--year, and five era calls aggregate to a 97-name base ledger.
+Residual continuation 1 preserves 97 names; continuation 2 also preserves 97.
+The three syntax continuations add two support-qualified names, creating the
+99-name complete parent row.  The identity call returns the slug
+\code{List_of_Turing_Award_laureates}.  The
+conditional raw-table call then emits chronological \code{year || recipient}
+rows; strict parsing retains 78 unique direct recipients (beginning Alan
+Perlis, Maurice Wilkes, Richard Hamming, and Marvin Minsky).
+\textbf{Transformation:} the slug has the required \code{List_of_} prefix and
+the parsed list has at least 50 unique names, so the entire 99-name parent is
+replaced rather than unioned.  \textbf{Final output:} the 78-name parsed list.
+The complete raw table and complete final array remain in the response archive
+and reconstructed JSONL, avoiding a misleading hand-edited abbreviation.
 
 \section{Assembly and Normalization}\label{sec:assembly}
 
@@ -856,25 +1028,23 @@ content.
 
 \section{Selection, Ablations, and Validation Result}
 
-The v5 components were selected on released train: the award-year union raised
-train award F1 from 0.49319 to 0.49506, while the capacity counter union raised
-train capacity F1 from 0.23158 to 0.24912.  For v6, five temporal award calls
-were evaluated on all ten released-train award rows.  The era component alone
-scored 0.51655 and its fixed union with v5 scored 0.52522, versus 0.49506 for
-v5.  The exact five-era union policy and frozen exporter hash were written to
-\code{VALIDATION_METHOD_FREEZE.json} before generating any era output for
-validation.
+The award-year union and capacity counter-anchor were selected on released
+train: award F1 rose from 0.49319 to 0.49506 and capacity F1 from 0.23158 to
+0.24912.  Five temporal award prompts were then evaluated on all ten
+released-train award rows.  The era component alone scored 0.51655 and its
+fixed union with the preceding award evidence scored 0.52522.  The exact union
+policy was frozen before generating era output for validation.
 
 The same creative gate tested three structured capacity-history frames and
 three death-city contrast-record frames on released train.  Their best 20-row
 F1 values were approximately 0.1783 and 0.5000, respectively, so they were
-rejected before validation and are not part of v8.  The frozen award change was
+rejected before validation and are not part of the final method.  The frozen award change was
 then transferred once over the complete 475-row validation split.  It changed
 three award rows and was promoted as a unit only because complete macro-F1
 exceeded the parent.  There was no validation-selected era subset, threshold,
 row fallback, or manual edit.
 
-For v7, the RDF/P414 component scored 0.75579 standalone stock F1 on all
+The RDF/P414 component scored 0.75579 standalone stock F1 on all
 released-train stock rows.  The predeclared empty-only fallback raised the
 matching direct component from 0.73667 to 0.74467.  That exact policy was frozen
 before 100 validation RDF calls.  On the complete validation split it changed
@@ -882,7 +1052,7 @@ eight stock rows, raised stock F1 from 0.77690 to 0.79690, and raised overall
 macro-F1 from 0.66038 to 0.66459.  No changed row was individually accepted or
 rejected after observing validation labels.
 
-For v8, the initial 20-row train gate raised capacity F1 from 0.22000 to
+For capacity self-adjudication, the initial 20-row train gate raised F1 from 0.22000 to
 0.23000.  We then evaluated the already specified policy over all released
 train capacity rows against the complete active train baseline.  Among 87
 eligible rows, it changed 20 and raised capacity F1 from 0.23667 to 0.25667
@@ -897,46 +1067,26 @@ was selected from validation labels.
 \begin{center}\small
 \begin{tabular}{lrrr}
 \toprule
-System & Award F1 & Capacity F1 & Overall F1 \\
-\midrule
-v3: one award frame & .1118 & .2990 & .6577 \\
-v4: four frames, support 2 & .1575 & .2990 & .6587 \\
-v5: evidence unions & .1685 & .3024 & .6596 \\
-v6: add five award eras & .2053 & .3024 & .6604 \\
-v7: stock RDF empty fallback & .2053 & .3024 & .6646 \\
-v8: capacity self-adjudication & .2053 & .3058 & .6653 \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The later complete-system checkpoints are:
-
-\begin{center}\small
-\begin{tabular}{lrrr}
-\toprule
 System & Award F1 & Stock F1 & Overall F1 \\
 \midrule
-v8 ancestor & .2053 & .7969 & .665291 \\
-v9 ticker surface & .2053 & .8040 & .666784 \\
-v11 residual ledger & .2246 & .8040 & .667191 \\
-v12 residual round 2 & .2318 & .8040 & .667343 \\
-v13 syntax consensus & .2319 & .8040 & .667345 \\
-v15 dedicated-list gate & .2421 & .8040 & .667560 \\
-\midrule
-v14 capacity diagnostic & .2319 & .8040 & .668047 \\
+Initial six-relation pipeline & .2053 & .7969 & .665291 \\
++ ticker-mediated stock replacement & .2053 & .8040 & .666784 \\
++ first residual award pass & .2246 & .8040 & .667191 \\
++ second residual award pass & .2318 & .8040 & .667343 \\
++ three-syntax consensus & .2319 & .8040 & .667345 \\
++ dedicated-list gate & .2421 & .8040 & .667560 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-V10 is not in the final lineage: v11 branches directly from v9 and scores
-higher.  V14 is also excluded despite its larger validation score.  Its
-deterministic capacity ranker improves a restricted train cross-fit and
-validation, but when composed with the closest reconstructed active-method
-train component it selects only a score-neutral empty fallback; wholesale
-replacement lowers train F1.  The final candidate therefore uses v13 plus the
-train-frozen v15 list gate.
+A deterministic capacity-ranker diagnostic reached 0.668047 validation F1 but
+was excluded despite that larger number.  When composed with the closest
+reconstructed active-method train component, it selected only a score-neutral
+empty fallback; wholesale replacement lowered train F1.  The final candidate
+therefore keeps capacity self-adjudication and adds the train-frozen award
+list gate to the multi-syntax parent.
 
-For v15 specifically, the substantial-output rule selects three released-train
+The substantial-output rule selects three released-train
 award rows, and each selected replacement improves under the official
 evaluator.  Released-train award F1 rises from 0.5700759 to 0.5726101.  A
 second independent table traversal reaches 0.5732859 on train, but is a
@@ -986,7 +1136,7 @@ Death locality & 100 & 34 & 28 & 17 & 40 \\
 \end{tabular}
 \end{center}
 
-For comparison, the v8 ancestor relation-level result is:
+For comparison, the initial complete pipeline's relation-level result is:
 
 \begin{center}\small
 \begin{tabular}{lrrr}
@@ -1010,19 +1160,17 @@ All 475 rows & .7896 & .6830 & .6653 \\
 From the repository root, complete exact archived-response reconstruction is:
 
 \begin{verbatim}
-bash paper/iterations/v07_v15_scored_singleblind/reproduce_full_v15.sh
+bash reproduce_scored_submission.sh
 \end{verbatim}
 
-This invokes the original v8 reconstruction for validation and test, then
+This reconstructs the initial complete pipeline for validation and test, then
 parses the archived ticker, residual-ledger, minimal-syntax, list-identity,
-and list-table responses in checkpoint order.  It writes complete v9, v11,
-v12, v13, and v15 files for both splits, checks every checkpoint SHA-256,
-evaluates validation, creates the byte-stable ZIP, and checks its SHA-256.
+and list-table responses in semantic pipeline order.  It checks every stage
+against the release manifest, evaluates validation, and creates the byte-stable ZIP.
 The optional first argument selects a new output directory.
 
 The verified offline environment uses Python 3.12.13 and the dedicated
-\code{requirements-replay.txt} lock (SHA-256
-\hash{5e8078856f1177aec709fd539801ab2146da4547b8adb49c08d2853c8a69c7bf}).
+\code{requirements-replay.txt} lock.
 If its private replay environment does not exist, the command invokes
 \code{prepare_replay_env.sh}, creates it with Python 3.12, and installs the
 four fully pinned packages.  The \code{PYTHON} and \code{PYTHON_BOOTSTRAP}
@@ -1030,22 +1178,25 @@ environment variables allow explicit interpreter selection.  Hashing is
 implemented with Python's standard library for Linux/macOS portability.
 Archived reconstruction makes no network or model calls and therefore incurs
 no inference cost or hosted-hardware dependency.  It replays the archived raw
-model responses through the disclosed parsers and deterministic checkpoint
+model responses through the disclosed parsers and deterministic pipeline
 logic.  Re-executing a mutable hosted endpoint is deliberately outside the
 exact-reproduction contract; the call parameters and accounting above document
 how the archived responses were produced.
-The complete archived reconstruction asserts:
+The complete archived reconstruction must report:
 
 \begin{verbatim}
-validation predictions:
-24154b08a29a93c9e2a25fcffa67f52b73878d59bff2963a64e6bd5a1141eff5
-test predictions:
-c03c2fb6063471174e43e378f8b6ea58b66ff9d2b799313977589718749c6182
-test ZIP:
-ce1364c80aaa53ca8523edf588a4f3fc39b15743348af86692d2a7675f291c61
+validation rows: 475
+test rows: 475
 validation macro-F1: 0.6675598617305407
-Codabench test macro-F1 for this ZIP: 0.6663
+submission ZIP: schema and one-member package checks PASS
+recorded external Codabench result for that submitted ZIP: 0.6663
 \end{verbatim}
+
+The first four lines are produced locally.  The final line is release metadata
+copied from the completed Codabench evaluation, not a hidden-label computation
+performed by the script.  Reproducing the hidden-test score therefore means
+rebuilding the byte-identical submitted ZIP and resubmitting it to Codabench,
+subject to continued platform availability.
 
 \section{Fresh-Call Procedural Replication}
 
@@ -1054,7 +1205,7 @@ The independent fresh-call contract is invoked from the repository root with:
 \begin{verbatim}
 export LMKBC_API_BASE=https://openrouter.ai/api/v1
 export LMKBC_API_KEY=...
-bash paper/iterations/v07_v15_scored_singleblind/run_fresh_v15.sh
+bash run_fresh_submission.sh
 \end{verbatim}
 
 The command requires explicit model-call confirmation inside its driver and
@@ -1074,17 +1225,17 @@ generated and unioned with the new second-pass parent.  Dedicated-list identity
 calls are new; only their newly returned valid slugs can create table calls.
 Thus no archived downstream answer or prompt prefix enters fresh mode.
 
-\code{fresh_v15_config.json} pins model, temperatures, top-p and reasoning
+The released fresh-run configuration pins model, temperatures, top-p and reasoning
 settings, token ceilings, retry policy, and the two train-selected gates.  The
-driver hashes that template together with the endpoint, inputs, train file,
+driver records the identity of that template together with the endpoint, inputs, train file,
 dependency lock, full base-runner/exporter/parser/evaluator toolchain, and
 Python identity before either split begins; it rechecks the toolchain before
 each split.  Each stage report records parent prediction, pack,
-response, exporter/parser, and output hashes; request counts, attempts, errors,
+response, exporter/parser, and output identities; request counts, attempts, errors,
 blank outputs, summed latency, returned provider/model identifiers, and usage
 or cost fields are retained when the provider supplies them.  Credentials are
 never written.  For downstream stages, both partial and merged-response resume
-require the same saved pack hash.  A completed base stage is resumable only
+require the same saved pack identity.  A completed base stage is resumable only
 under the same frozen configuration; an interrupted incomplete base stage is
 rerun.
 
@@ -1094,32 +1245,32 @@ API attempts.  The command emits this spend notice before inference.  A fast
 contract test plus a complete archived-response regression is available as:
 
 \begin{verbatim}
-bash paper/iterations/v07_v15_scored_singleblind/test_fresh_v15.sh
+bash test_reproduction_contract.sh
 \end{verbatim}
 
 Five focused tests cover label projection, parent-sensitive versus independent
 prompt generation, conditional list calls, executable policy settings, and
 changed-pack resume rejection.  The full regression additionally
-requires regenerated prompt hashes to match each archived response before it
-reproduces the validation/test prediction hashes and scored test ZIP.  It does
+requires regenerated prompt identities to match each archived response before
+it reproduces the validation/test predictions and scored test ZIP.  It does
 not turn a fresh provider rerun into an exact reproduction:
-new responses, output hashes, validation score, and test ZIP may differ.
+new responses, validation score, and test ZIP may differ.
 
 \section{Artifact Map and Audit Checklist}
 
-The immutable
-\href{https://github.com/UnGast/muselist-lmkbc2026/tree/v1.0.2}{public release
-v1.0.2} contains the reproduction root
-\path{dataset2026/reproduction/muse_glimmer30b_august_v8/}.  Its
-\code{method.json} is the compact machine-readable ancestor method; its
+The immutable public release at \releaseurl{} contains the reproduction root
+under \path{dataset2026/reproduction/}.  Its
+\code{method.json} is the compact machine-readable initial method; its
 \code{archived/validation} and \code{archived/test} directories contain every
-pack, response, sidecar, prediction, report, and ZIP needed by v8.  The v07
-replay verifies input coverage, target-key exclusion, typed parsing, support
-aggregation, numeric rules, parent order, v9/v11/v12/v13/v15 row coverage, the
-50-name fallback gate, exact schema/order, every complete-system checkpoint,
-and the final prediction and ZIP hashes.  It fails closed on any mismatch.
-Passing all checks reproduces the scored v15 ZIP (Codabench macro-F1 0.6663).
+pack, response, sidecar, prediction, report, and ZIP needed by the initial
+pipeline.  The semantic replay verifies input coverage, target-key exclusion,
+typed parsing, support aggregation, numeric rules, parent order, every final
+method addition, the 50-name fallback gate, exact schema/order, and the final
+prediction and ZIP identity stored in the manifest.  It fails closed on any
+mismatch.  Passing all checks reproduces the submitted ZIP; 0.6663 is the
+recorded Codabench result for that artifact and cannot be recomputed locally
+without the hidden test labels.
 The same release contains the pinned fresh-call configuration, driver, and
-contract tests; fresh mode reports rather than asserts newly generated hashes.
+contract tests; fresh mode reports newly generated artifact identities.
 
 \end{document}

@@ -1,4 +1,4 @@
-# MuseList v15 scored-paper release manifest
+# MuseList scored-paper professor-revision manifest
 
 This is a new additive paper iteration for
 `lmkbc2026-muse-glimmer30b-v15-award-substantial-list`. It follows
@@ -23,14 +23,18 @@ in the local record and are intentionally not inferred.
 
 ## Final documents
 
-- `muselist_v15_lmkbc2026_paper.pdf` — 6 A4 pages, ACL single-blind layout,
-  SHA-256 `5aa8839f8bcd588e365d1d6cc0a91d381b4ef550f731bed127545db5b28c284b`
-- `muselist_v15_lmkbc2026_supplement.pdf` — 12 A4 pages,
-  SHA-256 `a521252693ebe64edd3c29c382f45ae3a003153033320fa2a86e09dc39a46955`
+- `main.pdf` — 7 pages: six ACL main-content pages plus references,
+  SHA-256 `ff572030491fe76bf1a89df248bfa683cf8cc3580a2acbfbfe93aed110d0375c`
+- `supplement.pdf` — 14 A4 pages,
+  SHA-256 `75007074b8c740d2648dac6265fba44bffa87caf14394cfcad2ed1e895a4f6dd`
+- `main_anonymous.pdf` — anonymous 7-page build,
+  SHA-256 `62a8ac559d7590716f0bc0119227eba3bf8368b494a5be474175c65ed889941b`
+- `supplement_anonymous.pdf` — anonymous 14-page build,
+  SHA-256 `e2075b148fb633c6f4f268df45b064900f49691c5e686e2874dc9789b7bf790a`
 - `main.tex` — SHA-256
-  `82f3f91eb943d9f31f63eb7b4cf58259b38c173e66bfec4b517a0e654e5f924c`
+  `c0f680bc8c59de44c35a9299c5726d6e7970cb519fcd1f50be4a001257a2f441`
 - `supplement.tex` — SHA-256
-  `b5dac6080ea9f7625307e3cc3db9e5d0e3b06d15174359f2b2893663ebc2e9a1`
+  `5cfb4367c5568262bb9c8ca5c81cfb42f539d2703f956d155059bfbdd3f3095a`
 
 Adrian Zimmermann is the confirmed author and is affiliated with Technische
 Universität Dresden and ScaDS.AI Dresden/Leipzig. Simon Razniewski remains a
@@ -42,15 +46,15 @@ affiliation confirmation.
 Run from the repository root:
 
 ```bash
-bash paper/iterations/v07_v15_scored_singleblind/reproduce_full_v15.sh
+bash reproduce_scored_submission.sh
 ```
 
 The command creates a private Python 3.12 environment from the fully pinned
-`requirements-replay.txt` file if needed, reconstructs v8 from archived raw
-model responses, replays every v9/v11/v12/v13/v15 parser and deterministic
-transform, evaluates validation, creates the deterministic test ZIP, and fails
-unless all checkpoint and final hashes match. The replay was run successfully
-after the portability changes and again from the sanitized release tree.
+`requirements-replay.txt` file if needed, reconstructs the initial pipeline
+from archived raw model responses, replays every semantic transformation,
+evaluates validation, creates the deterministic test ZIP, and fails unless the
+release manifest matches. The replay and fresh-driver contract regression both
+pass after this revision.
 
 Replay-control identities:
 
@@ -86,22 +90,25 @@ Fresh-workflow identities:
 ## QA and review record
 
 - Compiled with Tectonic and the vendored ACL single-blind style.
-- All 6 paper and 12 supplement pages were rendered at 144 dpi and inspected
-  individually after the substantive revisions. Local QA rasters are under
-  `render/v102-final/`; they are not part of the sanitized public tree.
+- All 7 paper and 14 supplement pages were rendered and inspected individually
+  after the substantive revisions. Local QA rasters are under
+  `render/v103-professor-final2/`; they are not part of the sanitized public tree.
 - No overfull horizontal content, unresolved references, unresolved citations,
   clipping, overlap, or missing glyphs remain.
 - Independent subagent review covered layout, visual hierarchy, scientific
-  content, challenge compliance, and reproducibility. Its blocking and
-  important local findings were addressed before the final render.
+  content, challenge compliance, and reproducibility. Its findings led to a
+  second branch-level figure, explicit stock/award intermediates, a supportable
+  model-choice claim, and clear separation of local replay from recorded
+  Codabench metadata.
 - Intermediate snapshots are preserved under `versions/v00_from_v06/`,
   `versions/v01_scored_content/`, `versions/v02_critic_revised/`, and
   `versions/v03_semantic_lineage/`, with the dual-contract release preserved at
-  `versions/v04_dual_reproduction_contracts/` and the corrected institutional
-  affiliation at `versions/v05_tud_scadsai_affiliation/`.
+  `versions/v04_dual_reproduction_contracts/`, the corrected institutional
+  affiliation at `versions/v05_tud_scadsai_affiliation/`, and this professor
+  revision at `versions/v06_professor_revision/`.
 
 ## Public release
 
 The sanitized release tree is `release/muselist-lmkbc2026/` and the immutable
 public release is
-<https://github.com/UnGast/muselist-lmkbc2026/tree/v1.0.2>.
+<https://github.com/UnGast/muselist-lmkbc2026/tree/v1.0.3>.

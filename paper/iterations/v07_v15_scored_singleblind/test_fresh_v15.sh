@@ -6,8 +6,13 @@ ROOT="$(cd "$HERE/../../.." && pwd)"
 PY="${PYTHON:-$HERE/.replay-venv/bin/python}"
 OUT="${1:-/tmp/muselist-fresh-v15-contract}"
 
-if [[ ! -x "$PY" ]]; then
+if [[ ! -x "$PY" ]] || ! "$PY" -c 'import pandas,sys; assert sys.version_info[:2] == (3,12)' 2>/dev/null; then
   "$HERE/prepare_replay_env.sh"
+fi
+if ! "$PY" -c 'import pandas,sys; assert sys.version_info[:2] == (3,12)' 2>/dev/null; then
+  echo "Contract test requires Python 3.12.x and requirements-replay.txt." >&2
+  echo "Run $HERE/prepare_replay_env.sh or set PYTHON to a compatible interpreter." >&2
+  exit 1
 fi
 
 "$PY" "$HERE/test_fresh_v15_contract.py"

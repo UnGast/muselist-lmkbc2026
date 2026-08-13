@@ -4,7 +4,7 @@ This repository is the reproducibility package for Adrian Zimmermann's
 single-blind system paper, *MuseList: Source-Surface Continuation for
 Closed-Book Knowledge Base Construction at the AKBC Shared Task 2026*.
 
-Latest scored-paper release: `v1.0.2` (earlier tags remain immutable).
+Latest scored-paper release: `v1.0.3` (earlier tags remain immutable).
 
 The exact submitted ZIP scored **0.6663 macro-F1** on Codabench. Its SHA-256
 is `ce1364c80aaa53ca8523edf588a4f3fc39b15743348af86692d2a7675f291c61`.
@@ -14,13 +14,14 @@ is `ce1364c80aaa53ca8523edf588a4f3fc39b15743348af86692d2a7675f291c61`.
 Requirements: a POSIX shell and Python 3.12. From the repository root:
 
 ```bash
-bash paper/iterations/v07_v15_scored_singleblind/reproduce_full_v15.sh
+bash reproduce_scored_submission.sh
 ```
 
 The script creates a private pinned replay environment when needed, rebuilds
-the complete v8→v15 lineage from archived model responses, evaluates the
-released validation split with the official evaluator, creates the deterministic
-test ZIP, and fails unless all checkpoint and final hashes match.
+the initial six-relation pipeline and every named transformation from archived
+model responses, evaluates the released validation split with the official
+evaluator, creates the deterministic test ZIP, and fails unless the release
+manifest matches.
 
 Expected final identities:
 
@@ -41,7 +42,7 @@ OpenAI-compatible endpoint and credential, then run:
 ```bash
 export LMKBC_API_BASE=https://openrouter.ai/api/v1
 export LMKBC_API_KEY=...
-bash paper/iterations/v07_v15_scored_singleblind/run_fresh_v15.sh
+bash run_fresh_submission.sh
 ```
 
 The driver requires explicit confirmation, freezes one configuration before

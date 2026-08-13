@@ -1,4 +1,4 @@
-# MuseList v15 scored single-blind paper iteration
+# MuseList scored paper iteration
 
 This directory is an additive, immutable paper iteration for
 `lmkbc2026-muse-glimmer30b-v15-award-substantial-list`. It replaces neither
@@ -10,7 +10,7 @@ vendored ACL single-blind style. Every substantial revision is snapshotted under
 `versions/`; every compiled page is rendered under `render/` for visual QA.
 
 The paper reports the official Codabench test macro-F1 of `0.6663` for the
-byte-identified submission. Adrian Zimmermann is the confirmed author. Simon
+submitted artifact. Adrian Zimmermann is the confirmed author. Simon
 Razniewski is not listed unless authorship and affiliation are explicitly
 confirmed before release.
 
@@ -21,15 +21,17 @@ tectonic -X compile --keep-logs --keep-intermediates main.tex
 tectonic -X compile --keep-logs --keep-intermediates supplement.tex
 ```
 
-The exact scored artifacts are reconstructed from archived responses with:
+The exact scored artifacts are reconstructed from archived responses with the
+reader-facing entry point:
 
 ```bash
-bash reproduce_full_v15.sh
+bash reproduce_scored_submission.sh
 ```
 
-This rebuilds v8 directly from archived model responses, replays every
-v9/v11/v12/v13/v15 deterministic transform, checks every complete-system
-checkpoint hash, evaluates validation, and reproduces the final test ZIP.
+This rebuilds the initial six-relation pipeline directly from archived model
+responses, then replays the ticker replacement, two residual award
+continuations, three-syntax consensus, and dedicated-list gate. It evaluates
+validation and reproduces the final test ZIP.
 The pinned replay environment is created automatically with Python 3.12 when
 needed. Exact reproducibility begins from the archived raw model responses;
 the supplement separately documents all original model-call payloads and
@@ -40,7 +42,7 @@ The complete method can also be replicated with newly executed model calls:
 ~~~bash
 export LMKBC_API_BASE=https://openrouter.ai/api/v1
 export LMKBC_API_KEY=...
-bash run_fresh_v15.sh
+bash run_fresh_submission.sh
 ~~~
 
 Fresh mode uses fresh_v15_config.json, freezes one configuration before both
@@ -59,4 +61,4 @@ with SHA-256
 
 The sanitized public-release tree is staged at
 `release/muselist-lmkbc2026/` and published at
-<https://github.com/UnGast/muselist-lmkbc2026/tree/v1.0.2>.
+<https://github.com/UnGast/muselist-lmkbc2026/tree/v1.0.3>.

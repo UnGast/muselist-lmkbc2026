@@ -1,5 +1,9 @@
 \documentclass[11pt]{article}
-\usepackage{acl}
+\ifdefined\MUSEANONYMOUS
+  \usepackage[review]{acl}
+\else
+  \usepackage{acl}
+\fi
 \usepackage{newtxtext,newtxmath}
 \usepackage{booktabs}
 \usepackage{microtype}
@@ -12,9 +16,15 @@
 \usetikzlibrary{arrows.meta,positioning,fit}
 
 \title{MuseList: Source-Surface Continuation for Closed-Book Knowledge Base Construction at the AKBC Shared Task 2026}
-\author{Adrian Zimmermann \\
-  Technische Universit\"at Dresden, ScaDS.AI Dresden/Leipzig \\
-  \texttt{adrian.zimmermann@mailbox.tu-dresden.de}}
+\ifdefined\MUSEANONYMOUS
+  \author{Anonymous submission}
+  \newcommand{\releaseurl}{Repository URL withheld for anonymous review}
+\else
+  \author{Adrian Zimmermann \\
+    Technische Universit\"at Dresden, ScaDS.AI Dresden/Leipzig \\
+    \texttt{adrian.zimmermann@mailbox.tu-dresden.de}}
+  \newcommand{\releaseurl}{\url{https://github.com/UnGast/muselist-lmkbc2026}}
+\fi
 
 \begin{document}
 \maketitle
@@ -66,17 +76,17 @@ more stable than full exchange names.  We therefore ask:
 knowledge while preserving the no-retrieval boundary?
 \item Can target-label-independent gates selected on released train transfer to
 validation without row-level correction?
-\item Which gains survive when every checkpoint is evaluated as a complete
+\item Which gains survive when every method addition is evaluated as a complete
 system rather than as a favorable relation subset?
 \end{enumerate}
 
 Our system, \textsc{MuseList}, uses only
 \texttt{meta/muse-glimmer-30b}.  It begins from a reproducible six-relation
 Muse pipeline, replaces its stock component with ticker-prefix recall, then
-adds three train-selected award continuations: two residual ledger rounds, a
-three-syntax minimal-reasoning consensus, and finally a dedicated-list
-continuation gate.  Each stage is frozen before its validation execution, but
-checkpoint selection uses repeatedly observed complete-system validation
+adds train-selected award continuations: two residual ledger rounds, a
+three-syntax consensus, and finally a dedicated-list continuation gate.  Each
+addition is frozen before its validation execution, but method selection uses
+repeatedly observed complete-system validation
 scores.  The
 final candidate improves validation macro-F1 from 0.66529 to 0.66756 and
 scores 0.6663 on hidden test.  The close validation--test agreement is the
@@ -148,6 +158,19 @@ are used only in fixed or target-excluded demonstrations and train-side policy
 selection.  Deterministic parsing, normalization, support aggregation, row
 replacement, and packaging do not add neural parameters.
 
+\paragraph{Why Muse Glimmer?}
+Model choice was constrained before method development by the shared task,
+not by a claim that Muse is universally the strongest LLM.  Muse is an
+open-weight, Apache-licensed model that uses 29.8B of the available 32B
+inference budget, supports the long structured outputs needed for award
+enumeration, and was available through a route on which provider fallback
+could be disabled.  Released-train probes also established that it could
+reliably complete every representation required here: JSON, ticker, TSV,
+wikitext, and long recipient tables.  We therefore treated Muse as a
+constraint-compatible engineering choice, fixed one model, and studied
+representation and aggregation rather than mixing specialists.  Our scouting
+was not a controlled model comparison, so we make no best-model claim.
+
 \section{System}
 
 \subsection{Common inference and parsing}
@@ -198,7 +221,8 @@ and writes a deterministic one-member ZIP.
 \end{tikzpicture}}
 \caption{Execution data flow for the submitted system.  All blue boxes call
 the same Muse model; URL- and source-shaped strings are never dereferenced.
-Archived responses enter at the same parser boundary for byte-exact replay.}
+Archived responses enter at the same parser boundary for byte-exact replay.
+The appendix expands every relation lane and conditional edge.}
 \label{fig:pipeline}
 \end{figure*}
 
@@ -281,14 +305,14 @@ to 0.57261.  It is then frozen before validation inference.
 Every proposed component first faces a released-train gate with target rows
 excluded from demonstrations where relevant.  We freeze prompt, sampling,
 parser, thresholds, row predicate, and parent before target-split calls.  The
-complete validation candidate is retained only as a checkpoint; no row is
+complete validation candidate is retained only as a frozen candidate; no row is
 reverted after seeing gold.  The submitted test artifact uses an independently
 train-positive forward table traversal frozen before validation; that run was
 a no-op (46 names, below the 50-name gate).  The scored splits thus share the
 train-selected gate but use two disclosed chronological prompt variants.
 
 Validation is nevertheless a repeatedly observed development split: complete
-checkpoint scores informed which train-frozen stages were carried forward.
+system scores informed which train-frozen additions were carried forward.
 We therefore report validation as adaptive development evidence, not as an
 untouched generalization estimate.  Test labels remained hidden; after the
 pipeline and ZIP were frozen, Codabench returned only the submitted test score.
@@ -305,7 +329,9 @@ calls use temperature 0, disabled provider fallback, 768 identity tokens on
 test (1536 on validation after its frozen budget correction), and 8192 ledger
 tokens; they send no top-p or reasoning-effort override.  The complete lineage also includes the base
 archive, 100 stock calls, 10+10 residual-ledger calls, and 30 three-syntax
-ledger calls per split.  Exact pack and response hashes are in the supplement.
+ledger calls per split.  The supplement gives the complete call graph,
+prompts, and six row-level execution traces; the release manifest retains
+machine-level artifact integrity metadata.
 
 \section{Results}
 
@@ -333,35 +359,16 @@ row-level macro average.}
 \label{tab:main}
 \end{table}
 
-\begin{table}[t]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{3.2pt}
-\begin{tabular}{@{}lrrrl@{}}
-\toprule
-Checkpoint & Award & Stock & Overall & Change \\
-\midrule
-v8 base & .2053 & .7969 & .665291 & -- \\
-v9 ticker & .2053 & .8040 & .666784 & stock replace \\
-v11 residual & .2246 & .8040 & .667191 & ledger union \\
-v12 residual-2 & .2318 & .8040 & .667343 & ledger union \\
-v13 consensus & .2319 & .8040 & .667345 & support $\geq2$ \\
-v15 list gate & .2421 & .8040 & .667560 & one row \\
-\midrule
-v14 diagnostic & .2319 & .8040 & .668047 & rejected \\
-\bottomrule
-\end{tabular}
-\caption{Complete-system validation checkpoints.  Internal IDs are retained
-only to map rows to repository artifacts; the capacity diagnostic scores higher
-but fails the promotion rule.}
-\label{tab:checkpoints}
-\end{table}
-
 Table~\ref{tab:main} shows a heterogeneous system.  Borders are near ceiling
 and area is strong.  Stock's representation change provides the largest
 post-base gain: 21 validation stock rows change and overall F1 rises by 0.00149.
-The residual, consensus, and dedicated-list award stages jointly raise award F1 from 0.20527 to
+The two residual passes, syntax consensus, and dedicated-list stage jointly raise award F1 from 0.20527 to
 0.24211, but only ten award rows exist, so the overall effect is small.
+The corresponding complete-system scores are 0.66529 for the initial
+six-relation pipeline, 0.66678 after ticker-mediated stock replacement,
+0.66734 after residual completion and syntax consensus, and 0.66756 after the
+dedicated-list gate.  These semantic descriptions are the scientific lineage;
+repository-internal run numbers are deliberately omitted.
 
 The dedicated-list gate changes exactly one validation row.  The identity stage recalls
 \nolinkurl{List_of_Turing_Award_laureates}; 78 unique names parse and replace
@@ -374,10 +381,8 @@ On test, only
 \nolinkurl{List_of_Nobel_laureates_in_Literature} passes the gate, producing
 119 parsed names and replacing the 127-name multi-syntax parent row.  The final 475-row file
 has exact order, unique keys, no schema or duplicate-object errors, and 145
-empty rows.  Its SHA-256 is
-\nolinkurl{c03c2fb6063471174...18749c6182}; the deterministic ZIP hash is
-\nolinkurl{ce1364c80aaa53ca...d2a7675f291c61}.
-Codabench reports \textbf{0.6663 hidden-test macro-F1} for this exact ZIP.
+empty rows.  Codabench reports \textbf{0.6663 hidden-test macro-F1} for the
+released submission ZIP.
 Per-relation hidden-test scores, precision/recall, submission rank, and private
 labels are unavailable.  The 0.0013 validation-to-test difference is much
 smaller than the 0.00227 gain from the base to the submitted system on validation.
@@ -393,7 +398,7 @@ counts on an adaptively observed split, not a new selection criterion.
 
 \section{Analysis and Discussion}
 
-The checkpoint sequence supports two claims and rejects a stronger one.
+The ablation sequence supports two claims and rejects a stronger one.
 First, typed cues and intermediate surfaces can expose complementary knowledge
 from one fixed model: ticker-mediated prompting improves stock, and table continuation improves award
 recall.  Second, conservative gates matter.  Unconditional award union often
@@ -419,14 +424,12 @@ of the complete frozen system.
 \section{Reproducibility}
 
 The release exposes two distinct contracts.  For exact reconstruction from
-archived responses, one
-script rebuilds v8 from raw model calls, replays every v9--v15 parser and
-frozen transformation, evaluates validation with the official evaluator, and
-rebuilds the deterministic test ZIP.  It reproduces validation prediction SHA-256
-\texttt{24154b08...14eff5}, test prediction SHA-256
-\texttt{c03c2fb6...9c6182}, and ZIP SHA-256
-\texttt{ce1364c8...291c61}.  The script asserts all three values, and each
-complete-system checkpoint from v8 through v15 is independently hash-checked.
+archived responses, one command replays the direct generators, ticker
+replacement, capacity adjudication, award continuations, parsers, and frozen
+transformations; evaluates validation with the official evaluator; and
+rebuilds the scored test ZIP.  The command checks inputs and intermediate
+outputs against the release manifest and must end with 475 rows, validation
+macro-F1 0.66756, and the released ZIP.
 
 Fresh calls use a second command.  Before either split it freezes one
 configuration and creates subject--relation-only inputs.  Each dependent prompt
@@ -435,11 +438,12 @@ Because the hosted endpoint is mutable, this workflow reports new identities
 rather than asserting the historical bytes or score.
 
 The supplement provides verbatim prompts, call parameters, parsers, threshold
-provenance, complete artifact hashes, and worked success and fallback traces.
+provenance, an expanded execution graph, and one complete worked trace for
+each relation.  Cryptographic file identities remain in the machine-readable
+manifest, where automated tools can use them without interrupting the paper.
 Rejected historical experiments are not required for reproduction.  The
-public release is archived at
-\url{https://github.com/UnGast/muselist-lmkbc2026/tree/v1.0.2}; the immutable
-\texttt{v1.0.2} tag binds the paper, code, inputs, responses, and both workflows.
+public release is available at \releaseurl; the submission record identifies
+the immutable release tag and exact scored artifact.
 
 \section{Limitations}
 
@@ -464,7 +468,7 @@ Generated facts can be wrong and should not be treated as an authoritative
 knowledge base without verification.  The system processes public entity names
 and challenge files and makes no decisions about people.  Generative AI
 assistance was used for experiments, code, analysis, and drafting; all scores,
-counts, hashes, and artifact identities reported here were checked against the
+counts, scores, and artifact identities reported here were checked against the
 archived runs and official evaluator.
 
 \section{Conclusion}
