@@ -7,7 +7,7 @@ for the LM-KBC 2026 shared task.
 
 - Validation macro-F1: `0.6915988246789556` on 475 rows.
 - Hidden-test score: not yet available.
-- Matching Codabench submission: attached to the GitHub prerelease as
+- Matching Codabench submission: attached to the GitHub release as
   `MuseList_improved_candidate_submission.zip`.
 - The published `0.6663` Codabench result belongs only to the scored ancestor
   preserved in release `v1.0.3`; it must not be attributed to this candidate.
