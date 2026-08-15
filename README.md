@@ -5,8 +5,8 @@ single-blind system paper, *MuseList: Confidence-Gated Multi-Surface Recall for
 Closed-Book Knowledge Base Construction*.
 
 The improved candidate reaches **0.6915988246789556 validation macro-F1** and
-**0.6700 hidden-test macro-F1** on Codabench submission 890031. The prior
-submitted ZIP scored **0.6663**; earlier tags preserve that paper and artifact.
+**0.6700 hidden-test macro-F1** on final Codabench submission 890031. Earlier
+systems are compared in the paper only by their internal validation scores.
 
 ## Exact improved-candidate replay
 
@@ -46,8 +46,10 @@ full schedule without a network request.
 
 ## Layout
 
-- `paper/iterations/v11_submission_ready_test_breakdown/`: final uploadable
-  paper with official Codabench relation metrics, sources, and page renders.
+- `paper/iterations/v12_submission_ready_final_test_only/`: final uploadable
+  paper reporting only the selected submission's Codabench test result.
+- `paper/iterations/v11_submission_ready_test_breakdown/`: preserved preceding
+  paper with a broader submission-history discussion.
 - `paper/iterations/v10_submission_ready_scored/`: preserved pre-breakdown
   scored paper.
 - `paper/iterations/v07_v15_scored_singleblind/`: preserved prior scored paper.

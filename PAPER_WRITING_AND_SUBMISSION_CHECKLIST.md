@@ -10,8 +10,9 @@ of overwriting an old one.
   numbers or internal debug labels.
 - State that the improved validation result is adaptive development evidence.
   The frozen improved artifact received displayed Codabench macro-F1 0.6700
-  as submission 890031; 0.6663 belongs only to the earlier submitted artifact.
-  Use the downloaded Codabench relation metrics recorded in
+  as final submission 890031. Do not report test scores for intermediate
+  systems; compare the method lineage through internal validation. Use the
+  downloaded Codabench relation metrics recorded in
   `codabench_result.json`; do not infer private row-level labels.
 - Distinguish one model from multiple serving routes: DeepInfra, Together, and
   Fireworks served Muse Glimmer and do not add neural parameters.
