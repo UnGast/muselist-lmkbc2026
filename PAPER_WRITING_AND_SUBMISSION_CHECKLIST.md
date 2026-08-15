@@ -9,8 +9,9 @@ of overwriting an old one.
 - Write for an external reader. Use semantic method names, not experiment
   numbers or internal debug labels.
 - State that the improved validation result is adaptive development evidence.
-  The improved test candidate is unscored. The Codabench score 0.6663 belongs
-  only to the earlier submitted artifact.
+  The frozen improved artifact received displayed Codabench macro-F1 0.6700
+  as submission 890031; 0.6663 belongs only to the earlier submitted artifact.
+  Do not invent unavailable per-relation test metrics or private labels.
 - Distinguish one model from multiple serving routes: DeepInfra, Together, and
   Fireworks served Muse Glimmer and do not add neural parameters.
 - Explain why Muse was selected: open weights, Apache-2.0 model card, 29.8B

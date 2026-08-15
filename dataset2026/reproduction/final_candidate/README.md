@@ -1,6 +1,6 @@
 # Active-Candidate Pointer
 
-`active_candidate.json` identifies the current paper and unscored submission
+`active_candidate.json` identifies the current paper and scored submission
 candidate: `lmkbc2026-muse-glimmer30b-confidence-gated-multisurface`.
 
 The tracked reproduction bundle is

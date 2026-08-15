@@ -1,9 +1,10 @@
 # Improved MuseList candidate: exact replay and fresh-call audit
 
-This bundle preserves the improved, unscored test candidate described in the
-paper. It extends the previously submitted system (Codabench macro-F1 0.6663)
-and reaches 0.6915988246789556 macro-F1 on the released validation split.
-The improved test labels and score are unknown.
+This bundle preserves the improved test candidate described in the paper. It
+extends the previously submitted system (Codabench macro-F1 0.6663), reaches
+0.6915988246789556 macro-F1 on the released validation split, and received
+displayed hidden-test macro-F1 0.6700 as Codabench submission 890031. Private
+test labels and per-relation test metrics remain unavailable.
 
 The method uses one neural model, `meta/muse-glimmer-30b`. DeepInfra,
 Together, and Fireworks are serving routes for the same model, not additional
@@ -31,6 +32,8 @@ contains the canonical prompt packs, raw responses, manifests, intermediate
 components, and reports. `handoffs/` records train-side policy selection and
 target-split transfer for each semantic stage. File digests are kept in those
 machine-readable records, not repeated in the paper.
+`codabench_result.json` records the externally observed aggregate score and
+submission metadata; it contains no private labels or inferred relation scores.
 
 ## Re-executing all improved-stage model calls
 

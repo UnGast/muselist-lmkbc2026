@@ -1,0 +1,91 @@
+{
+  "status": "frozen_scored_test_candidate",
+  "model": "meta/muse-glimmer-30b",
+  "validation": {
+    "rows": 475,
+    "macro_precision": 0.796993298767095,
+    "macro_recall": 0.7152918409899683,
+    "macro_f1": 0.6915988246789556
+  },
+  "scored_ancestor": {
+    "validation_macro_f1": 0.6675598617305407,
+    "codabench_test_macro_f1": 0.6663,
+    "paper_directory": "../v07_v15_scored_singleblind"
+  },
+  "test": {
+    "score": {
+      "codabench_submission_id": 890031,
+      "platform_filename": "submission_o5.zip",
+      "completed_at": "2026-08-15 14:20",
+      "displayed_macro_f1": 0.67,
+      "per_relation_metrics_available": false,
+      "private_labels_available": false
+    },
+    "predictions": "../../../dataset2026/reproduction/muse_glimmer30b_improved_candidate/checkpoints/test/10_reciprocal_border_verification.jsonl",
+    "predictions_sha256": "325c296a92d57264c2cd7fd4db8816a8d116c0a6b4a51ffef8abef644a2d4e3c",
+    "zip": "../../../dataset2026/reproduction/muse_glimmer30b_improved_candidate/checkpoints/test/submission.zip",
+    "zip_sha256": "1af613c7b50a71b8fef76a3d551f4db73e75ee7802c53705a4060876d1d94adf",
+    "rows": 475,
+    "schema_errors": 0,
+    "duplicate_object_errors": 0
+  },
+  "semantic_stages": [
+    {
+      "id": "secondary_listing_consensus_and_award_identity_pruning",
+      "handoff": "../../../dataset2026/reproduction/muse_glimmer30b_improved_candidate/handoffs/01_secondary_listing_and_identity.md",
+      "validation_macro_f1": 0.6737603572630015
+    },
+    {
+      "id": "geographic_award_shards",
+      "handoff": "../../../dataset2026/reproduction/muse_glimmer30b_improved_candidate/handoffs/02_geographic_award_shards.md",
+      "validation_macro_f1": 0.6738358218233682
+    },
+    {
+      "id": "coordinate_conditioned_capacity_surfaces",
+      "handoff": "../../../dataset2026/reproduction/muse_glimmer30b_improved_candidate/handoffs/03_coordinate_capacity_surfaces.md",
+      "validation_macro_f1": 0.6752393305952981
+    },
+    {
+      "id": "source_semantic_award_consensus",
+      "handoff": "../../../dataset2026/reproduction/muse_glimmer30b_improved_candidate/handoffs/04_source_semantic_award_consensus.md",
+      "validation_macro_f1": 0.6752440849584005
+    },
+    {
+      "id": "dual_witness_award_gate",
+      "handoff": "../../../dataset2026/reproduction/muse_glimmer30b_improved_candidate/handoffs/05_dual_witness_award_gate.md",
+      "validation_macro_f1": 0.6752603558255885
+    },
+    {
+      "id": "given_name_partition_award_consensus",
+      "handoff": "../../../dataset2026/reproduction/muse_glimmer30b_improved_candidate/handoffs/06_given_name_award_consensus.md",
+      "validation_macro_f1": 0.6752971509544144
+    },
+    {
+      "id": "capacity_answer_token_confidence_gate",
+      "handoff": "../../../dataset2026/reproduction/muse_glimmer30b_improved_candidate/handoffs/07_capacity_confidence_gate.md",
+      "validation_macro_f1": 0.6830164492000284
+    },
+    {
+      "id": "twelve_surface_area_choice",
+      "handoff": "../../../dataset2026/reproduction/muse_glimmer30b_improved_candidate/handoffs/08_twelve_surface_area_choice.md",
+      "validation_macro_f1": 0.6893322386737126
+    },
+    {
+      "id": "order_robust_capacity_choice",
+      "handoff": "../../../dataset2026/reproduction/muse_glimmer30b_improved_candidate/handoffs/09_order_robust_capacity_choice.md",
+      "validation_macro_f1": 0.6914375018316073
+    },
+    {
+      "id": "unanimous_reciprocal_border_verification",
+      "handoff": "../../../dataset2026/reproduction/muse_glimmer30b_improved_candidate/handoffs/10_reciprocal_border_verification.md",
+      "validation_macro_f1": 0.6915988246789556
+    }
+  ],
+  "verified_rebuild": {
+    "date": "2026-08-15",
+    "command": "bash reproduce_improved_submission.sh OUTPUT",
+    "predictions_match": true,
+    "zip_match": true,
+    "validator_report_match": true
+  }
+}

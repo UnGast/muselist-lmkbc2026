@@ -4,9 +4,9 @@ This repository is the reproducibility package for Adrian Zimmermann's
 single-blind system paper, *MuseList: Confidence-Gated Multi-Surface Recall for
 Closed-Book Knowledge Base Construction*.
 
-The improved candidate reaches **0.6915988246789556 validation macro-F1**. Its
-475-row test ZIP is frozen but unscored. The prior submitted ZIP scored
-**0.6663 macro-F1** on Codabench; earlier tags preserve that paper and artifact.
+The improved candidate reaches **0.6915988246789556 validation macro-F1** and
+**0.6700 hidden-test macro-F1** on Codabench submission 890031. The prior
+submitted ZIP scored **0.6663**; earlier tags preserve that paper and artifact.
 
 ## Exact improved-candidate replay
 
@@ -46,7 +46,7 @@ full schedule without a network request.
 
 ## Layout
 
-- `paper/iterations/v09_submission_ready_improved/`: final uploadable paper,
+- `paper/iterations/v10_submission_ready_scored/`: final uploadable paper,
   appendix, sources, intermediate drafts, and page renders.
 - `paper/iterations/v07_v15_scored_singleblind/`: preserved prior scored paper.
 - `dataset2026/reproduction/muse_glimmer30b_improved_candidate/`: improved

@@ -1,9 +1,16 @@
 {
   "schema_version": 2,
   "system_id": "lmkbc2026-muse-glimmer30b-confidence-gated-multisurface",
-  "status": "frozen_test_ready_unscored",
+  "status": "frozen_test_scored",
   "selected_at": "2026-08-15",
-  "hidden_test_score": null,
+  "hidden_test_score": 0.67,
+  "codabench": {
+    "submission_id": 890031,
+    "platform_filename": "submission_o5.zip",
+    "completed_at": "2026-08-15 14:20",
+    "displayed_macro_f1": 0.67,
+    "per_relation_metrics_available": false
+  },
   "model": {
     "id": "meta/muse-glimmer-30b",
     "provider": "OpenRouter",
@@ -33,6 +40,6 @@
   "build_command": "bash reproduce_improved_submission.sh OUTPUT",
   "fresh_inference_command": "python3 reproduction/muse_glimmer30b_improved_candidate/rerun_model_calls.py --output-dir OUTPUT --resume",
   "reproduction_readme": "reproduction/muse_glimmer30b_improved_candidate/README.md",
-  "paper_source": "../paper/iterations/v09_submission_ready_improved/main.tex",
-  "paper_pdf": "../paper/iterations/v09_submission_ready_improved/submission.pdf"
+  "paper_source": "../../../paper/iterations/v10_submission_ready_scored/main.tex",
+  "paper_pdf": "../../../paper/iterations/v10_submission_ready_scored/submission.pdf"
 }

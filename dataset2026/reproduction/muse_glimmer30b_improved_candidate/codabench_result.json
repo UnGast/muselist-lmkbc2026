@@ -1,0 +1,16 @@
+{
+  "competition": "AKBC Shared Task 2026",
+  "submission_id": 890031,
+  "platform_filename": "submission_o5.zip",
+  "completed_at": "2026-08-15 14:20",
+  "status": "Finished",
+  "displayed_macro_f1": 0.67,
+  "displayed_macro_f1_text": "0.6700",
+  "per_relation_metrics_available": false,
+  "private_labels_available": false,
+  "artifact": {
+    "repository_path": "checkpoints/test/submission.zip",
+    "sha256": "1af613c7b50a71b8fef76a3d551f4db73e75ee7802c53705a4060876d1d94adf"
+  },
+  "provenance": "Result metadata reported by the submitting participant after Codabench completion."
+}
