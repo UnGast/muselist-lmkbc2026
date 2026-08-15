@@ -46,8 +46,10 @@ full schedule without a network request.
 
 ## Layout
 
-- `paper/iterations/v12_submission_ready_final_test_only/`: final uploadable
-  paper reporting only the selected submission's Codabench test result.
+- `paper/iterations/v13_submission_ready_taller_figure3/`: final uploadable
+  paper with the expanded Appendix Figure 3.
+- `paper/iterations/v12_submission_ready_final_test_only/`: preserved
+  final-test-only paper before the Figure 3 spacing refinement.
 - `paper/iterations/v11_submission_ready_test_breakdown/`: preserved preceding
   paper with a broader submission-history discussion.
 - `paper/iterations/v10_submission_ready_scored/`: preserved pre-breakdown
