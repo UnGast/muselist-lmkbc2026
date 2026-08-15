@@ -4,11 +4,12 @@ This repository is the reproducibility package for Adrian Zimmermann's
 single-blind system paper, *MuseList: Confidence-Gated Multi-Surface Recall for
 Closed-Book Knowledge Base Construction*.
 
-The improved candidate reaches **0.6915988246789556 validation macro-F1** and
+MuseList reaches **0.6915988246789556 development-validation macro-F1** and
 **0.6700 hidden-test macro-F1** on final Codabench submission 890031. Earlier
-systems are compared in the paper only by their internal validation scores.
+configurations appear only in a semantically named cumulative development
+analysis.
 
-## Exact improved-candidate replay
+## Exact final-system replay
 
 Requirements: a POSIX shell and Python 3.12. From the repository root:
 
@@ -16,9 +17,9 @@ Requirements: a POSIX shell and Python 3.12. From the repository root:
 bash reproduce_improved_submission.sh /tmp/muselist-improved-replay
 ```
 
-The script creates a private pinned replay environment when needed, rebuilds
-the scored ancestor and all ten improved semantic stages from archived model
-records and verified deterministic stage components, validates official order
+The script creates a private pinned replay environment when needed, executes
+the complete final pipeline from archived model records and verified
+deterministic components, validates official order
 and schema, creates the deterministic test ZIP, and fails unless the final
 prediction and ZIP match byte for byte.
 
@@ -26,10 +27,10 @@ No network or model call is made during reconstruction after the pinned Python
 packages have been installed. The paper supplement contains verbatim prompts,
 provider parameters, parser rules, threshold provenance, and worked traces.
 
-## Fresh-call procedural replication
+## Fresh-response regeneration audit
 
-To rebuild the complete procedure with new hosted-model calls, set an
-OpenAI-compatible endpoint and credential, then run:
+To audit the recorded prompts with new hosted-model calls, set an OpenAI-compatible
+endpoint and credential, then run:
 
 ```bash
 export LMKBC_API_BASE=https://openrouter.ai/api/v1
@@ -38,16 +39,21 @@ python3 dataset2026/reproduction/muse_glimmer30b_improved_candidate/rerun_model_
   --output-dir /tmp/muselist-fresh-calls --resume
 ```
 
-The response-regeneration manifest schedules all 2,917 improved-stage calls, forces Muse Glimmer,
+The response-regeneration manifest schedules all 2,917 verification and
+set-completion calls, forces Muse Glimmer,
 pins the recorded serving route and call parameters, disables fallback, and
 records response metadata. Because the hosted endpoint is mutable, fresh calls
-provide procedural—not byte-exact—replication. Use `--plan-only` to inspect the
-full schedule without a network request.
+provide a procedural stability audit rather than byte-exact replication. The
+current driver records fresh responses but does not assemble them into a new
+submission. Use `--plan-only` to inspect the full schedule without a network
+request.
 
 ## Layout
 
-- `paper/iterations/v13_submission_ready_taller_figure3/`: final uploadable
-  paper with the expanded Appendix Figure 3.
+- `paper/iterations/v14_submission_ready_unified_method/`: current uploadable
+  paper with unified-method framing.
+- `paper/iterations/v13_submission_ready_taller_figure3/`: preserved preceding
+  submission-ready paper.
 - `paper/iterations/v12_submission_ready_final_test_only/`: preserved
   final-test-only paper before the Figure 3 spacing refinement.
 - `paper/iterations/v11_submission_ready_test_breakdown/`: preserved preceding

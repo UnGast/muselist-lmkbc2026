@@ -8,10 +8,16 @@ of overwriting an old one.
 
 - Write for an external reader. Use semantic method names, not experiment
   numbers or internal debug labels.
-- State that the improved validation result is adaptive development evidence.
-  The frozen improved artifact received displayed Codabench macro-F1 0.6700
+- Present MuseList as one complete method organized by function: relation-wise
+  generation, parsing, verification/gating, and final assembly. Do not frame
+  the paper as an old checkpoint plus patches. If a cumulative development
+  table is useful, name configurations semantically, place the initial
+  configuration only in that table, and state that adjacent differences are
+  descriptive rather than isolated causal effects.
+- State that the validation result is adaptive development evidence.
+  The frozen final artifact received displayed Codabench macro-F1 0.6700
   as final submission 890031. Do not report test scores for intermediate
-  systems; compare the method lineage through internal validation. Use the
+  systems; analyze cumulative configurations through development validation. Use the
   downloaded Codabench relation metrics recorded in
   `codabench_result.json`; do not infer private row-level labels.
 - Distinguish one model from multiple serving routes: DeepInfra, Together, and
@@ -30,6 +36,8 @@ of overwriting an old one.
   or that the current fresh driver assembles a new submission unless it does.
 - Report rejected experiments only when they teach a general lesson; keep
   experiment-log detail in the repository.
+- Keep release engineering, immutable-tag history, superseded-paper status,
+  and internal checkpoint reconstruction out of the scientific narrative.
 
 ## Reproduction checks
 

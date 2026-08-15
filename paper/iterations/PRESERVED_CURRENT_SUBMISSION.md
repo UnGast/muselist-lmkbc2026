@@ -1,23 +1,19 @@
-# Preserved scored submission paper
+# Preserved preceding submission-ready paper
 
-The currently submission-ready, Codabench-scored paper remains unchanged at:
+The preceding submission-ready, Codabench-scored paper remains unchanged at:
 
-`v07_v15_scored_singleblind/`
+`v13_submission_ready_taller_figure3/`
 
 Authoritative files:
 
-- `v07_v15_scored_singleblind/main.pdf`
-- `v07_v15_scored_singleblind/main.tex`
-- `v07_v15_scored_singleblind/supplement.pdf`
-- `v07_v15_scored_singleblind/supplement.tex`
-- `v07_v15_scored_singleblind/RELEASE_MANIFEST.md`
-- `v07_v15_scored_singleblind/SUBMISSION_RECORD.md`
+- `v13_submission_ready_taller_figure3/submission.pdf`
+- `v13_submission_ready_taller_figure3/main.tex`
+- `v13_submission_ready_taller_figure3/supplement.tex`
+- `v13_submission_ready_taller_figure3/REPRODUCTION_READINESS.md`
 
-That version describes the exact submission that scored `0.6663` on the
-Codabench hidden test. It must not be overwritten by later validation-only
-candidate papers.
+That version describes final Codabench submission 890031 and remains available
+as a rollback point. It must not be overwritten.
 
-The separate directory `v08_v24_candidate_singleblind/` is an additive draft
-for the newer validation-high-water system. Until its test ZIP has an official
-Codabench score and its complete reproducibility extension is released, it
-must not inherit the old hidden-test score or replace the preserved paper.
+The separate directory `v14_submission_ready_unified_method/` is the additive
+revision that presents the same final method and result with outward-facing,
+unified-method framing.
