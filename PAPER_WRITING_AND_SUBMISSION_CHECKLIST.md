@@ -11,7 +11,8 @@ of overwriting an old one.
 - State that the improved validation result is adaptive development evidence.
   The frozen improved artifact received displayed Codabench macro-F1 0.6700
   as submission 890031; 0.6663 belongs only to the earlier submitted artifact.
-  Do not invent unavailable per-relation test metrics or private labels.
+  Use the downloaded Codabench relation metrics recorded in
+  `codabench_result.json`; do not infer private row-level labels.
 - Distinguish one model from multiple serving routes: DeepInfra, Together, and
   Fireworks served Muse Glimmer and do not add neural parameters.
 - Explain why Muse was selected: open weights, Apache-2.0 model card, 29.8B
@@ -34,8 +35,9 @@ of overwriting an old one.
 1. From a clean checkout, run `bash reproduce_improved_submission.sh OUTPUT`.
 2. Require the final PASS assertion, 475 rows, exact official key order, no
    schema errors, no duplicate object strings, and a valid one-member ZIP.
-3. Run `python3 .../rerun_model_calls.py --plan-only` and require exactly 2,917
-   improved-stage requests with every pack present.
+3. Run `python3 .../rerun_model_calls.py --output-dir /tmp/muselist-plan
+   --plan-only` and require exactly 2,917 improved-stage requests with every
+   pack present.
 4. Confirm every archived response reports Muse Glimmer; a stale pack label
    must be overridden by the fresh-call manifest.
 5. Scan the full commit and release assets for credentials and private keys.

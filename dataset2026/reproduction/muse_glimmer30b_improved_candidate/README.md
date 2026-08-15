@@ -4,7 +4,10 @@ This bundle preserves the improved test candidate described in the paper. It
 extends the previously submitted system (Codabench macro-F1 0.6663), reaches
 0.6915988246789556 macro-F1 on the released validation split, and received
 displayed hidden-test macro-F1 0.6700 as Codabench submission 890031. Private
-test labels and per-relation test metrics remain unavailable.
+test labels remain unavailable; the downloaded scoring output provides
+aggregate precision, recall, and F1 for each relation.  The immediately
+preceding submitted parent scores 0.6711; its only displayed relation-level
+difference is higher land-border F1 (.9731 versus .9652).
 
 The method uses one neural model, `meta/muse-glimmer-30b`. DeepInfra,
 Together, and Fireworks are serving routes for the same model, not additional
@@ -32,8 +35,9 @@ contains the canonical prompt packs, raw responses, manifests, intermediate
 components, and reports. `handoffs/` records train-side policy selection and
 target-split transfer for each semantic stage. File digests are kept in those
 machine-readable records, not repeated in the paper.
-`codabench_result.json` records the externally observed aggregate score and
-submission metadata; it contains no private labels or inferred relation scores.
+`codabench_result.json` records the externally observed exact aggregate score,
+displayed relation metrics, immediate-parent comparison, and submission
+metadata; it contains no private labels or inferred scores.
 
 ## Re-executing all improved-stage model calls
 

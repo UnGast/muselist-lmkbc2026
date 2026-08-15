@@ -1,0 +1,100 @@
+\begin{thebibliography}{14}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Albert-Roulhac and Zouaq(2025)}]{albert2025rewise}
+Edouard Albert-Roulhac and Amal Zouaq. 2025.
+\newblock \href {https://ceur-ws.org/Vol-4041/paper8.pdf} {{ReWiSe}:
+  Relation-wise self-consistency for {LLM} probing}.
+\newblock In \emph{Joint Proceedings of KBC-LM and LM-KBC 2025}.
+
+\bibitem[{Alivanistos et~al.(2022)Alivanistos, B{\'a}ez~Santamar{\'i}a, Cochez,
+  Kalo, van Krieken, and Thanapalasingam}]{alivanistos2022prompting}
+Dimitrios Alivanistos, Selene B{\'a}ez~Santamar{\'i}a, Michael Cochez,
+  Jan-Christoph Kalo, Emile van Krieken, and Thiviyan Thanapalasingam. 2022.
+\newblock \href {https://arxiv.org/abs/2208.11057} {Prompting as probing: Using
+  language models for knowledge base construction}.
+\newblock \emph{arXiv preprint arXiv:2208.11057}.
+
+\bibitem[{Clay et~al.(2025)Clay, Jim{\'e}nez-Ruiz, and
+  Madhyastha}]{clay2025judge}
+Alex Clay, Ernesto Jim{\'e}nez-Ruiz, and Pranava Madhyastha. 2025.
+\newblock \href {https://ceur-ws.org/Vol-4041/paper9.pdf} {Judge, generator,
+  executioner: Utilizing an {LLM} for {KBC}}.
+\newblock In \emph{Joint Proceedings of KBC-LM and LM-KBC 2025}.
+
+\bibitem[{Ghosh(2023)}]{ghosh2023limits}
+Shrestha Ghosh. 2023.
+\newblock \href {https://ceur-ws.org/Vol-3577/paper1.pdf} {Limits of zero-shot
+  probing on object prediction}.
+\newblock In \emph{Joint Proceedings of KBC-LM and LM-KBC 2023}, pages 77--85.
+
+\bibitem[{He and Razniewski(2025)}]{he2025selfrag}
+Jingbo He and Simon Razniewski. 2025.
+\newblock \href {https://ceur-ws.org/Vol-4041/paper11.pdf} {Combining
+  self-retrieval-augmented generation with divide-and-conquer for language
+  model-based knowledge base construction}.
+\newblock In \emph{Joint Proceedings of KBC-LM and LM-KBC 2025}.
+
+\bibitem[{Jiang et~al.(2020)Jiang, Xu, Araki, and Neubig}]{jiang2020know}
+Zhengbao Jiang, Frank~F. Xu, Jun Araki, and Graham Neubig. 2020.
+\newblock \href {https://aclanthology.org/2020.tacl-1.28/} {How can we know
+  what language models know?}
+\newblock In \emph{Transactions of the Association for Computational
+  Linguistics}, volume~8, pages 423--438.
+
+\bibitem[{Kalo et~al.(2025)Kalo, Razniewski, Zhang, and
+  Nguyen}]{kalo2025challenge}
+Jan-Christoph Kalo, Simon Razniewski, Bohui Zhang, and Tuan-Phong Nguyen. 2025.
+\newblock \href {https://ceur-ws.org/Vol-4041/paper7.pdf} {{LM-KBC 2025}: 4th
+  challenge on knowledge base construction from pre-trained language models}.
+\newblock In \emph{Joint Proceedings of KBC-LM and LM-KBC 2025}.
+
+\bibitem[{{LM-KBC 2026 Organizers}(2026{\natexlab{a}})}]{lmkbcdataset2026}
+{LM-KBC 2026 Organizers}. 2026{\natexlab{a}}.
+\newblock {AKBC Shared Task 2026}: Dataset, relation definitions, evaluator,
+  and baseline.
+\newblock \url{https://github.com/lm-kbc/dataset2026}.
+\newblock Post-disambiguation August release; accessed 2026-08-12.
+
+\bibitem[{{LM-KBC 2026 Organizers}(2026{\natexlab{b}})}]{lmkbc2026}
+{LM-KBC 2026 Organizers}. 2026{\natexlab{b}}.
+\newblock {AKBC Shared Task 2026}: Predicting complete knowledge base entries
+  from language models.
+\newblock \url{https://lm-kbc.github.io/challenge2026/}.
+\newblock Accessed 2026-08-12.
+
+\bibitem[{{Meta}(2026)}]{musecard}
+{Meta}. 2026.
+\newblock {Muse Glimmer 30B} model card and weights.
+\newblock \url{https://huggingface.co/meta-models/Muse-Glimmer-30B}.
+\newblock Accessed 2026-08-12.
+
+\bibitem[{{OpenRouter}(2026)}]{openroutermuse}
+{OpenRouter}. 2026.
+\newblock {Meta: Muse Glimmer 30B} model metadata.
+\newblock \url{https://openrouter.ai/meta/muse-glimmer-30b}.
+\newblock Canonical slug meta/muse-glimmer-30b-20260810; accessed 2026-08-12.
+
+\bibitem[{Petroni et~al.(2019)Petroni, R{\"o}ckt{\"a}schel, Lewis, Bakhtin, Wu,
+  Miller, and Riedel}]{petroni2019language}
+Fabio Petroni, Tim R{\"o}ckt{\"a}schel, Patrick Lewis, Anton Bakhtin, Yuxiang
+  Wu, Alexander~H. Miller, and Sebastian Riedel. 2019.
+\newblock \href {https://aclanthology.org/D19-1250/} {Language models as
+  knowledge bases?}
+\newblock In \emph{Proceedings of EMNLP-IJCNLP}, pages 2463--2473.
+
+\bibitem[{Sam(2025)}]{sam2025quantized}
+Irene~Mary Sam. 2025.
+\newblock \href {https://ceur-ws.org/Vol-4041/paper10.pdf} {Examining 4-bit
+  quantized {Qwen3-8B} for object prediction @ {LM-KBC 2025}}.
+\newblock In \emph{Joint Proceedings of KBC-LM and LM-KBC 2025}.
+
+\bibitem[{Wang et~al.(2023)Wang, Wei, Schuurmans, Le, Chi, Narang, Chowdhery,
+  and Zhou}]{wang2023selfconsistency}
+Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc~V. Le, Ed~H. Chi, Sharan Narang,
+  Aakanksha Chowdhery, and Denny Zhou. 2023.
+\newblock \href {https://openreview.net/forum?id=1PL1NIMMrw} {Self-consistency
+  improves chain of thought reasoning in language models}.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\end{thebibliography}

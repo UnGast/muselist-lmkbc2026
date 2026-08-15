@@ -46,8 +46,10 @@ full schedule without a network request.
 
 ## Layout
 
-- `paper/iterations/v10_submission_ready_scored/`: final uploadable paper,
-  appendix, sources, intermediate drafts, and page renders.
+- `paper/iterations/v11_submission_ready_test_breakdown/`: final uploadable
+  paper with official Codabench relation metrics, sources, and page renders.
+- `paper/iterations/v10_submission_ready_scored/`: preserved pre-breakdown
+  scored paper.
 - `paper/iterations/v07_v15_scored_singleblind/`: preserved prior scored paper.
 - `dataset2026/reproduction/muse_glimmer30b_improved_candidate/`: improved
   request/response archive, semantic handoffs, checkpoints, and replay drivers.

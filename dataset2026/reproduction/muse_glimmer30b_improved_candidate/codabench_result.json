@@ -4,13 +4,34 @@
   "platform_filename": "submission_o5.zip",
   "completed_at": "2026-08-15 14:20",
   "status": "Finished",
+  "exact_macro_f1": 0.6699533713255102,
   "displayed_macro_f1": 0.67,
   "displayed_macro_f1_text": "0.6700",
-  "per_relation_metrics_available": false,
+  "per_relation_metrics_available": true,
+  "per_relation_metrics": {
+    "awardWonBy": {"precision": 0.4574, "recall": 0.3345, "f1": 0.3557},
+    "companyTradesAtStockExchange": {"precision": 0.89, "recall": 0.9123, "f1": 0.84},
+    "countryLandBordersCountry": {"precision": 0.9823, "recall": 0.9683, "f1": 0.9652},
+    "hasArea": {"precision": 0.86, "recall": 0.85, "f1": 0.85},
+    "hasCapacity": {"precision": 0.398, "recall": 0.2449, "f1": 0.2449},
+    "personHasCityOfDeath": {"precision": 0.88, "recall": 0.61, "f1": 0.57},
+    "all_relations_displayed": {"precision": 0.784, "recall": 0.6936, "f1": 0.67}
+  },
+  "immediate_parent_submission": {
+    "submission_id": 888173,
+    "exact_macro_f1": 0.6710752903421661,
+    "displayed_macro_f1_text": "0.6711",
+    "land_border_f1": 0.9731,
+    "difference_note": "All other displayed relation metrics are identical to submission 890031."
+  },
   "private_labels_available": false,
   "artifact": {
     "repository_path": "checkpoints/test/submission.zip",
     "sha256": "1af613c7b50a71b8fef76a3d551f4db73e75ee7802c53705a4060876d1d94adf"
   },
-  "provenance": "Result metadata reported by the submitting participant after Codabench completion."
+  "scoring_output_archives": {
+    "submission_890031": "codabench_scoring_outputs/submission_890031_scoring_result.zip",
+    "submission_888173": "codabench_scoring_outputs/submission_888173_scoring_result.zip"
+  },
+  "provenance": "Copied from the completed Codabench scoring outputs downloaded by the submitting participant."
 }
