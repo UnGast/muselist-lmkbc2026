@@ -1,0 +1,10 @@
+{
+  "input": "runs/api_smoke/openrouter_muse_capacity_coordinate_choice_logprobs_test_20260813/choice/pack.jsonl",
+  "input_sha256": "05c49e30b6c58c3d6e23e90f6dd1e2eee0d9d1c048e3da5ed4d09b99286b1136",
+  "output_sha256": "64f3afd1bb85fc3b18eddf2884ee020877eeb9131560995fe33ecfc4fe5af9f1",
+  "requests": 34,
+  "rotations": [
+    1,
+    2
+  ]
+}

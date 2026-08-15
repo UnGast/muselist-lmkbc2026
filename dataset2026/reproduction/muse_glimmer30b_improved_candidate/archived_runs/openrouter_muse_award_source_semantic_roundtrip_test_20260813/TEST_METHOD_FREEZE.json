@@ -1,0 +1,15 @@
+{
+  "date": "2026-08-13",
+  "stage": "frozen before test inference",
+  "purpose": "exact split-parity reconstruction of the v18 layer for the preserved v20 high-water",
+  "model": "meta/muse-glimmer-30b",
+  "provider": "DeepInfra",
+  "provider_fallbacks": false,
+  "temperature": 0.0,
+  "max_tokens": 1536,
+  "candidate_requests": 131,
+  "pack_sha256": "0a7c9638bb7ec674484cb47a91dcc6f595e63496b1ba95fe98e3515d2019761b",
+  "policy": "unchanged source-semantic issuer-record round-trip rules, followed by >=2/3 provider consensus on DeepInfra accepts",
+  "contains_gold": false,
+  "no_test_driven_selection": true
+}

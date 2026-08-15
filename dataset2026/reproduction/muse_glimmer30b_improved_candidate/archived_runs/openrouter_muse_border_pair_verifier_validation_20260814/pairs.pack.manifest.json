@@ -1,0 +1,18 @@
+{
+  "baseline": "runs/api_smoke/openrouter_muse_capacity_coordinate_choice_rotated_margin_validation_20260814/frozen_evaluation/predictions.jsonl",
+  "baseline_sha256": "2d81605f644138bca524260256ccf8f55b83c579768d7c4ec38f68723630204a",
+  "contains_gold_scores_or_evaluator_output": false,
+  "families": {
+    "asymmetric_closure_candidate": 2
+  },
+  "frozen_gate": "unanimous 3/3 BORDER; train precision >=0.95, recall >=0.50, >=15 true accepts, and zero accepted false asymmetric-closure candidates before one validation transfer",
+  "output_sha256": "d839ef5ff2a2716cef69c47a59c7e0744870a281340c4f730af1562f03a3ac18",
+  "pairs": 2,
+  "purpose": "train-only graph-derived atomic border verifier for reciprocal-closure candidates",
+  "requests": 6,
+  "roles": [
+    "political_boundary_editor",
+    "physical_cartographer",
+    "legal_geography_auditor"
+  ]
+}

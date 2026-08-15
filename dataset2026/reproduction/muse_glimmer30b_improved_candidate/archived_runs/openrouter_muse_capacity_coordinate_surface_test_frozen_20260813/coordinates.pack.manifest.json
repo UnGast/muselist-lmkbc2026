@@ -1,0 +1,5 @@
+{
+  "stage": "coordinate",
+  "requests": 20,
+  "model": "meta/muse-glimmer-30b"
+}

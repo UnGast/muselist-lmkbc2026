@@ -1,0 +1,100 @@
+{"SubjectEntity": "TORM", "base": ["Nasdaq Copenhagen"], "views": {"annual_report": [], "market_data": ["New York Stock Exchange"], "security_master": ["New York Stock Exchange"]}, "votes": {"New York Stock Exchange": 2}}
+{"SubjectEntity": "Allgemeine Gold- und Silberscheideanstalt", "base": ["Frankfurt Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Bosch Engineering", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Entertainment One", "base": ["London Stock Exchange"], "views": {"annual_report": ["Toronto Stock Exchange"], "market_data": [], "security_master": []}, "votes": {"Toronto Stock Exchange": 1}}
+{"SubjectEntity": "WORLD FLEX PUBLIC COMPANY LIMITED", "base": ["Stock Exchange of Thailand"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Tucows", "base": ["NASDAQ"], "views": {"annual_report": ["Toronto Stock Exchange"], "market_data": ["Toronto Stock Exchange"], "security_master": []}, "votes": {"Toronto Stock Exchange": 2}}
+{"SubjectEntity": "Shaw Communications", "base": ["Toronto Stock Exchange"], "views": {"annual_report": ["New York Stock Exchange"], "market_data": ["New York Stock Exchange"], "security_master": ["New York Stock Exchange"]}, "votes": {"New York Stock Exchange": 3}}
+{"SubjectEntity": "Herbert Kannegiesser GmbH", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Bridgestone", "base": ["Tokyo Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Chinlink International Holdings Limited", "base": ["Hong Kong Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Groupon", "base": ["NASDAQ"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Color Line", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "ITE Group", "base": ["London Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Isar Aerospace", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "SSE Composite Index", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Lürssen", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Jutal Offshore Oil Services Limited", "base": ["Hong Kong Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Bourns, Inc.", "base": ["NYSE American"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Simon Property Group", "base": ["New York Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Cummins", "base": ["New York Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Patagonia Bank", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Community Health Systems", "base": ["New York Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Centracom", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Makita", "base": ["Tokyo Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Tekpro Steel", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "CBS Corporation", "base": ["New York Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Caltagirone", "base": ["Borsa Italiana"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "AXA RON fund 2, otevřeny podilovy fond AXA investiční společnosti", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Syneron Medical", "base": ["NASDAQ"], "views": {"annual_report": [], "market_data": ["Tel Aviv Stock Exchange"], "security_master": ["Tel Aviv Stock Exchange"]}, "votes": {"Tel Aviv Stock Exchange": 2}}
+{"SubjectEntity": "Land Warfare Resources Corporation", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "United Microelectronics Corporation", "base": ["Taiwan Stock Exchange"], "views": {"annual_report": ["New York Stock Exchange"], "market_data": ["New York Stock Exchange"], "security_master": ["New York Stock Exchange"]}, "votes": {"New York Stock Exchange": 3}}
+{"SubjectEntity": "o.tel.o", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Clarisonic", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Hydro One", "base": ["Toronto Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Santander Group", "base": ["Bolsa de Madrid"], "views": {"annual_report": ["London Stock Exchange"], "market_data": ["London Stock Exchange"], "security_master": ["London Stock Exchange"]}, "votes": {"London Stock Exchange": 3}}
+{"SubjectEntity": "Zühlke Technology Group", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Planet Internet", "base": [], "views": {"annual_report": [], "market_data": ["Euronext Amsterdam"], "security_master": ["Euronext Paris"]}, "votes": {"Euronext Amsterdam": 1, "Euronext Paris": 1}}
+{"SubjectEntity": "Bloomsbury Publishing", "base": ["London Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Harley-Davidson", "base": ["New York Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Canadian National Railway", "base": ["Toronto Stock Exchange"], "views": {"annual_report": ["New York Stock Exchange"], "market_data": ["New York Stock Exchange"], "security_master": ["New York Stock Exchange"]}, "votes": {"New York Stock Exchange": 3}}
+{"SubjectEntity": "Ostindustrie", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Foxtel", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Suzano Papel e Celulose", "base": ["B3"], "views": {"annual_report": [], "market_data": ["New York Stock Exchange"], "security_master": []}, "votes": {"New York Stock Exchange": 1}}
+{"SubjectEntity": "PQube", "base": [], "views": {"annual_report": ["London Stock Exchange"], "market_data": [], "security_master": []}, "votes": {"London Stock Exchange": 1}}
+{"SubjectEntity": "ASKLEPION-Trade", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "La Pavoni", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Enel", "base": ["Borsa Italiana"], "views": {"annual_report": ["New York Stock Exchange"], "market_data": [], "security_master": []}, "votes": {"New York Stock Exchange": 1}}
+{"SubjectEntity": "Keisei Electric Railway", "base": ["Tokyo Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Versace", "base": [], "views": {"annual_report": ["Borsa Italiana"], "market_data": ["Borsa Italiana"], "security_master": ["Borsa Italiana"]}, "votes": {"Borsa Italiana": 3}}
+{"SubjectEntity": "Monongahela River Consolidated Coal and Coke Company", "base": [], "views": {"annual_report": ["New York Stock Exchange"], "market_data": [], "security_master": []}, "votes": {"New York Stock Exchange": 1}}
+{"SubjectEntity": "Polaris Finance SICAV p.l.c. - Polaris Omega", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Uni-Bio Science Group Limited", "base": ["Hong Kong Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "ASM International", "base": ["Euronext Amsterdam"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "FlexIT", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "SAIC Motor", "base": ["Shanghai Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Telrad Networks Ltd", "base": ["Tel Aviv Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Fenryll", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Quest Diagnostics", "base": ["New York Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "CPFL Energia", "base": ["B3"], "views": {"annual_report": ["New York Stock Exchange"], "market_data": ["New York Stock Exchange"], "security_master": ["NYSE"]}, "votes": {"New York Stock Exchange": 2, "NYSE": 1}}
+{"SubjectEntity": "Focus Media Holding", "base": ["Hong Kong Stock Exchange"], "views": {"annual_report": ["NASDAQ"], "market_data": ["NASDAQ"], "security_master": ["NASDAQ Stock Market"]}, "votes": {"NASDAQ": 2, "NASDAQ Stock Market": 1}}
+{"SubjectEntity": "Alfred Sternjakob", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "AT Compus", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Bank of Sicily", "base": ["Borsa Italiana"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Compañía Española de Minas del Rif", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "TEDDIES", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "HD Korea Shipbuilding & Offshore Engineering", "base": ["Korea Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Les Films Jean-Pierre Lefebvre", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Encompass Health", "base": ["New York Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "TD Ameritrade", "base": ["NASDAQ"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Orlen Unipetrol", "base": ["Prague Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Silicon Laboratories", "base": ["Nasdaq Stock Market"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "A + Z Rišňovský, Halász", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Silicon Image", "base": ["NASDAQ"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Fairchild Semiconductor", "base": ["New York Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "United Aircraft Corporation (Russia)", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Vedanta Limited", "base": ["National Stock Exchange of India"], "views": {"annual_report": ["Bombay Stock Exchange"], "market_data": ["Bombay Stock Exchange"], "security_master": ["Bombay Stock Exchange"]}, "votes": {"Bombay Stock Exchange": 3}}
+{"SubjectEntity": "Aersud elicotteri", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "AAC Technologies Holdings Inc", "base": ["Hong Kong Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Elkar", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "North Atlantic Refining", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Future plc", "base": ["London Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Linde Material Handling", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Gree Electric", "base": ["Shenzhen Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Romaero", "base": ["Bucharest Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Ōita Bank", "base": ["Tokyo Stock Exchange"], "views": {"annual_report": ["Fukuoka Stock Exchange"], "market_data": ["Fukuoka Stock Exchange"], "security_master": ["Fukuoka Stock Exchange"]}, "votes": {"Fukuoka Stock Exchange": 3}}
+{"SubjectEntity": "Regeneron Pharmaceuticals", "base": ["NASDAQ"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Rosneft", "base": ["Moscow Exchange"], "views": {"annual_report": [], "market_data": ["London Stock Exchange"], "security_master": []}, "votes": {"London Stock Exchange": 1}}
+{"SubjectEntity": "RusHydro", "base": ["Moscow Exchange"], "views": {"annual_report": ["London Stock Exchange"], "market_data": ["London Stock Exchange"], "security_master": ["London Stock Exchange"]}, "votes": {"London Stock Exchange": 3}}
+{"SubjectEntity": "Tata Motors Ltd", "base": ["Bombay Stock Exchange"], "views": {"annual_report": ["National Stock Exchange of India"], "market_data": ["National Stock Exchange of India"], "security_master": ["National Stock Exchange of India"]}, "votes": {"National Stock Exchange of India": 3}}
+{"SubjectEntity": "Khartsyzsk pipe plant", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Spotify Technology", "base": ["New York Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "GMR Group", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "El Alami Group", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Verband der Anbieter von Telekommunikations- und Mehrwertdiensten", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Coca-Cola Amatil", "base": ["Australian Securities Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "Okamoto Glass", "base": ["Tokyo Stock Exchange"], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "BioNTech", "base": ["Nasdaq Stock Market"], "views": {"annual_report": ["Frankfurt Stock Exchange"], "market_data": [], "security_master": ["Frankfurt Stock Exchange"]}, "votes": {"Frankfurt Stock Exchange": 2}}
+{"SubjectEntity": "Vizas", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}
+{"SubjectEntity": "LG Display", "base": ["Korea Exchange"], "views": {"annual_report": ["New York Stock Exchange"], "market_data": ["New York Stock Exchange"], "security_master": ["New York Stock Exchange"]}, "votes": {"New York Stock Exchange": 3}}
+{"SubjectEntity": "STP plast", "base": [], "views": {"annual_report": [], "market_data": [], "security_master": []}, "votes": {}}

@@ -1,0 +1,8 @@
+{
+  "purpose": "label-free closed-book choice over direct same-Muse hasArea candidate clusters",
+  "requests": 16,
+  "candidate_pool": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/pool/predictions.jsonl",
+  "candidate_pool_sha256": "a6ccc0b4384b7799f6725538df5a96e5a0224ca9e9549e7661a9cb89853ecf0b",
+  "output_sha256": "22a75aad5aef02c4a5663ddb492c1e0421edf32f54510a84f852a935eeca1e7b",
+  "prospective_gate": "strict leave-one-row-out confidence-threshold selection; require OOF improvement"
+}

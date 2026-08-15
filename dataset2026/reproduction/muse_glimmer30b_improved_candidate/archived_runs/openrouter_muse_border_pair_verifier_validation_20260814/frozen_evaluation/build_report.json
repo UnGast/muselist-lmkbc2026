@@ -1,0 +1,14 @@
+{
+  "accepted_pairs": 2,
+  "baseline": "runs/api_smoke/openrouter_muse_capacity_coordinate_choice_rotated_margin_validation_20260814/frozen_evaluation/predictions.jsonl",
+  "changed_rows": 2,
+  "pairs": 2,
+  "policy": "append only exact pair with three strict BORDER decisions",
+  "responses": "runs/api_smoke/openrouter_muse_border_pair_verifier_validation_20260814/pairs.responses.jsonl",
+  "sha256": {
+    "baseline": "2d81605f644138bca524260256ccf8f55b83c579768d7c4ec38f68723630204a",
+    "changes": "f382f1f42bf267b4936ed134de476e7fbd95bec1079035d419e29e1dfa0b1bd1",
+    "predictions": "6c85ee890ed5dd79738a884e5a593cde80923a716d7c00cc488cfeff1e240b03",
+    "responses": "6097fea060d9bd48e4dbce8f1a1c0c7ad1a182e1eddfbc84b044c1e0e4ee10c1"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "reverse",
+  "candidates": 131,
+  "requests": 393,
+  "candidate_pack_sha256": "0a7c9638bb7ec674484cb47a91dcc6f595e63496b1ba95fe98e3515d2019761b",
+  "output_sha256": "0d3f9e386f80ed6aad04d7d9151ff110471aebd91575184ff2e711a14391e7b2",
+  "contains_gold": false
+}

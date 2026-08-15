@@ -1,17 +1,16 @@
 # Active-Candidate Pointer
 
-`active_candidate.json` identifies the current paper and submission system:
-`lmkbc2026-muse-glimmer30b-august-v8-capacity-self-adjudication`.
+`active_candidate.json` identifies the current paper and unscored submission
+candidate: `lmkbc2026-muse-glimmer30b-confidence-gated-multisurface`.
 
-The tracked reproduction bundle is `../muse_glimmer30b_august_v8/`. From the
-`dataset2026` root, reconstruct and verify the frozen test artifact with:
+The tracked reproduction bundle is
+`../muse_glimmer30b_improved_candidate/`. From the repository root,
+reconstruct and verify the frozen test artifact with:
 
 ```bash
-.venv/bin/python scripts/run_fresh_muse_v8_pipeline.py \
-  --split test \
-  --responses-dir reproduction/muse_glimmer30b_august_v8/archived/test/responses \
-  --output-dir runs/rebuild_muse_v8_test
+bash reproduce_improved_submission.sh /tmp/muselist-improved-replay
 ```
 
-The former Gemma and Qwen bundles remain historical and are not inputs to this
-candidate.
+The previous scored system and former Gemma/Qwen bundles remain historical.
+The improved driver reconstructs the scored Muse ancestor, then applies only
+the ten accepted semantic extensions documented in the bundle.

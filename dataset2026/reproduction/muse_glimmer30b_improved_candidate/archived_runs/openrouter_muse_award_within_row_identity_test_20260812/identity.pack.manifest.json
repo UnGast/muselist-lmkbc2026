@@ -1,0 +1,8 @@
+{
+  "purpose": "Released-train full-row duplicate identity audit",
+  "predictions": "runs/reproduce_v15_award_list/test_award.jsonl",
+  "predictions_sha256": "8e2a3da6930f1d80a1d28e63546f9f7feccef6359e7f471764699cb80d2a6d16",
+  "requests": 10,
+  "policy_frozen_before_inference": "For every valid returned group, retain the lowest-index name and delete later indices; adopt only if released-train award F1 improves and no individual award-row F1 decreases",
+  "output_sha256": "c5ce8e32cf79ad242fa2a3a0b6e919d1337dbdd82228361ffee59c64d1d0dc8f"
+}

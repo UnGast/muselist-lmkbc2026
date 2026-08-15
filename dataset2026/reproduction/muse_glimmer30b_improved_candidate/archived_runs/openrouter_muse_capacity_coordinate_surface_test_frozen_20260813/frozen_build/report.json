@@ -1,0 +1,26 @@
+{
+  "policies": {
+    "original": {
+      "predictions": "runs/api_smoke/openrouter_muse_capacity_coordinate_surface_test_frozen_20260813/frozen_build/original.predictions.jsonl",
+      "sha256": "bb0daa7a1f2e239a021fe4a2fb3ac4062f4a3e440db426964237718bdafa823d"
+    },
+    "map_linked_infobox": {
+      "predictions": "runs/api_smoke/openrouter_muse_capacity_coordinate_surface_test_frozen_20260813/frozen_build/map_linked_infobox.predictions.jsonl",
+      "sha256": "bafd07a4ef49928c2f7a31ac110f2c89c29345e1e74b82d2230bf57b27a825cd"
+    },
+    "geocoded_facility_register": {
+      "predictions": "runs/api_smoke/openrouter_muse_capacity_coordinate_surface_test_frozen_20260813/frozen_build/geocoded_facility_register.predictions.jsonl",
+      "sha256": "9f1411bd602b102046517796b077381d40d132f7be23a72254814c8aba500609"
+    },
+    "support2": {
+      "predictions": "runs/api_smoke/openrouter_muse_capacity_coordinate_surface_test_frozen_20260813/frozen_build/support2.predictions.jsonl",
+      "sha256": "c63fd5c9839bc952baf4d14de9389d734a77071e1378a35f1f2fa58973481154"
+    },
+    "support1_union": {
+      "predictions": "runs/api_smoke/openrouter_muse_capacity_coordinate_surface_test_frozen_20260813/frozen_build/support1_union.predictions.jsonl",
+      "sha256": "524526303296d69432395c707497c15a93812f68f0f57b404225d88b0dbc266d"
+    }
+  },
+  "original_responses_sha256": "8be9a782b1414bd5c05a8216e34bb04bd14d1c9195ca83245e2aadbc849e789c",
+  "surface_responses_sha256": "97f85dc942dc505fecddeadf4e7eb04ff2600e75c380088849953bd2c19a0e7f"
+}

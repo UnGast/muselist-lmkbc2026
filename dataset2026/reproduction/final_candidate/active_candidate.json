@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "system_id": "lmkbc2026-muse-glimmer30b-august-v8-capacity-self-adjudication",
-  "status": "promoted_test_ready_not_uploaded",
-  "selected_at": "2026-08-11",
+  "system_id": "lmkbc2026-muse-glimmer30b-confidence-gated-multisurface",
+  "status": "frozen_test_ready_unscored",
+  "selected_at": "2026-08-15",
   "hidden_test_score": null,
   "model": {
     "id": "meta/muse-glimmer-30b",
@@ -11,9 +11,9 @@
   },
   "validation": {
     "row_count": 475,
-    "macro_f1": 0.6652906635661312,
-    "predictions_path": "reproduction/muse_glimmer30b_august_v8/archived/validation/outputs/predictions.jsonl",
-    "predictions_sha256": "5b3ea058141ea1ddf5004946385272a942056b464967e882fdd703f3abd725ae"
+    "macro_f1": 0.6915988246789556,
+    "predictions_path": "reproduction/muse_glimmer30b_improved_candidate/checkpoints/validation/predictions.jsonl",
+    "predictions_sha256": "6c85ee890ed5dd79738a884e5a593cde80923a716d7c00cc488cfeff1e240b03"
   },
   "official_test_input": {
     "path": "official_release_20260808/test.jsonl",
@@ -22,28 +22,17 @@
   },
   "outputs": {
     "predictions": {
-      "path": "reproduction/muse_glimmer30b_august_v8/archived/test/outputs/predictions.jsonl",
-      "sha256": "5670ebb6d1541b7ca10e464c39e6c5bc1ddc2d3d693eebaf623af2c663689daa"
+      "path": "reproduction/muse_glimmer30b_improved_candidate/checkpoints/test/10_reciprocal_border_verification.jsonl",
+      "sha256": "325c296a92d57264c2cd7fd4db8816a8d116c0a6b4a51ffef8abef644a2d4e3c"
     },
     "submission_zip": {
-      "path": "reproduction/muse_glimmer30b_august_v8/archived/test/outputs/submission.zip",
-      "sha256": "f9da1fc4faf1c136a58c028b3000f74721e5297270802ff49c166dd9da6a264b"
+      "path": "reproduction/muse_glimmer30b_improved_candidate/checkpoints/test/submission.zip",
+      "sha256": "1af613c7b50a71b8fef76a3d551f4db73e75ee7802c53705a4060876d1d94adf"
     }
   },
-  "build_command": ".venv/bin/python scripts/run_fresh_muse_v8_pipeline.py --split test --responses-dir reproduction/muse_glimmer30b_august_v8/archived/test/responses --output-dir runs/rebuild_muse_v8_test",
-  "fresh_inference_command": ".venv/bin/python scripts/run_fresh_muse_v8_pipeline.py --split test --output-dir runs/fresh_muse_v8_test",
-  "human_entry_point": "../FINAL_CANDIDATE.md",
-  "reproduction_readme": "reproduction/muse_glimmer30b_august_v8/README.md",
-  "method": "reproduction/muse_glimmer30b_august_v8/method.json",
-  "paper_source": "../paper/lmkbc2026_system_draft.tex",
-  "paper_pdf": {
-    "path": "../paper/lmkbc2026_system_draft.pdf",
-    "sha256": "db1594d570e0c81f9b47f3d41fd8520a0b6eaf835f2b26bf7b59f3710cece3f8"
-  },
-  "supplement_source": "../paper/FINAL_SYSTEM_SUPPLEMENT.tex",
-  "supplement_pdf": {
-    "path": "../paper/FINAL_SYSTEM_SUPPLEMENT.pdf",
-    "sha256": "2186b18afbef41356d8468de88c4d86b7d98cb2f15626c51f294154ab825e090"
-  },
-  "replacement_workflow": "../CANDIDATE_TO_PAPER_WORKFLOW.md"
+  "build_command": "bash reproduce_improved_submission.sh OUTPUT",
+  "fresh_inference_command": "python3 reproduction/muse_glimmer30b_improved_candidate/rerun_model_calls.py --output-dir OUTPUT --resume",
+  "reproduction_readme": "reproduction/muse_glimmer30b_improved_candidate/README.md",
+  "paper_source": "../paper/iterations/v09_submission_ready_improved/main.tex",
+  "paper_pdf": "../paper/iterations/v09_submission_ready_improved/submission.pdf"
 }

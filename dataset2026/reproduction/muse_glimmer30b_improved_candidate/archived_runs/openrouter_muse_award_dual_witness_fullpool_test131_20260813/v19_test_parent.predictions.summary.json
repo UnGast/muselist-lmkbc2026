@@ -1,0 +1,80 @@
+{
+  "relation": "awardWonBy",
+  "replaced_rows": 10,
+  "rows": 475,
+  "scores": {
+    "awardWonBy": {
+      "macro-p": 0.0,
+      "macro-r": 1.0,
+      "macro-f1": 0.0,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 40.1,
+      "#empty preds": 0
+    },
+    "companyTradesAtStockExchange": {
+      "macro-p": 0.41,
+      "macro-r": 1.0,
+      "macro-f1": 0.41,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 0.74,
+      "#empty preds": 41
+    },
+    "countryLandBordersCountry": {
+      "macro-p": 0.16417910447761194,
+      "macro-r": 1.0,
+      "macro-f1": 0.16417910447761194,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 3.8805970149253732,
+      "#empty preds": 11
+    },
+    "hasArea": {
+      "macro-p": 0.01,
+      "macro-r": 1.0,
+      "macro-f1": 0.01,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 0.99,
+      "#empty preds": 1
+    },
+    "hasCapacity": {
+      "macro-p": 0.15306122448979592,
+      "macro-r": 1.0,
+      "macro-f1": 0.15306122448979592,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 0.9183673469387755,
+      "#empty preds": 15
+    },
+    "personHasCityOfDeath": {
+      "macro-p": 0.75,
+      "macro-r": 1.0,
+      "macro-f1": 0.75,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 0.25,
+      "#empty preds": 75
+    },
+    "*** All Relations ***": {
+      "macro-p": 0.30105263157894735,
+      "macro-r": 1.0,
+      "macro-f1": 0.30105263157894735,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 1.9978947368421052,
+      "#empty preds": 143
+    }
+  },
+  "base_sha256": "091f42edf079b100eab2062967126ea57e20d0c867282ad72f50eb5f9d5c3cd6",
+  "component_sha256": "44ded9e28a4f763b154d962cd3bbd18693b76dc355f75beef9ffcbf65663f551",
+  "output_sha256": "c8f1dfc86a5cfe1f2cfb15774d93db0c22ca26a2029178ad1b9f5285741de4f5"
+}

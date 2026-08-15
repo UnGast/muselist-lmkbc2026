@@ -1,0 +1,100 @@
+{"SubjectEntity": "Niutao", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Lake Lucerne", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Lake Bangweulu", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Tinian", "Relation": "hasArea", "ObjectEntities": ["101"]}
+{"SubjectEntity": "Samosir Island", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Malawi", "Relation": "hasArea", "ObjectEntities": ["118484"]}
+{"SubjectEntity": "Bawean Island", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Niger", "Relation": "hasArea", "ObjectEntities": ["1266999"]}
+{"SubjectEntity": "Windermere", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "São Tomé Island", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Fair Isle", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "North Island", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Lake Tengiz", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Ivory Coast", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Bolshevik Island", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Djerba", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Pohnpei", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Bali Island", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Neuwerk", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Lake Balaton", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Penang Island", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Uzbekistan", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Stóra Dímun", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Vilsandi", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Ko Chang", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Malden Island", "Relation": "hasArea", "ObjectEntities": ["3.884982"]}
+{"SubjectEntity": "Lake Rakshastal", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Hispaniola", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Wrangel Island", "Relation": "hasArea", "ObjectEntities": ["7607"]}
+{"SubjectEntity": "Hiva-Oa", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Cameroon", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Lake of the Woods", "Relation": "hasArea", "ObjectEntities": ["4349"]}
+{"SubjectEntity": "Lake Alaotra", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Euboea", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Taiwan Island", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Lake Champlain", "Relation": "hasArea", "ObjectEntities": ["1127"]}
+{"SubjectEntity": "New Britain", "Relation": "hasArea", "ObjectEntities": ["36519"]}
+{"SubjectEntity": "Turkmenistan", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Cabrera, Balearic Islands", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Prince Charles Island", "Relation": "hasArea", "ObjectEntities": ["9521"]}
+{"SubjectEntity": "Banaba Island", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Aruba", "Relation": "hasArea", "ObjectEntities": ["179"]}
+{"SubjectEntity": "Rodrigues", "Relation": "hasArea", "ObjectEntities": ["109"]}
+{"SubjectEntity": "Kalsoy", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Funen", "Relation": "hasArea", "ObjectEntities": ["3098"]}
+{"SubjectEntity": "Mälaren", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Vanuatu", "Relation": "hasArea", "ObjectEntities": ["12188"]}
+{"SubjectEntity": "Yeonpyeong", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Senegal", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "East Rennell", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Vágar", "Relation": "hasArea", "ObjectEntities": ["176"]}
+{"SubjectEntity": "North Sentinel Island", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Bhutan", "Relation": "hasArea", "ObjectEntities": ["38394"]}
+{"SubjectEntity": "Boa Vista, Cape Verde", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "October Revolution Island", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Malaita", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Iona", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Minamitorishima", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Borneo", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Yuzhny Island", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Island of Mozambique", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Tyrifjorden", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Bangka Island", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Lake Huron", "Relation": "hasArea", "ObjectEntities": ["59570"]}
+{"SubjectEntity": "Capraia", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Agathonisi", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Rathlin Island", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Vietnam", "Relation": "hasArea", "ObjectEntities": ["331534"]}
+{"SubjectEntity": "Kastellorizo", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Tortuga, Haiti", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Marie-Galante", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Sint Eustatius", "Relation": "hasArea", "ObjectEntities": ["20.978904"]}
+{"SubjectEntity": "Lemnos", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "South Africa", "Relation": "hasArea", "ObjectEntities": ["1221037"]}
+{"SubjectEntity": "Venezuela", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Samos", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Republic of Ireland", "Relation": "hasArea", "ObjectEntities": ["70274"]}
+{"SubjectEntity": "Jan Mayen", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Mali", "Relation": "hasArea", "ObjectEntities": ["1240192"]}
+{"SubjectEntity": "Kiritimati", "Relation": "hasArea", "ObjectEntities": ["388"]}
+{"SubjectEntity": "Lake Superior", "Relation": "hasArea", "ObjectEntities": ["82103"]}
+{"SubjectEntity": "Libya", "Relation": "hasArea", "ObjectEntities": ["1759540"]}
+{"SubjectEntity": "Kythnos", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Näsijärvi", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Kavaratti", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Henderson Island", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Magerøya", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Gorgona, Italy", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Salamis Island", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Kosrae", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Kahoolawe", "Relation": "hasArea", "ObjectEntities": ["116"]}
+{"SubjectEntity": "Lake Ohrid", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "ʻEua", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Ibiza", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Brava, Cape Verde", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Lake Orta", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Nevis", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Tanegashima", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Lake Edward", "Relation": "hasArea", "ObjectEntities": []}
+{"SubjectEntity": "Malpelo Island", "Relation": "hasArea", "ObjectEntities": []}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-08-13",
+  "stage": "frozen before test inference",
+  "purpose": "exact split-parity reconstruction of the v19 parent for the preserved v20 high-water",
+  "candidate_universe": "all 131 non-base candidates in the reconstructed rich-15 direct-source test pool",
+  "candidate_pack_sha256": "0a7c9638bb7ec674484cb47a91dcc6f595e63496b1ba95fe98e3515d2019761b",
+  "model": "meta/muse-glimmer-30b",
+  "provider": "DeepInfra",
+  "provider_fallbacks": false,
+  "temperature": 0.0,
+  "max_tokens": 1536,
+  "policy": "unchanged conjunction of edition support >=2/3 and rotated reverse-title support >=2/3, followed by conservative identity deduplication",
+  "contains_gold": false,
+  "no_test_driven_selection": true
+}

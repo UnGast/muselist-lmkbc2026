@@ -1,0 +1,20 @@
+{
+  "responses": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/responses/geometry.responses.jsonl",
+  "variants": {
+    "bounding_box": {
+      "nonempty": 100,
+      "output": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/geometry/bounding_box.predictions.jsonl",
+      "sha256": "7136aa5bea0446d0b8dcb917cf6c532fc720c8f58540c0cd08b5b77391b68074"
+    },
+    "shoreline_shape": {
+      "nonempty": 99,
+      "output": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/geometry/shoreline_shape.predictions.jsonl",
+      "sha256": "c4cc34891cee3280c80d5806d92b559390952cef3d3b2afeadcfedd16c05c3bb"
+    },
+    "survey_ledger": {
+      "nonempty": 98,
+      "output": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/geometry/survey_ledger.predictions.jsonl",
+      "sha256": "101795f94238c894271b448f1ba98e9f06d71d456beff9aa2c44746742a54ad9"
+    }
+  }
+}

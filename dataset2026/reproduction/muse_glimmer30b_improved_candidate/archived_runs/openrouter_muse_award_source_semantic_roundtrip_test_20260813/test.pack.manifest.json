@@ -1,0 +1,9 @@
+{
+  "requests": 131,
+  "subjects": 10,
+  "selection": "all saved direct-source candidates without a conservative identity match in protected base",
+  "contains_gold": false,
+  "source_report_sha256": "420bce93aaaf58342bcf6b1d100eb7b6de077c91b83a263f2431c3070bd7f976",
+  "base_sha256": "524526303296d69432395c707497c15a93812f68f0f57b404225d88b0dbc266d",
+  "pack_sha256": "0a7c9638bb7ec674484cb47a91dcc6f595e63496b1ba95fe98e3515d2019761b"
+}

@@ -1,0 +1,11 @@
+{
+  "expected": 393,
+  "written": 393,
+  "missing": [],
+  "errors": 0,
+  "input_sha256": {
+    "runs/api_smoke/openrouter_muse_award_dual_witness_fullpool_test131_20260813/edition.responses.jsonl": "ab55c2e85feb8ce49132cc7fcbb56b68c9bc32f58fcae8171f7d3aa805c42cf4",
+    "runs/api_smoke/openrouter_muse_award_dual_witness_fullpool_test131_20260813/edition.retry2.responses.jsonl": "5260bb57df69970593c036b26dafaa28046ccf16bfacd29d38946a270ebb7afe"
+  },
+  "output_sha256": "30b90fbf99932e2c97bec33e0047cbd972ef2813ac15cc5cb26e52010ba27ec4"
+}

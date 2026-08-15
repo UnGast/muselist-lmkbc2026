@@ -1,0 +1,10 @@
+{
+  "responses": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/responses/coordinate_value.responses.jsonl",
+  "variants": {
+    "coordinate_area_record": {
+      "nonempty": 97,
+      "output": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/coordinate/coordinate_area_record.predictions.jsonl",
+      "sha256": "29ae1f31dc1b323d6b90a583e6e401d7223ec62236d90abfb1c097614d96d5c6"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "edition_responses_sha256": "30b90fbf99932e2c97bec33e0047cbd972ef2813ac15cc5cb26e52010ba27ec4",
+  "reverse_responses_sha256": "30e89544ae6789543ff4ac7f7dc52d6c497846670532dc66469a631349b993a1",
+  "accepted": 20,
+  "prediction_sha256": "44ded9e28a4f763b154d962cd3bbd18693b76dc355f75beef9ffcbf65663f551",
+  "base_score": {
+    "macro-p": 0.0,
+    "macro-r": 1.0,
+    "macro-f1": 0.0,
+    "micro-p": 0.0,
+    "micro-r": 1.0,
+    "micro-f1": 0.0,
+    "avg. #preds": 38.1,
+    "#empty preds": 0
+  },
+  "selected_score": {
+    "macro-p": 0.0,
+    "macro-r": 1.0,
+    "macro-f1": 0.0,
+    "micro-p": 0.0,
+    "micro-r": 1.0,
+    "micro-f1": 0.0,
+    "avg. #preds": 40.1,
+    "#empty preds": 0
+  }
+}

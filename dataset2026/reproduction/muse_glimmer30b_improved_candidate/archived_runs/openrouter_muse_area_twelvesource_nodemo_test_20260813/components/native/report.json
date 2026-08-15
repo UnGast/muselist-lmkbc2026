@@ -1,0 +1,20 @@
+{
+  "responses_sha256": "edbee4aabd0488e7ecb5bbb878288d1f8def7664b8bf3bc286488f0cbedb97c4",
+  "policies": {
+    "sqmi": {
+      "nonempty": 25,
+      "predictions": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/native/sqmi.predictions.jsonl",
+      "sha256": "2b1bd4f6ab9201432dd87c6112e9a1ef97742d61736ab019fe7ba11c9bcc97e3"
+    },
+    "hectare": {
+      "nonempty": 0,
+      "predictions": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/native/hectare.predictions.jsonl",
+      "sha256": "bae499c53929a0d511c9ac833bd841e47308d15f4e9fde4eb5858b4db31e6b50"
+    },
+    "acre": {
+      "nonempty": 0,
+      "predictions": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/native/acre.predictions.jsonl",
+      "sha256": "bae499c53929a0d511c9ac833bd841e47308d15f4e9fde4eb5858b4db31e6b50"
+    }
+  }
+}

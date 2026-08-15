@@ -1,0 +1,30 @@
+{
+  "policy": "same normalized label in same given-name shard from >=2 providers, then identity-dedup union",
+  "accepted": 0,
+  "base": {
+    "macro-p": 0.0,
+    "macro-r": 1.0,
+    "macro-f1": 0.0,
+    "micro-p": 0.0,
+    "micro-r": 1.0,
+    "micro-f1": 0.0,
+    "avg. #preds": 40.1,
+    "#empty preds": 0
+  },
+  "selected": {
+    "macro-p": 0.0,
+    "macro-r": 1.0,
+    "macro-f1": 0.0,
+    "micro-p": 0.0,
+    "micro-r": 1.0,
+    "micro-f1": 0.0,
+    "avg. #preds": 40.1,
+    "#empty preds": 0
+  },
+  "response_sha256": {
+    "runs/api_smoke/openrouter_muse_award_given_name_partition_provider_consensus_test_20260813/given.deepinfra.responses.jsonl": "c4ac494c8b4f5031e00ecc416da867215865c256fc7c85895f0a85fba0ea34bd",
+    "runs/api_smoke/openrouter_muse_award_given_name_partition_provider_consensus_test_20260813/given.together.responses.jsonl": "f6c9c056896575a98aa9bb8e88e15790aebe950c54ded86e7f477e4ec5532709",
+    "runs/api_smoke/openrouter_muse_award_given_name_partition_provider_consensus_test_20260813/given.fireworks.responses.jsonl": "1ea0f22a0351a69833e22ba5e6b4ac0360d324ce1af4bd2236babf207a7a8d60"
+  },
+  "predictions_sha256": "44ded9e28a4f763b154d962cd3bbd18693b76dc355f75beef9ffcbf65663f551"
+}

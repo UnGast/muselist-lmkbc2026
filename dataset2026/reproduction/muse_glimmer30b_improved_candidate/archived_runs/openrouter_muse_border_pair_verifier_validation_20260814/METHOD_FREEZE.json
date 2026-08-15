@@ -1,0 +1,26 @@
+{
+  "frozen_before_validation_inference": true,
+  "system_id": "muse-v23-unanimous-reciprocal-border-verifier",
+  "model": "meta/muse-glimmer-30b",
+  "provider": "Fireworks",
+  "reasoning_effort": "minimal",
+  "validation_parent": "runs/api_smoke/openrouter_muse_capacity_coordinate_choice_rotated_margin_validation_20260814/frozen_evaluation/predictions.jsonl",
+  "validation_parent_sha256": "2d81605f644138bca524260256ccf8f55b83c579768d7c4ec38f68723630204a",
+  "candidate_generation": "for every predicted A->B where both A and B are validation subjects and B does not predict A, propose only missing B->A",
+  "acceptance": "append proposed reciprocal edge only when all three fixed roles return strict BORDER",
+  "train_pack_sha256": "83b0081fd7588d4956033ef1c8396dafc2a3c5e0a68433dddd80c50d5de2f56f",
+  "train_response_sha256": "f6268903d9b00b44000fb136799b0c450734e03732949ec50c883f6e678708d7",
+  "train_report_sha256": "dd42ceb8f61da0ac323883471a983dd52af86549d4756fe44978e30c1e61e47e",
+  "train_gate": {
+    "tp": 24,
+    "fp": 0,
+    "tn": 8,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_asymmetry_accepts": 0,
+    "passed": true
+  },
+  "post_validation_tuning_prohibited": true,
+  "promotion_rule": "preserve only if exact whole-candidate macro-F1 exceeds 0.6914375018316073; otherwise reject without test or candidate mutation"
+}

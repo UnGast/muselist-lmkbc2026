@@ -1,0 +1,12 @@
+{
+  "baseline": "runs/api_smoke/openrouter_muse_capacity_coordinate_choice_logprobs_test_20260813/frozen_build/predictions.jsonl",
+  "baseline_sha256": "282ecd99c5bc376d247bedc77375ba3942c2b5c2bdbcf01add6567cb90f2c18d",
+  "changed_rows": 4,
+  "feature": "answer_mean_margin",
+  "output": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/frozen_build/predictions.jsonl",
+  "output_sha256": "ce5c3fff875d81b66e556558273a2ce27b84c711a50e43e1c168ccfca88db039",
+  "purpose": "label-free application of a train-frozen hasArea logprob gate",
+  "responses": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/responses/choice.responses.jsonl",
+  "responses_sha256": "65b0eaa3d6a9f4d2de25f3a083a10aaf5776009671bebff6b4a0ade81694c1a0",
+  "threshold": 20.77343735098843
+}

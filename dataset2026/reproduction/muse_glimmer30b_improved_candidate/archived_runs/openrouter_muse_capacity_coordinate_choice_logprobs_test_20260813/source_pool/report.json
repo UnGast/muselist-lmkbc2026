@@ -1,0 +1,70 @@
+{
+  "purpose": "split-parity capacity candidate pool",
+  "source_stats": [
+    {
+      "path": "runs/api_smoke/openrouter_muse_capacity_coordinate_choice_logprobs_test_20260813/reasoning_extra/final_plus_alternative_5.predictions.jsonl",
+      "rows": 98,
+      "sha256": "fc1bb74b6135687ebdbebb00f8c1f28692551d0fb2ec176d2abe3a03d2096076"
+    },
+    {
+      "path": "runs/api_smoke/openrouter_muse_capacity_coordinate_choice_logprobs_test_20260813/reasoning_extra/final_plus_alternative_3.predictions.jsonl",
+      "rows": 98,
+      "sha256": "973465e6ab4c10e1c0b6e1596a3234f84c211c6f8be67416164fd6d9bc64e5fd"
+    },
+    {
+      "path": "runs/api_smoke/openrouter_muse_glimmer30b_capacity_reasoning_candidates_test_20260811/final_plus_alternative_2.predictions.jsonl",
+      "rows": 98,
+      "sha256": "118bc7f6fc435b322e53710649171e0fd1f9f0303eea615344fea99cf40cff53"
+    },
+    {
+      "path": "runs/api_smoke/openrouter_muse_glimmer30b_capacity_reasoning_candidates_test_20260811/final_plus_alternative_1.predictions.jsonl",
+      "rows": 98,
+      "sha256": "7339eef3a04dcba54933eb4ee9bcf878befcae43943b57e529c33c8432a805cf"
+    },
+    {
+      "path": "runs/api_smoke/openrouter_muse_glimmer30b_capacity_reasoning_candidates_test_20260811/final_plus_largest_alternative.predictions.jsonl",
+      "rows": 98,
+      "sha256": "077b49c06d9f7bd96c1f7468fb677b958b9d9713a2b3937ae3f4e77ee0ccbebf"
+    },
+    {
+      "path": "runs/api_smoke/openrouter_muse_glimmer30b_capacity_reasoning_candidates_test_20260811/final_only.predictions.jsonl",
+      "rows": 98,
+      "sha256": "cc306334911034e21277b8896eb13e2d1e9ad1d836a1f98de83100840730775c"
+    },
+    {
+      "path": "runs/api_smoke/openrouter_muse_glimmer30b_capacity_self_choice_test_20260811/chosen.predictions.jsonl",
+      "rows": 67,
+      "sha256": "b9ff7b434851dc17bd2e019e5a6b8b7c045680e108383f8e51c8be8d8de36150"
+    },
+    {
+      "path": "runs/api_smoke/august_capacity_candidate_priors_20260810/type_min_12.test.predictions.jsonl",
+      "rows": 98,
+      "sha256": "17722d1ee49629d0b56c6a6ac20e58f493498fea0f47666cb277124ccdc497f3"
+    },
+    {
+      "path": "runs/api_smoke/august_capacity_candidate_priors_20260810/type_min_20.test.predictions.jsonl",
+      "rows": 98,
+      "sha256": "17722d1ee49629d0b56c6a6ac20e58f493498fea0f47666cb277124ccdc497f3"
+    },
+    {
+      "path": "runs/api_smoke/august_capacity_candidate_priors_20260810/type_min_8.test.predictions.jsonl",
+      "rows": 98,
+      "sha256": "17722d1ee49629d0b56c6a6ac20e58f493498fea0f47666cb277124ccdc497f3"
+    },
+    {
+      "path": "runs/api_smoke/openrouter_muse_glimmer30b_capacity_reasoning_candidates_test_20260811/largest_mentioned_only.predictions.jsonl",
+      "rows": 98,
+      "sha256": "28b83d36ea9ae2a4c347411cd3b3b3a478fa16c0405bbfbd1a7a444668bfcf3a"
+    },
+    {
+      "path": "runs/api_smoke/openrouter_muse_glimmer30b_capacity_reasoning_candidates_test_20260811/alternative_1_only.predictions.jsonl",
+      "rows": 98,
+      "sha256": "e8eb2921aba937e1c1c7084af0e27b585f403f0f606bd5c5bcb15eb68de77bfc"
+    },
+    {
+      "path": "runs/api_smoke/august_capacity_candidate_priors_20260810/type_min_0.test.predictions.jsonl",
+      "rows": 98,
+      "sha256": "eeaa9e5b4b54dee0dccccbcfffcaeededfe9725687dd54e721780111caf0ab8f"
+    }
+  ]
+}

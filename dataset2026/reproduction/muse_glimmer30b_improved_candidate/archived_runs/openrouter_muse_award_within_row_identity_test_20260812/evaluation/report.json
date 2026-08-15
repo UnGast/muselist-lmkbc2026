@@ -1,0 +1,91 @@
+{
+  "base": {
+    "macro-p": 0.1,
+    "macro-r": 1.0,
+    "macro-f1": 0.1,
+    "micro-p": 0.0,
+    "micro-r": 1.0,
+    "micro-f1": 0.0,
+    "avg. #preds": 34.1,
+    "#empty preds": 1
+  },
+  "selected": {
+    "macro-p": 0.1,
+    "macro-r": 1.0,
+    "macro-f1": 0.1,
+    "micro-p": 0.0,
+    "micro-r": 1.0,
+    "micro-f1": 0.0,
+    "avg. #preds": 34.0,
+    "#empty preds": 1
+  },
+  "changed_rows": 1,
+  "removed": 1,
+  "invalid_groups": [],
+  "per_subject": [
+    {
+      "SubjectEntity": "Max Planck Medal",
+      "base_f1": 0.0,
+      "selected_f1": 0.0,
+      "delta": 0.0
+    },
+    {
+      "SubjectEntity": "Best Female Tennis Player ESPY Award",
+      "base_f1": 0.0,
+      "selected_f1": 0.0,
+      "delta": 0.0
+    },
+    {
+      "SubjectEntity": "Franklin Medal (Franklin Institute)",
+      "base_f1": 0.0,
+      "selected_f1": 0.0,
+      "delta": 0.0
+    },
+    {
+      "SubjectEntity": "BBC World Sport Star of the Year",
+      "base_f1": 0.0,
+      "selected_f1": 0.0,
+      "delta": 0.0
+    },
+    {
+      "SubjectEntity": "Pulitzer Prize for Biography",
+      "base_f1": 0.0,
+      "selected_f1": 0.0,
+      "delta": 0.0
+    },
+    {
+      "SubjectEntity": "Nobel Prize in Literature",
+      "base_f1": 0.0,
+      "selected_f1": 0.0,
+      "delta": 0.0
+    },
+    {
+      "SubjectEntity": "Sydney Peace Prize",
+      "base_f1": 0.0,
+      "selected_f1": 0.0,
+      "delta": 0.0
+    },
+    {
+      "SubjectEntity": "Aga Khan Award for Architecture",
+      "base_f1": 1.0,
+      "selected_f1": 1.0,
+      "delta": 0.0
+    },
+    {
+      "SubjectEntity": "Mark Twain Prize for American Humor",
+      "base_f1": 0.0,
+      "selected_f1": 0.0,
+      "delta": 0.0
+    },
+    {
+      "SubjectEntity": "iF product design award",
+      "base_f1": 0.0,
+      "selected_f1": 0.0,
+      "delta": 0.0
+    }
+  ],
+  "passes": false,
+  "base_sha256": "8e2a3da6930f1d80a1d28e63546f9f7feccef6359e7f471764699cb80d2a6d16",
+  "responses_sha256": "ae8c597267289d1ccdb43d456c08520e3d2d5b5f2bebc506a735d96e33acdb84",
+  "predictions_sha256": "f3fd2f2222cc4f301f47a3dc93025a4a340ca307519f39b90818d9331c001861"
+}

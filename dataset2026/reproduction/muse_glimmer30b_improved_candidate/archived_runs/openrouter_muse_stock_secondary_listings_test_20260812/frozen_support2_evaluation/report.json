@@ -1,0 +1,28 @@
+{
+  "base": {
+    "macro-p": 0.42,
+    "macro-r": 1.0,
+    "macro-f1": 0.42,
+    "micro-p": 0.0,
+    "micro-r": 1.0,
+    "micro-f1": 0.0,
+    "avg. #preds": 0.58,
+    "#empty preds": 42
+  },
+  "policies": {
+    "2": {
+      "score": {
+        "macro-p": 0.41,
+        "macro-r": 1.0,
+        "macro-f1": 0.41,
+        "micro-p": 0.0,
+        "micro-r": 1.0,
+        "micro-f1": 0.0,
+        "avg. #preds": 0.74,
+        "#empty preds": 41
+      },
+      "changes": 16,
+      "predictions": "runs/api_smoke/openrouter_muse_stock_secondary_listings_test_20260812/frozen_support2_evaluation/union_min2.predictions.jsonl"
+    }
+  }
+}

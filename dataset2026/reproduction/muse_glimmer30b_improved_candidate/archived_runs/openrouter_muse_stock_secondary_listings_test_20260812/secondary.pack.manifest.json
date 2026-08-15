@@ -1,0 +1,10 @@
+{
+  "subjects": 100,
+  "surfaces": [
+    "annual_report",
+    "market_data",
+    "security_master"
+  ],
+  "requests": 300,
+  "model": "meta/muse-glimmer-30b"
+}

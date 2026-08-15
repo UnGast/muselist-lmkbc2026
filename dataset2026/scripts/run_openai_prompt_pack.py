@@ -208,6 +208,12 @@ def main() -> None:
         action="store_true",
         help="For OpenRouter, set provider.allow_fallbacks=false.",
     )
+    parser.add_argument(
+        "--provider-order",
+        action="append",
+        default=[],
+        help="OpenRouter provider name; repeat to set an explicit provider.order list.",
+    )
     parser.add_argument("--logprobs", action="store_true", help="Request and persist completion token log-probabilities.")
     parser.add_argument("--top-logprobs", type=int, default=0, help="Number of alternative tokens to request per position.")
     parser.add_argument(
@@ -268,6 +274,8 @@ def main() -> None:
         provider["require_parameters"] = True
     if args.no_provider_fallbacks:
         provider["allow_fallbacks"] = False
+    if args.provider_order:
+        provider["order"] = args.provider_order
     if provider:
         extra_body["provider"] = provider
     if args.logprobs:

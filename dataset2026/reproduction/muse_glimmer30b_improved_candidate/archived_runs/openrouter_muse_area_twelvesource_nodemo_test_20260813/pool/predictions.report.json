@@ -1,0 +1,77 @@
+{
+  "candidate_count_histogram": {
+    "1": 84,
+    "2": 11,
+    "3": 5
+  },
+  "output": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/pool/predictions.jsonl",
+  "output_sha256": "a6ccc0b4384b7799f6725538df5a96e5a0224ca9e9549e7661a9cb89853ecf0b",
+  "purpose": "label-free split-parity numeric candidate clustering",
+  "relation": "hasArea",
+  "relative_tolerance": 0.05,
+  "rows": 100,
+  "sources": [
+    {
+      "new_clusters": 99,
+      "path": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/temporal/temporal_semantics.predictions.jsonl",
+      "sha256": "3dfc17755677bbc7da1963785a7e56f425c905d4b46f23af31834dd260613a9f"
+    },
+    {
+      "new_clusters": 11,
+      "path": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/geometry/bounding_box.predictions.jsonl",
+      "sha256": "7136aa5bea0446d0b8dcb917cf6c532fc720c8f58540c0cd08b5b77391b68074"
+    },
+    {
+      "new_clusters": 2,
+      "path": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/geometry/shoreline_shape.predictions.jsonl",
+      "sha256": "c4cc34891cee3280c80d5806d92b559390952cef3d3b2afeadcfedd16c05c3bb"
+    },
+    {
+      "new_clusters": 3,
+      "path": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/geometry/survey_ledger.predictions.jsonl",
+      "sha256": "101795f94238c894271b448f1ba98e9f06d71d456beff9aa2c44746742a54ad9"
+    },
+    {
+      "new_clusters": 1,
+      "path": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/prefill/gazetteer_km2.predictions.jsonl",
+      "sha256": "b1dea9245e5015c1c98c5dbb787311160fa49d2cb40ea62891da28c1f3a0db16"
+    },
+    {
+      "new_clusters": 2,
+      "path": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/prefill/infobox_km2.predictions.jsonl",
+      "sha256": "e76c533c36d72a991f4616559ea46f2638e8f4ff6ee4b87dd33ffdc35bdc8d9d"
+    },
+    {
+      "new_clusters": 0,
+      "path": "runs/api_smoke/openrouter_muse_capacity_coordinate_choice_logprobs_test_20260813/frozen_build/predictions.jsonl",
+      "sha256": "282ecd99c5bc376d247bedc77375ba3942c2b5c2bdbcf01add6567cb90f2c18d"
+    },
+    {
+      "new_clusters": 0,
+      "path": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/wiki/predictions.jsonl",
+      "sha256": "bae499c53929a0d511c9ac833bd841e47308d15f4e9fde4eb5858b4db31e6b50"
+    },
+    {
+      "new_clusters": 2,
+      "path": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/native/sqmi.predictions.jsonl",
+      "sha256": "2b1bd4f6ab9201432dd87c6112e9a1ef97742d61736ab019fe7ba11c9bcc97e3"
+    },
+    {
+      "new_clusters": 0,
+      "path": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/native/acre.predictions.jsonl",
+      "sha256": "bae499c53929a0d511c9ac833bd841e47308d15f4e9fde4eb5858b4db31e6b50"
+    },
+    {
+      "new_clusters": 0,
+      "path": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/native/hectare.predictions.jsonl",
+      "sha256": "bae499c53929a0d511c9ac833bd841e47308d15f4e9fde4eb5858b4db31e6b50"
+    },
+    {
+      "new_clusters": 1,
+      "path": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/coordinate/coordinate_area_record.predictions.jsonl",
+      "sha256": "29ae1f31dc1b323d6b90a583e6e401d7223ec62236d90abfb1c097614d96d5c6"
+    }
+  ],
+  "template": "official_release_20260808/test.jsonl",
+  "template_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1"
+}

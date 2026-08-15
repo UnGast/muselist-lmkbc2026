@@ -1,0 +1,16 @@
+{
+  "audit": "runs/api_smoke/openrouter_muse_glimmer30b_capacity_reasoning_candidates_test_20260811/candidate_audit.jsonl",
+  "audit_sha256": "55f6578b4e3317acceec0be01080d0ae749268a334dba50785a85ee06bf80cf7",
+  "outputs": {
+    "3": {
+      "path": "runs/api_smoke/openrouter_muse_capacity_coordinate_choice_logprobs_test_20260813/reasoning_extra/final_plus_alternative_3.predictions.jsonl",
+      "rows": 98,
+      "sha256": "973465e6ab4c10e1c0b6e1596a3234f84c211c6f8be67416164fd6d9bc64e5fd"
+    },
+    "5": {
+      "path": "runs/api_smoke/openrouter_muse_capacity_coordinate_choice_logprobs_test_20260813/reasoning_extra/final_plus_alternative_5.predictions.jsonl",
+      "rows": 98,
+      "sha256": "fc1bb74b6135687ebdbebb00f8c1f28692551d0fb2ec176d2abe3a03d2096076"
+    }
+  }
+}

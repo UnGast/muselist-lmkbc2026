@@ -1,34 +1,26 @@
 # MuseList — AKBC Shared Task 2026
 
 This repository is the reproducibility package for Adrian Zimmermann's
-single-blind system paper, *MuseList: Source-Surface Continuation for
-Closed-Book Knowledge Base Construction at the AKBC Shared Task 2026*.
+single-blind system paper, *MuseList: Confidence-Gated Multi-Surface Recall for
+Closed-Book Knowledge Base Construction*.
 
-Latest scored-paper release: `v1.0.3` (earlier tags remain immutable).
+The improved candidate reaches **0.6915988246789556 validation macro-F1**. Its
+475-row test ZIP is frozen but unscored. The prior submitted ZIP scored
+**0.6663 macro-F1** on Codabench; earlier tags preserve that paper and artifact.
 
-The exact submitted ZIP scored **0.6663 macro-F1** on Codabench. Its SHA-256
-is `ce1364c80aaa53ca8523edf588a4f3fc39b15743348af86692d2a7675f291c61`.
-
-## Exact offline replay
+## Exact improved-candidate replay
 
 Requirements: a POSIX shell and Python 3.12. From the repository root:
 
 ```bash
-bash reproduce_scored_submission.sh
+bash reproduce_improved_submission.sh /tmp/muselist-improved-replay
 ```
 
 The script creates a private pinned replay environment when needed, rebuilds
-the initial six-relation pipeline and every named transformation from archived
-model responses, evaluates the released validation split with the official
-evaluator, creates the deterministic test ZIP, and fails unless the release
-manifest matches.
-
-Expected final identities:
-
-- validation macro-F1: `0.6675598617305407`
-- validation predictions: `24154b08a29a93c9e2a25fcffa67f52b73878d59bff2963a64e6bd5a1141eff5`
-- test predictions: `c03c2fb6063471174e43e378f8b6ea58b66ff9d2b799313977589718749c6182`
-- test ZIP: `ce1364c80aaa53ca8523edf588a4f3fc39b15743348af86692d2a7675f291c61`
+the scored ancestor and all ten improved semantic stages from archived model
+records and verified deterministic stage components, validates official order
+and schema, creates the deterministic test ZIP, and fails unless the final
+prediction and ZIP match byte for byte.
 
 No network or model call is made during reconstruction after the pinned Python
 packages have been installed. The paper supplement contains verbatim prompts,
@@ -42,21 +34,23 @@ OpenAI-compatible endpoint and credential, then run:
 ```bash
 export LMKBC_API_BASE=https://openrouter.ai/api/v1
 export LMKBC_API_KEY=...
-bash run_fresh_submission.sh
+python3 dataset2026/reproduction/muse_glimmer30b_improved_candidate/rerun_model_calls.py \
+  --output-dir /tmp/muselist-fresh-calls --resume
 ```
 
-The driver requires explicit confirmation, freezes one configuration before
-validation and test, supplies inference only subject/relation projections,
-regenerates dependent prompts from same-run parents, and records per-stage
-hashes, provider metadata, usage, and cost when returned. Because the hosted
-endpoint is mutable, fresh calls provide procedural—not byte-exact—replication.
-The companion `test_fresh_v15.sh` suite makes no external calls and reproduces
-the historical prediction and ZIP hashes through the dynamic driver.
+The response-regeneration manifest schedules all 2,917 improved-stage calls, forces Muse Glimmer,
+pins the recorded serving route and call parameters, disables fallback, and
+records response metadata. Because the hosted endpoint is mutable, fresh calls
+provide procedural—not byte-exact—replication. Use `--plan-only` to inspect the
+full schedule without a network request.
 
 ## Layout
 
-- `paper/iterations/v07_v15_scored_singleblind/`: paper, supplement, replay
-  entry point, environment lock, and release records.
+- `paper/iterations/v09_submission_ready_improved/`: final uploadable paper,
+  appendix, sources, intermediate drafts, and page renders.
+- `paper/iterations/v07_v15_scored_singleblind/`: preserved prior scored paper.
+- `dataset2026/reproduction/muse_glimmer30b_improved_candidate/`: improved
+  request/response archive, semantic handoffs, checkpoints, and replay drivers.
 - `dataset2026/reproduction/`: archived v8 request/response bundle.
 - `dataset2026/runs/api_smoke/`: archived v9–v15 response records used by the
   deterministic lineage replay.

@@ -1,0 +1,14 @@
+{
+  "purpose": "independent coordinate-keyed capacity record surfaces",
+  "surfaces": {
+    "map_linked_infobox": "the map-linked encyclopedia infobox for the facility at this coordinate, specifically its capacity field",
+    "geocoded_facility_register": "a geocoded official sports-facility or venue register entry for the facility at this coordinate, specifically its registered capacity"
+  },
+  "requests": 34,
+  "prospective_policies": [
+    "each surface nonempty replacement",
+    "support>=2 across original coordinate registry plus two new surfaces, replacing only when supported",
+    "support>=1 union diagnostic"
+  ],
+  "output_sha256": "d4222b798e399ec6feb0bfb2c6d26168fd752a8e269ec440d34bbd2f2eafd3fb"
+}

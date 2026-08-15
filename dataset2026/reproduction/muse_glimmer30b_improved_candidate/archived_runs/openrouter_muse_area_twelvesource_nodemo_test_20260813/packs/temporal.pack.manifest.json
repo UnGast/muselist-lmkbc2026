@@ -1,0 +1,17 @@
+{
+  "purpose": "Train-only same-model counter-anchored candidate-generation gate.",
+  "input": "official_release_20260808/test.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "baseline": "runs/api_smoke/openrouter_muse_capacity_coordinate_choice_logprobs_test_20260813/frozen_build/predictions.jsonl",
+  "baseline_sha256": "282ecd99c5bc376d247bedc77375ba3942c2b5c2bdbcf01add6567cb90f2c18d",
+  "relations": [
+    "hasArea"
+  ],
+  "frames": [
+    "temporal_semantics"
+  ],
+  "offset": 0,
+  "limit": 0,
+  "model": "google/gemma-4-31B-it",
+  "request_count": 100
+}

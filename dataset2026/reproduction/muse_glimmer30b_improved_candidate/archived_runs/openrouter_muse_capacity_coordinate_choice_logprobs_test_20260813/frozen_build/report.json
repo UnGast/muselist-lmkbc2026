@@ -1,0 +1,76 @@
+{
+  "base": "runs/api_smoke/openrouter_muse_award_given_name_partition_provider_consensus_test_20260813/v20_test.predictions.jsonl",
+  "changed_rows": 6,
+  "changes": [
+    {
+      "SubjectEntity": "Pitt Stadium in Pennsylvania",
+      "decision_logprob": -4.768370445162873e-07,
+      "new": [
+        "78000"
+      ],
+      "old": [
+        "56000"
+      ]
+    },
+    {
+      "SubjectEntity": "John F. Kennedy Stadium in Philadelphia",
+      "decision_logprob": -1.4305104514278355e-06,
+      "new": [
+        "22500"
+      ],
+      "old": [
+        "102000"
+      ]
+    },
+    {
+      "SubjectEntity": "Buyant Ukhaa Sport Palace in Ulaanbaatar",
+      "decision_logprob": -4.768370445162873e-07,
+      "new": [
+        "3500"
+      ],
+      "old": [
+        "5000"
+      ]
+    },
+    {
+      "SubjectEntity": "Henry Fok Stadium in Guangzhou",
+      "decision_logprob": -2.3841855067985307e-07,
+      "new": [
+        "10300"
+      ],
+      "old": [
+        "30000"
+      ]
+    },
+    {
+      "SubjectEntity": "Wuhan Sports Center in Wuhan",
+      "decision_logprob": -2.3841855067985307e-07,
+      "new": [
+        "52000"
+      ],
+      "old": [
+        "54000"
+      ]
+    },
+    {
+      "SubjectEntity": "Güngören M.Yahya Baş Stadium in Istanbul",
+      "decision_logprob": -3.576278118089249e-07,
+      "new": [
+        "5000"
+      ],
+      "old": [
+        "2000",
+        "3000"
+      ]
+    }
+  ],
+  "responses": "runs/api_smoke/openrouter_muse_capacity_coordinate_choice_logprobs_test_20260813/choice/responses.jsonl",
+  "responses_with_logprobs": 17,
+  "sha256": {
+    "base": "c8f1dfc86a5cfe1f2cfb15774d93db0c22ca26a2029178ad1b9f5285741de4f5",
+    "predictions": "282ecd99c5bc376d247bedc77375ba3942c2b5c2bdbcf01add6567cb90f2c18d",
+    "responses": "25006f9edc45db50810af72b152e64f59d72b7854a8369136629d8b003620497"
+  },
+  "strict_nonempty_choices": 11,
+  "threshold": -0.0001
+}

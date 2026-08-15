@@ -1,0 +1,16 @@
+{
+  "purpose": "geometry-first area reconstruction on released train only",
+  "rows": 100,
+  "views": [
+    "bounding_box",
+    "shoreline_shape",
+    "survey_ledger"
+  ],
+  "requests": 300,
+  "prospective_policies": [
+    "each view standalone",
+    "numeric median",
+    "exact support>=2"
+  ],
+  "output_sha256": "488e3572c336866b6c4a0b72804b1668a2422f7557468816de472d1c940022a2"
+}

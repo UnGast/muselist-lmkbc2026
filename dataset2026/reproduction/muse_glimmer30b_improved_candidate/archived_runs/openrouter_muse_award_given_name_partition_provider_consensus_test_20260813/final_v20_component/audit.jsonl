@@ -1,0 +1,11 @@
+{"SubjectEntity": "Best Female Tennis Player ESPY Award", "variant": "a_f", "candidate": "Amélie Mauresmo", "providers": ["DeepInfra", "Fireworks", "Together"], "provider_count": 3, "identity_duplicate": true, "accepted": false}
+{"SubjectEntity": "Best Female Tennis Player ESPY Award", "variant": "g_l", "candidate": "Iga Swiatek", "providers": ["Together"], "provider_count": 1, "identity_duplicate": true, "accepted": false}
+{"SubjectEntity": "Best Female Tennis Player ESPY Award", "variant": "g_l", "candidate": "Justine Henin", "providers": ["Together"], "provider_count": 1, "identity_duplicate": true, "accepted": false}
+{"SubjectEntity": "Best Female Tennis Player ESPY Award", "variant": "g_l", "candidate": "Kim Clijsters", "providers": ["Together"], "provider_count": 1, "identity_duplicate": true, "accepted": false}
+{"SubjectEntity": "Best Female Tennis Player ESPY Award", "variant": "g_l", "candidate": "Lindsay Davenport", "providers": ["Fireworks", "Together"], "provider_count": 2, "identity_duplicate": true, "accepted": false}
+{"SubjectEntity": "Best Female Tennis Player ESPY Award", "variant": "m_r", "candidate": "Maria Sharapova", "providers": ["DeepInfra"], "provider_count": 1, "identity_duplicate": true, "accepted": false}
+{"SubjectEntity": "Best Female Tennis Player ESPY Award", "variant": "m_r", "candidate": "Martina Hingis", "providers": ["DeepInfra"], "provider_count": 1, "identity_duplicate": true, "accepted": false}
+{"SubjectEntity": "Best Female Tennis Player ESPY Award", "variant": "m_r", "candidate": "Petra Kvitova", "providers": ["DeepInfra"], "provider_count": 1, "identity_duplicate": false, "accepted": false}
+{"SubjectEntity": "Best Female Tennis Player ESPY Award", "variant": "s_z", "candidate": "Serena Williams", "providers": ["DeepInfra", "Together"], "provider_count": 2, "identity_duplicate": true, "accepted": false}
+{"SubjectEntity": "Best Female Tennis Player ESPY Award", "variant": "s_z", "candidate": "Steffi Graf", "providers": ["Together"], "provider_count": 1, "identity_duplicate": true, "accepted": false}
+{"SubjectEntity": "Best Female Tennis Player ESPY Award", "variant": "s_z", "candidate": "Venus Williams", "providers": ["DeepInfra", "Together"], "provider_count": 2, "identity_duplicate": true, "accepted": false}

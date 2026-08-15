@@ -1,0 +1,20 @@
+{
+  "responses": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/responses/prefill.responses.jsonl",
+  "variants": {
+    "gazetteer_km2": {
+      "nonempty": 95,
+      "output": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/prefill/gazetteer_km2.predictions.jsonl",
+      "sha256": "b1dea9245e5015c1c98c5dbb787311160fa49d2cb40ea62891da28c1f3a0db16"
+    },
+    "infobox_km2": {
+      "nonempty": 96,
+      "output": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/prefill/infobox_km2.predictions.jsonl",
+      "sha256": "e76c533c36d72a991f4616559ea46f2638e8f4ff6ee4b87dd33ffdc35bdc8d9d"
+    },
+    "rdf_quantity": {
+      "nonempty": 98,
+      "output": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/components/prefill/rdf_quantity.predictions.jsonl",
+      "sha256": "1708cde0e1db743c3741fbd598b2d5ac712df6f6d41a06b54df8aadf4968eca0"
+    }
+  }
+}

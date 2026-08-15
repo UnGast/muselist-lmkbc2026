@@ -1,0 +1,12 @@
+{
+  "awards": 10,
+  "requests": 40,
+  "partitions": {
+    "a_f": "A through F",
+    "g_l": "G through L",
+    "m_r": "M through R",
+    "s_z": "S through Z"
+  },
+  "pack_sha256": "7439e116a1e22eb0ba2b2d427105de56b17e3e644026343c0da34e686dbbdeb6",
+  "contains_gold": false
+}

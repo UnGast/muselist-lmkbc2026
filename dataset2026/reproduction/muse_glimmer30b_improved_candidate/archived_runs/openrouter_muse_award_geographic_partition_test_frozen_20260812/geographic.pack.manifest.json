@@ -1,0 +1,18 @@
+{
+  "purpose": "released-train-only geographic memory partition of exact award rosters",
+  "subjects": 10,
+  "partitions": {
+    "europe": "Europe, including Russia and transcontinental European identities",
+    "americas": "North America, Central America, South America, and the Caribbean",
+    "asia_oceania": "Asia, the Middle East, Australia, New Zealand, and Pacific islands",
+    "africa_stateless": "Africa, stateless or multinational entities, and recipients not safely assignable elsewhere"
+  },
+  "requests": 40,
+  "prospective_policies": [
+    "each fixed shard standalone diagnostic",
+    "four-shard union standalone replacement",
+    "four-shard union with active-style award predictions",
+    "fallback on active-style empty"
+  ],
+  "output_sha256": "321ae71c52174a19a0461194d66e8e0c211d78fae72919e905253a613b04d3d7"
+}

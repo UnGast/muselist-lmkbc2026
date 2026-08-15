@@ -1,0 +1,21 @@
+{
+  "baseline": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/frozen_build/predictions.jsonl",
+  "baseline_sha256": "ce5c3fff875d81b66e556558273a2ce27b84c711a50e43e1c168ccfca88db039",
+  "changed_rows": 2,
+  "output": "runs/api_smoke/openrouter_muse_capacity_coordinate_choice_rotated_margin_test_20260814/frozen_build/predictions.jsonl",
+  "output_sha256": "7b0b727307459f965f89021649eab7737574d3a0661ee662d2d73d99ebd20187",
+  "purpose": "label-free application of train-frozen rotated choice margin/support gate",
+  "relation": "hasCapacity",
+  "responses": [
+    {
+      "path": "runs/api_smoke/openrouter_muse_capacity_coordinate_choice_logprobs_test_20260813/choice/responses.jsonl",
+      "sha256": "25006f9edc45db50810af72b152e64f59d72b7854a8369136629d8b003620497"
+    },
+    {
+      "path": "runs/api_smoke/openrouter_muse_capacity_coordinate_choice_rotated_margin_test_20260814/responses/rotated.responses.jsonl",
+      "sha256": "40225a5e84934fe65941b42ad4710882fe647564b5692737f8d805e0818e7db5"
+    }
+  ],
+  "support": 1,
+  "threshold": 22.4921875
+}

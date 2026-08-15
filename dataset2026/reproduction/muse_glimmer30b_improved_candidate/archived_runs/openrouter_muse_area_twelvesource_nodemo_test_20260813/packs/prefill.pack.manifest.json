@@ -1,0 +1,12 @@
+{
+  "input": "official_release_20260808/test.jsonl",
+  "output": "runs/api_smoke/openrouter_muse_area_twelvesource_nodemo_test_20260813/packs/prefill.pack.jsonl",
+  "subjects": 100,
+  "requests": 300,
+  "model": "meta/muse-glimmer-30b",
+  "variants": [
+    "infobox_km2",
+    "rdf_quantity",
+    "gazetteer_km2"
+  ]
+}

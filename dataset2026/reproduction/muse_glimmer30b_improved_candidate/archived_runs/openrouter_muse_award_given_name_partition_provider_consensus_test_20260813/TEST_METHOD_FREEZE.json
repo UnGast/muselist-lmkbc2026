@@ -1,0 +1,11 @@
+{
+  "status": "frozen_before_test_inference",
+  "system": "muse-v20 given-name award provider consensus",
+  "model": "meta/muse-glimmer-30b",
+  "providers": ["DeepInfra", "Together", "Fireworks"],
+  "provider_fallbacks": false,
+  "test_pack_sha256": "7439e116a1e22eb0ba2b2d427105de56b17e3e644026343c0da34e686dbbdeb6",
+  "frozen_policy": "retain a normalized label only when reproduced in the same given-name/first-token shard by at least 2 of 3 providers; conservatively identity-deduplicate against the eventual exact v19 test parent; union",
+  "gold_in_prompts": false,
+  "packaging_status": "evidence generation only until exact v19 rich-15 test parent is completed"
+}
