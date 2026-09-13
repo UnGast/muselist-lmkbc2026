@@ -11,10 +11,10 @@ analysis.
 
 ## Paper
 
-The [camera-ready paper](paper/iterations/v18_camera_ready_exact_details/camera_ready.pdf)
+The [camera-ready paper](paper/iterations/v19_camera_ready_task_citation/camera_ready.pdf)
 was submitted to [OpenReview](https://openreview.net/forum?id=4vnaw9MQ5f)
 on 13 September 2026. It includes the six-page main paper and the 16-page
-double-column appendix. [LaTeX sources](paper/iterations/v18_camera_ready_exact_details/camera_ready_source.zip)
+double-column appendix. [LaTeX sources](paper/iterations/v19_camera_ready_task_citation/camera_ready_source.zip)
 are available alongside the PDF.
 
 The [accepted version](paper/iterations/v14_submission_ready_unified_method/submission.pdf)
@@ -61,7 +61,9 @@ request.
 
 ## Layout
 
-- `paper/iterations/v18_camera_ready_exact_details/`: submitted camera-ready
+- `paper/iterations/v19_camera_ready_task_citation/`: camera-ready with the
+  organizers' requested task citation.
+- `paper/iterations/v18_camera_ready_exact_details/`: preserved preceding camera-ready
   PDF, LaTeX sources, and review records.
 - `paper/iterations/v14_submission_ready_unified_method/`: preserved accepted
   paper with unified-method framing.

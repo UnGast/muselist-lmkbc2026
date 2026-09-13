@@ -1,0 +1,124 @@
+% Verified test-only replacement material; no document wrapper or section counter.
+% Exact repository paths, response locators, and parser checks: TRACE_EVIDENCE.md.
+All six examples start at the official test input: a subject, a relation,
+and an empty \texttt{ObjectEntities} placeholder, not an intermediate
+prediction.  They trace archived model outputs and frozen transformations;
+none asserts correctness against hidden test labels.  Source-shaped prompts
+are closed-book model calls, not retrieved records.  Components targeting
+other relations leave the row unchanged.  Complete ordered arrays are in
+\path{dataset2026/reproduction/muse_glimmer30b_improved_candidate/checkpoints/test/10_reciprocal_border_verification.jsonl};
+the line numbers below refer to that file and the official test input.
+The companion \path{TRACE_EVIDENCE.md} locates every preceding stage.
+
+\subsection{Award recipients: Sydney Peace Prize}
+
+The input is \texttt{Sydney Peace Prize}, \texttt{awardWonBy} (line 205).
+All four long-precise recall frames and all three recipient--year calls
+parse empty.  Of five temporal calls, only the final era supplies a parsed
+name, Adolfo P\'erez Esquivel; its generated year is not a gold fact.
+The first residual continuation adds nothing; the second appends Mairead
+Maguire and Malala Yousafzai to this one-name row.  Three-syntax consensus
+adds nothing: the wikitext and TSV lists have no common name, and the
+malformed JSON continuation parses as fragments rather than its apparent
+recipient list.  The dedicated-list identity response supplies no qualifying
+slug, so no table replacement occurs and the three-name row survives.
+
+Within-row identity grouping returns no duplicate groups.  Geographic shards
+then add Desmond Tutu from the Africa/stateless shard under support-one union;
+the other three shards add nothing.  Source-semantic consensus yields no
+qualifying addition for this award.  The dual-witness gate also adds nothing:
+for example, the candidate The International Campaign to Abolish Nuclear
+Weapons passes edition consensus for the generated year 2017 but has only
+one supporting reverse-title witness, below two.  Given-name shard consensus
+adds nothing.  Later numeric and border stages preserve the entire ordered
+four-name output:
+\begin{quote}
+[Adolfo P\'erez Esquivel, Mairead Maguire, Malala Yousafzai, Desmond Tutu].
+\end{quote}
+This is the complete emitted row, not merely the last additions or a claim
+that these four names exhaust the real award's recipients.
+
+\subsection{Stock exchange: TORM}
+
+The input is \texttt{TORM}, \texttt{companyTradesAtStockExchange} (line 209).
+The five-demonstration direct answer parses to [Nasdaq Copenhagen].
+An archived RDF-shaped answer also gives Nasdaq Copenhagen, but its
+empty-base-only fallback cannot change this nonempty row.  Whole-relation
+ticker-surface replacement independently returns the same singleton.
+The three secondary-listing prompts exclude Nasdaq Copenhagen: annual-report
+returns an empty list, while market-data and security-master each return
+New York Stock Exchange.  Normalized support is therefore exactly $2/3$,
+meeting the frozen append threshold.  No later component targets stock;
+the complete final output is
+[Nasdaq Copenhagen, New York Stock Exchange].
+
+\subsection{Land borders: Zambia}
+
+The input is \texttt{Zambia}, \texttt{countryLandBordersCountry} (line 373).
+The five-demonstration direct call yields the ordered list
+[Angola, Botswana, Democratic Republic of the Congo, Malawi, Namibia,
+Tanzania, Zimbabwe].  Parsing retains all seven surfaces, and every stage
+before reciprocal verification preserves this row.  The generated row for
+Mozambique (line 311) already contains Zambia; both countries are input
+subjects, and the reverse surface is missing from Zambia's row.  This
+generates the candidate Zambia--Mozambique without consulting labels.
+Political-boundary editor, physical cartographer, and legal-geography
+auditor each return the strict JSON decision \texttt{BORDER}.
+Unanimous $3/3$ acceptance appends Mozambique, giving the complete final
+array [Angola, Botswana, Democratic Republic of the Congo, Malawi, Namibia,
+Tanzania, Zimbabwe, Mozambique].
+
+\subsection{Area: Niutao}
+
+The input is \texttt{Niutao}, \texttt{hasArea} (line 1).
+The target-excluded five-demonstration direct call returns
+\texttt{["2.5"]}; all stages before the area selector preserve it.
+In the twelve-source pool, temporal and shoreline components also supply
+2.5; bounding-box reconstruction supplies 2.07; survey-ledger, infobox
+prefill, and coordinate-area components supply 2.99.  Gazetteer, Wikipedia-like,
+and all three native-unit components contribute no parsed value; the core
+row supplies 2.5.  The frozen 5\% clustering therefore gives the complete
+ordered pool \texttt{["2.5","2.07","2.99"]}.
+The no-demonstration, in-pool choice returns \texttt{["2.99"]} with
+\texttt{answer\_mean\_margin} $21.5625$, exceeding
+$20.77343735098843$.  It replaces 2.5.  Subsequent capacity and border gates
+do not target this relation, leaving the final array \texttt{["2.99"]}
+in square kilometres.  The two unselected numeric alternatives are not
+unioned into the final answer.
+
+\subsection{Capacity: Pitt Stadium in Pennsylvania}
+
+The input is \texttt{Pitt Stadium in Pennsylvania}, \texttt{hasCapacity}
+(line 101).  Direct recall returns \texttt{["78000"]}; the counter-anchor
+call repeats 78000, so their numeric union remains a singleton.
+The direct reasoning also mentions 56000.  The conditional self-chooser
+receives \texttt{["78000","56000"]} and selects 78000, preserving the
+core row.  Later coordinate identity returns $(40.4444,-79.9569)$;
+registry, map-linked infobox, and geocoded-facility calls each return
+56000.  Their support-one surface union is \texttt{["56000"]} and
+\emph{replaces}, rather than extends, the earlier row.
+
+The separate thirteen-source selector pool is
+\nolinkurl{["78000","56000","35000","1925","1999","10000","5000","20000","10300"]}.
+It includes reasoning-derived and prior candidates, not just the three
+coordinate answers; even the year-like values are preserved as archived.
+The coordinate-conditioned chooser returns 78000 with decision-token log
+probability approximately $-4.76837\times10^{-7}\geq-0.0001$, so the
+confidence gate changes 56000 back to 78000.  Original order and two rotations
+then select 78000, 56000, and 78000, with answer margins 22.78125, 23.1875,
+and 23.1875.  All exceed 22.4921875: 78000 wins by two qualifying votes to
+one and the order-varied gate leaves the row unchanged.  Border verification
+does not target capacity.  Final output: \texttt{["78000"]}.
+
+\subsection{Death locality: Ad Gerritsen}
+
+The input is \texttt{Ad Gerritsen}, \texttt{personHasCityOfDeath} (line 376).
+The target-excluded selector supplies demonstrations for Harald Gerlach,
+Marianna Rumjantseva, Peter Eisenberg, Hariton Pushwagner, and Konrad Rufus
+M\"uller.  The direct city-or-abstain response is
+\texttt{\{"ObjectEntities": ["Amsterdam"]\}}.  Parsing retains this
+single locality; normalization changes neither its spelling nor cardinality.
+There is no death-specific secondary gate in the final pipeline.  Every
+subsequent checkpoint preserves it, yielding the complete final array
+\texttt{["Amsterdam"]}.  This is a test prediction, not a gold-verified
+death-place assertion.

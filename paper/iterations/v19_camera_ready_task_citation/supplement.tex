@@ -1,0 +1,1218 @@
+\documentclass[11pt]{article}
+\usepackage{acl}
+\usepackage{newtxtext,newtxmath}
+\usepackage{booktabs,array,tabularx}
+\usepackage{xurl}
+\hypersetup{hidelinks}
+\usepackage{fvextra}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.geometric}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
+\DefineVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,breakanywhere=true,fontsize=\footnotesize}
+\title{Method and Reproduction Appendix: Multi-Surface MuseList at the AKBC Shared Task 2026}
+\ifdefined\MUSEANONYMOUS
+  \author{Anonymous submission}
+  \newcommand{\releaseurl}{Repository URL withheld for anonymous review}
+\else
+  \author{Adrian Zimmermann\\Technische Universit\"at Dresden, ScaDS.AI Dresden/Leipzig\\\texttt{adrian.zimmermann@mailbox.tu-dresden.de}}
+  \newcommand{\releaseurl}{\url{https://github.com/UnGast/muselist-lmkbc2026}}
+\fi
+\date{}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+\begin{document}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\setcounter{page}{7}
+\twocolumn[
+\begin{center}
+{\Large\bfseries Appendix: Method and Reproduction Details}\par
+\vspace{3mm}
+{\normalsize Companion to ``MuseList: Confidence-Gated Multi-Surface Recall
+for Closed-Book Knowledge Base Construction''}
+\end{center}
+\vspace{4mm}]
+
+
+\section{Model Configuration and Evaluation}
+
+MuseList uses one approximately 29.8B-parameter open-weight model through
+OpenRouter: \path{meta/muse-glimmer-30b}, canonical slug
+\path{meta/muse-glimmer-30b-20260810}. The public repository
+\url{https://huggingface.co/meta-models/Muse-Glimmer-30B} reports
+29,776,626,688 BF16 parameters and an Apache-2.0 license. The manifest records
+the inspected public revision, but the hosted service does not attest that
+it serves that immutable revision. DeepInfra, Together, and Fireworks are
+serving routes for this same model; provider fallback is disabled.
+
+The August task release contains 477 training rows and 475 rows each for
+validation and test. The capacity counts are 97 and 98 respectively on the
+latter splits. The evaluator computes precision, recall, and F1 per row and
+then averages over rows. It normalizes strings and matches aliases by maximum
+bipartite matching; unmatched duplicate aliases can lower precision. Numerical
+values match within 5\% relative tolerance. Empty predictions receive precision
+1, and empty gold sets receive recall 1.
+
+All fact-generation calls use only task inputs, permitted training examples,
+and model-generated intermediate records. No external source is retrieved.
+Exact subject--relation keys are excluded when selecting demonstrations for a
+target. The constraints, model-selection rationale, and final test metrics are
+reported in the main paper. Table~\ref{tab:validation} retains the more detailed
+development-validation breakdown.
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+Relation & Precision & Recall & F1 \\
+\midrule
+Award recipient & .3888 & .2514 & .2496 \\
+Stock exchange & .9050 & .8850 & .8333 \\
+Land borders & .9953 & .9963 & .9953 \\
+Area & .8600 & .8500 & .8500 \\
+Capacity & .4897 & .3711 & .3608 \\
+Death locality & .8300 & .6000 & .5500 \\
+\midrule
+All rows & .7970 & .7153 & .6916 \\
+\bottomrule
+\end{tabular}
+\caption{Development-validation results for the final configuration. This
+split was repeatedly observed during method development.}
+\label{tab:validation}
+\end{table}
+
+The sections below group operations by relation. Figures show the execution
+order, and the final traces follow complete rows through all relevant stages.
+Shared and core prompt templates are reproduced verbatim; the archive contains
+the exact materialized request for every call, including later-stage prompts.
+These archived requests, not a shortened prose description, define the precise
+model inputs.
+
+\section{Pipeline Diagrams}
+
+Figure~\ref{fig:expanded-pipeline} expands the paper's Figure~1 into the
+actual executable branches.  Blue nodes are Muse calls; gray nodes are
+deterministic.  Every call consumes only the subject, relation, frozen
+instructions, permitted released-train demonstrations, and same-run model
+outputs shown on its incoming edges.  No source-looking string is opened.
+
+\begin{figure*}[htbp]
+\centering
+\fontsize{10}{12}\selectfont
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[
+  call/.style={draw,rounded corners,fill=blue!7,align=center,text width=5.1cm,minimum height=9mm},
+  det/.style={draw,rounded corners,fill=black!4,align=center,text width=5.1cm,minimum height=9mm},
+  rel/.style={draw,rounded corners,fill=white,align=center,text width=2.0cm,minimum height=9mm,font=\bfseries},
+  rowout/.style={draw,rounded corners,fill=black!4,align=center,text width=2.3cm,minimum height=9mm},
+  arr/.style={-{Stealth[length=1.7mm]},thick}]
+\node[det,text width=4.5cm] (input) at (2.3,2.2) {Official unlabeled row\\Subject, relation, empty objects};
+\node[det,text width=2.5cm] (router) at (7.0,2.2) {Relation router};
+\node[det,text width=4.5cm] (replay) at (12.0,2.2) {Model calls; archived responses for exact replay};
+\draw[arr] (input)--(router);
+\draw[arr] (router)--(replay);
+\draw[thick] (replay.south) -- (12,.9) -- (-.5,.9) -- (-.5,-9);
+
+\node[rel]  (br) at (1.1,-0.5) {Borders};
+\node[call] (bc) at (5.3,-0.5) {Direct land-border set prompt};
+\node[det]  (bp) at (11.0,-0.5) {JSON parse $\rightarrow$ normalize $\rightarrow$ deduplicate; no symmetry closure};
+\node[rowout]  (bo) at (15.2,-0.5) {Border objects};
+
+\node[rel]  (ar) at (1.1,-1.9) {Area};
+\node[call] (ac) at (5.3,-1.9) {Direct numeric prompt};
+\node[det]  (ap) at (11.0,-1.9) {Parse one finite number $\rightarrow$ canonical km$^2$ surface};
+\node[rowout]  (ao) at (15.2,-1.9) {Area object};
+
+\node[rel]  (dr) at (1.1,-3.3) {Death locality};
+\node[call] (dc) at (5.3,-3.3) {Direct locality prompt or abstention};
+\node[det]  (dp) at (11.0,-3.3) {Parse at most one locality $\rightarrow$ normalize; empty allowed};
+\node[rowout]  (do) at (15.2,-3.3) {Locality object};
+
+\node[rel]  (sr) at (1.1,-4.7) {Stock};
+\node[call] (sc) at (5.3,-4.7) {Ticker-qualified listing-code recall};
+\node[det]  (sp) at (11.0,-4.7) {Decode canonical exchange $\rightarrow$ replace complete stock row};
+\node[rowout]  (so) at (15.2,-4.7) {Exchange object};
+
+\node[rel,minimum height=14mm]  (cr) at (1.1,-6.5) {Capacity};
+\node[call,minimum height=14mm] (cc) at (5.3,-6.5) {Direct value $\rightarrow$ counter-anchor\\$\rightarrow$ conditional two-number choice};
+\node[det,minimum height=14mm]  (cp) at (11.0,-6.5) {Numeric union; choice only for a distinct reasoning alternative; exactly one listed choice replaces union, otherwise preserve it};
+\node[rowout,minimum height=14mm]  (co) at (15.2,-6.5) {Capacity object(s)};
+
+\node[rel,minimum height=25mm]  (wr) at (1.1,-9.0) {Award};
+\node[call,minimum height=25mm] (wc) at (5.3,-9.0) {Recall/year/era prompts $\rightarrow$ residual ledgers 1--2 $\rightarrow$ wikitext/TSV/JSON continuations $\rightarrow$ dedicated-list identity $\rightarrow$ conditional raw table};
+\node[det,minimum height=25mm]  (wp) at (11.0,-9.0) {Typed parsing and specified support-2 unions; replace complete parent only if slug begins \code{List_of_} and $n\geq50$, otherwise preserve parent};
+\node[rowout,minimum height=25mm]  (wo) at (15.2,-9.0) {Recipient objects};
+
+\foreach \a/\b/\c/\d in {br/bc/bp/bo,ar/ac/ap/ao,dr/dc/dp/do,sr/sc/sp/so,cr/cc/cp/co,wr/wc/wp/wo}{
+  \draw[arr] (-.5,0 |- \a.west)--(\a.west);
+  \draw[arr] (\a)--(\b); \draw[arr] (\b)--(\c); \draw[arr] (\c)--(\d);
+}
+\node[draw,dashed,rounded corners,fit=(bo)(ao)(do)(so)(co)(wo),inner sep=2mm] (rows) {};
+\node[det,text width=13cm] (assembly) at (8,-12.0) {Assemble six relation-specific object lists; restore input order; validate rows, keys, schema, strings, and duplicates; write predictions and deterministic ZIP};
+\draw[arr] (rows.south) -- ++(0,-.45) -| (assembly.north);
+\end{tikzpicture}
+}
+\caption{Expanded relation-routing graph.  The six horizontal lanes expose
+the call families, parsers, relation policies, and common assembly.  The
+multi-call capacity and award branches are expanded in
+Figure~\ref{fig:complex-branches}.}
+\label{fig:expanded-pipeline}
+\end{figure*}
+
+\begin{figure*}[p]
+\centering
+\fontsize{10}{12}\selectfont
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  call/.style={draw,rounded corners,fill=blue!7,align=center,text width=4.15cm,minimum height=9mm},
+  det/.style={draw,rounded corners,fill=black!4,align=center,text width=4.15cm,minimum height=9mm},
+  gate/.style={draw,diamond,aspect=2.2,fill=orange!9,align=center,text width=2.8cm,inner sep=1pt},
+  final/.style={draw,rounded corners,very thick,fill=green!8,align=center,text width=3.8cm,minimum height=9mm},
+  arr/.style={-{Stealth[length=1.7mm]},thick},
+  lab/.style={font=\bfseries}]
+\node[lab] at (3.4,0.9) {(a) Capacity branch};
+\node[call] (cdirect) at (3.4,0.0) {Direct capacity call};
+\node[det] (cparse) at (3.4,-1.3) {Parse final answer $d$ and, from reasoning only, one distinct alternative $r$};
+\node[call] (ccounter) at (3.4,-2.6) {Counter-anchor call receives the direct list};
+\node[det] (cunion) at (3.4,-3.9) {Parse first correction $c$; base union $U=\{d,c\}$};
+\node[gate] (cgate1) at (3.4,-5.5) {valid $r\ne d$?};
+\node[call] (cchoice) at (3.4,-7.4) {Conditional choice call receives only $d$ and $r$};
+\node[gate] (cgate2) at (3.4,-9.5) {exactly one listed choice?};
+\node[final] (cchosen) at (1.2,-12.0) {Replace with chosen value};
+\node[final] (cpreserve) at (5.6,-12.0) {Preserve union $U$};
+\draw[arr] (cdirect)--(cparse);
+\draw[arr] (cparse)--(ccounter);
+\draw[arr] (ccounter)--(cunion);
+\draw[arr] (cunion)--(cgate1);
+\draw[arr] (cgate1)--node[pos=.72,right,xshift=1mm]{yes}(cchoice);
+\draw[arr] (cchoice)--(cgate2);
+\draw[arr] (cgate2)--node[pos=.42,left,xshift=-1mm]{yes}(cchosen);
+\draw[arr] (cgate2)--node[pos=.42,right,xshift=1mm]{no}(cpreserve);
+\draw[arr] (cgate1.east) -- (7.95,-5.5) |- (cpreserve.east);
+\node at (5.35,-5.2) {no};
+
+\node[lab] at (11.7,0.9) {(b) Award branch};
+\node[call] (arecall) at (11.7,0.0) {4 recall + 3 recipient--year + 5 era calls};
+\node[det] (a0) at (11.7,-1.3) {Typed parse, normalize, support rules $\rightarrow$ ledger $B_0$};
+\node[call] (ar1) at (11.7,-2.6) {Residual continuation 1 on $B_0$};
+\node[call] (ar2) at (11.7,-3.9) {Residual continuation 2 on expanded $B_1$};
+\node[call] (asyntax) at (11.7,-5.2) {Wikitext, TSV, and JSON continuations on $B_2$};
+\node[det] (aparent) at (11.7,-6.5) {Support-2 syntax union $\rightarrow$ complete parent row $P$};
+\node[call] (aid) at (11.7,-7.8) {Dedicated-list identity call};
+\node[gate] (aslug) at (11.7,-9.8) {strict nonempty slug?};
+\node[call] (atable) at (10.0,-12.8) {Raw table continuation};
+\node[det] (aparse) at (10.0,-14.3) {Parse unique recipients; count $n$};
+\node[gate] (alist) at (10.0,-16.5) {\code{List_of_} and $n\geq50$?};
+\node[final] (areplace) at (8.0,-18.8) {Replace $P$ with table row};
+\node[final] (apreserve) at (13.0,-18.8) {Preserve complete parent $P$};
+\draw[arr] (arecall)--(a0);
+\draw[arr] (a0)--(ar1);
+\draw[arr] (ar1)--node[right]{$B_1$}(ar2);
+\draw[arr] (ar2)--node[right]{$B_2$}(asyntax);
+\draw[arr] (asyntax)--(aparent);
+\draw[arr] (aparent)--(aid);
+\draw[arr] (aid)--(aslug);
+\draw[arr] (aslug)--node[pos=.38,left,xshift=-1mm]{yes}(atable);
+\draw[arr] (atable)--(aparse);
+\draw[arr] (aparse.south)--(alist.north);
+\draw[arr] (alist)--node[pos=.42,left,xshift=-1mm]{yes}(areplace);
+\draw[arr] (alist)--node[pos=.42,right,xshift=1mm]{no}(apreserve);
+\draw[arr] (aslug.east) -- (16.7,-9.8) |- (apreserve.east);
+\node at (14.7,-9.5) {no};
+\end{tikzpicture}
+}
+\caption{Branch-level expansion for the two multi-call relations.  Blue boxes
+are Muse calls, gray boxes are deterministic transformations, diamonds are
+executable decisions, and green boxes are the only final outcomes.  The
+capacity choice never receives the counter-anchor value; the award table call
+exists only after a valid identity result.}
+\label{fig:complex-branches}
+\end{figure*}
+
+\begin{figure*}[p]
+\centering
+\fontsize{10}{12}\selectfont
+\begin{tikzpicture}[
+  call/.style={draw,rounded corners,fill=blue!7,align=left,text width=5.4cm,minimum height=10mm,inner sep=3pt},
+  gate/.style={draw,rounded corners,fill=orange!9,align=left,text width=5.4cm,minimum height=10mm,inner sep=3pt},
+  state/.style={draw,rounded corners,fill=black!4,align=center,text width=3.2cm,minimum height=10mm},
+  arr/.style={-{Stealth[length=1.7mm]},thick}]
+\node[state] (parent) at (5.3,1.6) {Core complete rows\\all six relations};
+\node[call] (stock) at (5.3,0) {Secondary stock surfaces; award-title-blind identity groups};
+\node[gate] (stockg) at (11.5,0) {Stock support $\geq2/3$; remove later identity duplicates};
+
+\node[call] (geo) at (5.3,-1.85) {Four geographic award shards};
+\node[gate] (geog) at (11.5,-1.85) {Parse and ordered-union every valid shard output};
+
+\node[call] (coord) at (5.3,-3.70) {Coordinate identity, registry, map-infobox, and facility surfaces};
+\node[gate] (coordg) at (11.5,-3.70) {Nonempty surface union replaces the current capacity set; otherwise preserve it};
+
+\node[call] (source) at (5.3,-5.55) {Issuer-record award round trips on three serving routes};
+\node[gate] (sourceg) at (11.5,-5.55) {Require source-semantic support $\geq2/3$};
+
+\node[call] (dual) at (5.3,-7.40) {Edition witnesses and rotated award-versus-decoy witnesses};
+\node[gate] (dualg) at (11.5,-7.40) {Require support $\geq2/3$ in both witness families};
+
+\node[call] (given) at (5.3,-9.25) {Given-name award shards on three serving routes};
+\node[gate] (giveng) at (11.5,-9.25) {Require exact same-shard support $\geq2/3$};
+
+\node[call] (cap) at (5.3,-11.10) {Strict choice from coordinate capacity candidates with token log probabilities};
+\node[gate] (capg) at (11.5,-11.10) {First parsed item in pool and decision log probability $\geq-0.0001$};
+
+\node[call] (area) at (5.3,-12.95) {Twelve area surfaces followed by a no-demonstration choice};
+\node[gate] (areag) at (11.5,-12.95) {5\% clustering and answer-margin threshold $20.7734$};
+
+\node[call] (rot) at (5.3,-14.80) {Original and two rotated capacity-choice orders};
+\node[gate] (rotg) at (11.5,-14.80) {Count choices with margin $\geq22.4922$; unique top vote, support $\geq1$; ties preserve input};
+
+\node[call] (border) at (5.3,-16.65) {Three reciprocal-border verification roles};
+\node[gate] (borderg) at (11.5,-16.65) {Append only under strict unanimous \code{BORDER}};
+\node[state,text width=4.7cm] (final) at (11.5,-18.3) {Validate 475 rows\\Write deterministic ZIP};
+
+\draw[arr] (parent)--(stock); \draw[arr] (stock)--(stockg);
+\foreach \from/\to/\gate in {stockg/geo/geog,geog/coord/coordg,coordg/source/sourceg,sourceg/dual/dualg,dualg/given/giveng,giveng/cap/capg,capg/area/areag,areag/rot/rotg,rotg/border/borderg}{
+  \path (\from.south)--coordinate[midway](bend)(\to.north);
+  \draw[arr] (\from.south) |- (bend) -| (\to.north);
+  \draw[arr] (\to)--(\gate);
+}
+\draw[arr] (borderg.south)--(final.north);
+\end{tikzpicture}
+\caption{Expanded \textsc{MuseList} execution graph.  Each blue call family
+uses Muse Glimmer; each orange box is deterministic and frozen from released
+train evidence before target transfer.  A failed gate preserves its complete
+incoming row.  This figure expands Figure~1 through every final call and
+acceptance layer.}
+\label{fig:improved-extension}
+\end{figure*}
+\clearpage
+
+\section{Shared Prompting and Parsing}
+
+The shared direct prompt supplies initial candidates for borders, area,
+capacity, city of death, and an earlier stock route. The final stock route
+uses ticker-based generation instead. The direct-output examples below
+illustrate this initial stage only; they are not complete final-system traces.
+
+\subsection{Direct prompt and demonstrations}
+
+The system message is identical for the five direct relation paths:
+
+\begin{verbatim}
+You are a closed-book knowledge-base construction system. Use only your
+internal knowledge. No web, no retrieval. Output valid JSON only, with this
+exact schema: {"ObjectEntities": ["answer 1", "answer 2"]}. Use an empty
+array when there is no answer. Do not include explanation.
+\end{verbatim}
+
+The user message is constructed exactly as follows.  Each \code{DEMO} is one
+single-line JSON object copied from released train.
+
+\begin{verbatim}
+Examples:
+{DEMO_1}
+{DEMO_2}
+{DEMO_3}
+{DEMO_4}
+{DEMO_5}
+SubjectEntity: {SUBJECT}
+Relation: {RELATION}
+Relation definition: {DEFINITION}
+Question: {QUESTION}
+\end{verbatim}
+
+\paragraph{Stock exchange.}
+\textit{Definition:} Return the stock exchange names where this company's shares are publicly traded. If the company is not separately listed, return an empty list.\par
+\textit{Question template:} Where do shares of \{SUBJECT\} trade?\par
+
+\paragraph{Land borders.}
+\textit{Definition:} Return all currently recognized countries or comparable territories that share a land border with the subject. Exclude maritime borders. If there are none, return an empty list.\par
+\textit{Question template:} Which countries share a land border with \{SUBJECT\}?\par
+
+\paragraph{Area.}
+\textit{Definition:} Return one number: total surface area in square kilometers. For countries use total area, including inland water.\par
+\textit{Question template:} What is the area of \{SUBJECT\} in square kilometers?\par
+
+\paragraph{Capacity.}
+\textit{Definition:} Return one integer: the maximum spectator capacity of the venue. Use the highest published capacity if variants exist.\par
+\textit{Question template:} What is the total capacity of \{SUBJECT\}?\par
+
+\paragraph{Death city.}
+\textit{Definition:} Return only the city where the person died. If the person is living or no city is known, return an empty list. Do not return a country or region.\par
+\textit{Question template:} In which city did \{SUBJECT\} die?\par
+
+
+\subsection{Concrete direct examples for every relation}
+
+These are materialized test requests, not hand-written illustrations.  Stock
+target \code{TORM} receives demonstrations Farfetch $\rightarrow$ New York
+Stock Exchange; McColl's $\rightarrow$ London Stock Exchange; Bangladesh
+Cement Manufacturers Association $\rightarrow$ empty; West Japan Railway
+Company $\rightarrow$ Tokyo, Nagoya, and Fukuoka Stock Exchanges; and Chubu
+Electric Power $\rightarrow$ Tokyo and Nagoya Stock Exchanges.
+
+Border target \code{Somalia} receives Sierra Leone $\rightarrow$ Guinea,
+Liberia; New Zealand $\rightarrow$ empty; Germany $\rightarrow$ its nine listed
+neighbors; Niger $\rightarrow$ its seven listed neighbors; and Liberia
+$\rightarrow$ Guinea, Ivory Coast, Sierra Leone.  No reverse-border fact is
+added at this direct-generation stage; later verification is separate.
+
+Area target \code{Niutao} receives Wellington Island $\rightarrow$ 5556;
+Mangareva $\rightarrow$ 15.4; Israel $\rightarrow$ 20770; Nantucket
+$\rightarrow$ 123.8; and Nigeria $\rightarrow$ 923768.  The requested unit is
+square kilometers.
+
+Capacity target \code{Pitt Stadium in Pennsylvania} receives Sungui Sports
+Complex $\rightarrow$ 35000; John A. Farrell Stadium $\rightarrow$ 7500;
+Estadio Revolucion Ciudad de Guatemala $\rightarrow$ 5000; Ibn-e-Qasim Bagh
+Stadium $\rightarrow$ 18000; and Nisa-Candybil Stadium $\rightarrow$ 1500.
+The archived direct answer is \code{"ObjectEntities":["78000"]}.
+
+Death-city target \code{Ad Gerritsen} receives Harald Gerlach $\rightarrow$
+Leimen; Marianna Rumjantseva $\rightarrow$ empty; Peter Eisenberg
+$\rightarrow$ Berlin; Hariton Pushwagner $\rightarrow$ Oslo; and Konrad Rufus
+Muller $\rightarrow$ Konigswinter.  The prompt explicitly prohibits country or
+region answers.
+
+The full Unicode-preserving strings and all five complete JSON demonstrations
+are stored in \nolinkurl{archived/{split}/packs/nonaward.pack.jsonl}; the ASCII
+transliterations above are only for compact typesetting.
+
+\subsection{Demonstration selection}
+
+For stock, borders, capacity, and awards, \emph{source} selection takes the
+first five relation-specific train rows by released-file index after excluding
+the exact target key.  Area and death city use \emph{relevant-diverse}
+selection.  For target $t$ and candidate $c$,
+\[
+\begin{aligned}
+s(t,c)={}&.35J(T_t,T_c)+.25J(Y_t,Y_c)\\
+         &+.25J(L_t,L_c)+.15J(G_t,G_c),
+\end{aligned}
+\]
+where $T$ is the set of case-folded word tokens; $Y$ is the subset matching a
+fixed type vocabulary (e.g., island, city, stadium, university); $L$ is the
+token suffix after the first ``in'', ``at'', or ``of''; $G$ is the set of
+character trigrams; and $J$ is Jaccard similarity.  Candidates sort by
+descending score and then source index.
+
+The selector first takes the highest-ranked candidate for each unseen output
+signature, then fills remaining slots in rank order.  Numeric signatures are
+base-10 magnitude plus object count.  Set signatures are object count.  This
+uses labels only to diversify demonstrations, never to inspect a target answer.
+Selection sidecars record source index, subject, score, and signature for every
+request.
+
+\subsection{Parsing, normalization, and assembly}
+
+\label{sec:assembly}
+
+For every response, code takes the final answer segment, parses the requested
+JSON, and falls back to conservative list or numeric extraction only when
+needed.  Empty markers are removed.  String identity is Unicode decomposition,
+case-folding, punctuation removal, and whitespace collapse; the first display
+form is retained.  Award support is counted once per frame per normalized name.
+Capacity numeric identity parses commas and numeric strings and formats the
+number to 12 significant digits before deduplication.
+
+Rows are then restored to exact official input order and emitted with only the
+three schema fields \code{SubjectEntity}, \code{Relation}, and
+\code{ObjectEntities}.  Validation
+checks row count, unique subject--relation keys, exact order, schema, string
+objects, and duplicate objects.  The deterministic ZIP contains exactly one
+root member, \code{predictions.jsonl}, with fixed metadata and byte-identical
+content.
+
+\section{Stock Exchanges}
+
+The final stock answer combines ticker-based primary-exchange recall with
+secondary-listing proposals. The earlier direct/RDF route is described
+separately below because the replay retains it, not because its answers survive
+the whole-relation ticker replacement.
+
+\subsection{Primary-exchange recall}
+
+The ticker surface replaces the entire preceding stock relation.  It makes one temperature-zero,
+4,096-token call per stock row.  Provider fallback is disabled.  The system
+message is verbatim:
+
+\begin{verbatim}
+You recover a company's primary stock exchange through a closed-book
+listing-code memory cue. Use internal model knowledge only; no tools,
+browsing, retrieval, or inference merely from headquarters. Resolve the
+exact company and distinguish an operating company from similarly named
+funds or parents. Return valid JSON only as
+{"ObjectEntities":["canonical stock exchange"]}, or an empty list if the
+specific primary listing is not recalled. Do not return tickers, indices,
+countries, or prose.
+\end{verbatim}
+
+The user template is:
+
+\begin{verbatim}
+Exact company: {SubjectEntity}
+Relation: companyTradesAtStockExchange
+Memory route: Silently reconstruct the company's primary quoted ticker
+exactly as an investor page writes it, including an exchange prefix or
+suffix (for example EXCHANGE:TICKER or TICKER.SUFFIX). Decode only that
+listing code into the canonical exchange name. Do not output the ticker.
+Return one primary public stock exchange only. If the company is private,
+defunct without a recalled listing, or ambiguous, abstain.
+\end{verbatim}
+
+The parser accepts only the requested object list, normalizes exchange names,
+and writes the component for every stock row.  There is no union, fallback,
+threshold, or validation-selected row mask.  The released-train replacement
+raises stock F1 from 0.7446667 to 0.7550000; validation stock F1 rises from
+0.7969048 to 0.8040000 and 21 rows change.
+
+This exact prompt is intentionally preserved for submission reproducibility.
+It is narrower than the final organizer definition: it requests one primary
+exchange although multiple current listings and exchange-traded ADR/GDR/CDI
+venues count.  The resulting recall loss is part of the scored method, not a
+reason to rewrite the archived prompt after evaluation.
+
+\subsection{Secondary listings}
+
+Three separately prompted roles recall secondary listings from annual-report,
+market-data, and security-master formats, excluding the generated primary
+exchange. A normalized exchange name must occur in at least two of the three
+outputs before being appended. The prompts are not external financial sources;
+all three responses are generated by Muse. Training-side stock F1 increases
+from .755 to .771 under this rule, and final validation stock F1 is .83333.
+
+\subsection{Earlier direct/RDF route retained in replay}
+
+Each stock row receives one additional closed-book source-form call.  It uses
+no demonstrations and does not receive the direct answer.  The exact system
+message is:
+
+\begin{verbatim}
+You complete a masked corporate source fragment using only memorized internal
+model knowledge. Do not browse, retrieve, use tools, infer from headquarters,
+or guess. Silently reconstruct the public stock exchange listing for the exact
+company, then output valid JSON only as {"ObjectEntities":["exchange"]}.
+Return canonical stock-exchange names, not ticker symbols, indices, countries,
+parent-company listings, or prose. Multiple exchanges are allowed only when
+independently remembered. Return an empty list if the company is private,
+unlisted, a non-listed subsidiary, or the exchange is not precisely remembered.
+\end{verbatim}
+
+The exact user template is:
+
+\begin{verbatim}
+SubjectEntity: {SUBJECT}
+Relation: companyTradesAtStockExchange
+Source form: rdf
+Replace [MASK] internally, then return only the JSON answer.
+
+# entity label: "{SUBJECT}"@en
+wd:COMPANY wdt:P414 wd:[MASK] .
+\end{verbatim}
+
+The RDF symbols are a memory-retrieval surface form, not a query: no endpoint,
+entity identifier, triple, or exchange candidate is supplied.  After standard
+parsing and normalization, assembly applies exactly this row-level rule:
+
+\begin{verbatim}
+if direct_stock_objects is empty and rdf_stock_objects is nonempty:
+    final_stock_objects = rdf_stock_objects
+else:
+    final_stock_objects = direct_stock_objects
+\end{verbatim}
+
+Thus RDF output cannot modify, prune, or add to a nonempty direct stock answer.
+The rule was selected and frozen on released train before validation inference.
+
+\section{Award Recipients}
+
+Award completion has three purposes: elicit an initial roster, recover
+omissions using different output formats and partitions, and apply prescribed
+support and duplicate-removal rules. Some additions require repeated support;
+others use a union of all syntactically valid outputs. Those policies are
+specified separately below.
+
+\subsection{Four long-precise frames}
+
+Each award first uses the same five source-order award demonstrations and this
+system message:
+
+\begin{verbatim}
+You construct closed-book KB entries for award-recipient lists. The goal is
+high recall without generic famous-name hallucination. Output bare recipient
+entity names only, as JSON. Output valid JSON only, with this exact schema:
+{"ObjectEntities": ["answer 1", "answer 2"]}. Use an empty array when there
+is no answer. Do not include explanation.
+\end{verbatim}
+
+After the examples, all four user messages contain the exact award, relation
+definition, and these hard rules:
+
+\begin{verbatim}
+Hard rules:
+1. Include only recipients of this exact award title.
+2. Do not include nominees, presenters, jurors, honorary mentions, related
+   awards, predecessor awards, successor awards, countries, years, or
+   explanations.
+3. Do not pad the list with generally famous people. If the subject is an
+   honorary degree or membership, famous activists and politicians are wrong
+   unless you remember this exact institution awarded them.
+4. Use one canonical name per recipient; no duplicate aliases, parentheticals,
+   dates, or categories.
+5. If a recipient is a work, album, organization, or team, output that entity
+   rather than an associated person.
+Question: Which entities have won or received {SUBJECT}?
+\end{verbatim}
+
+The four instruction frames are: (1) recall the official recipient list
+chronologically and return up to 120 confident names; (2) focus on exact-award
+winners from authoritative winner-list memory and skip generic celebrities;
+(3) for honorary degrees or fellowships, require memory of the exact
+institution; and (4) for prizes or medals, include only exact-award membership.
+Names are normalized per Section~\ref{sec:assembly}; a name must occur in at
+least two of the four outputs.
+
+Concrete example: for test subject \code{Max Planck Medal}, the five
+demonstrations are Nobel Prize in Physiology or Medicine, Premier League Player
+of the Season, FAI Gold Air Medal, Fulbright Prize, and Ballon d'Or, each with
+its released recipient list.  The first frame begins ``Recall the official
+recipient list chronologically'' and asks for up to 120 names.  The complete
+large prompt is preserved in
+\code{award_long_precise_4frame.pack.jsonl} rather than abbreviated.
+
+\subsection{Recipient-year evidence calls}
+
+Three further calls do not see validation/test answers or external facts.  They
+ask the same model to make each proposed recipient carry an internally recalled
+year.  The system message is:
+
+\begin{verbatim}
+You are a closed-book knowledge-base construction system.
+Use only internal model knowledge. Do not use tools, web search, retrieval,
+external corpora, or knowledge-base lookup.
+Return valid JSON only with this schema:
+{"Candidates":[{"recipient":"canonical recipient name","year":2000}]}
+Use an empty Candidates array when no exact recipient-year pair is remembered.
+Do not explain.
+\end{verbatim}
+
+The user asks for up to 50 direct recipients of the exact award, paired with a
+four-digit year, excluding nominees, presenters, committee members, related
+awards, predecessor/successor awards, uncertain years, and duplicates.  The
+three pass instructions are verbatim:
+
+\begin{verbatim}
+Recall from a chronological official-winners list.
+Recall only recipient-year pairs for which both fields are specifically
+remembered.
+Independently reconstruct the precise recipient-year list and omit doubtful
+pairs.
+\end{verbatim}
+
+Parsing accepts only a nonempty recipient and integer year in 1000--2100.  The
+year is then discarded.  All accepted normalized recipient names, i.e. support
+at least one of three, are unioned with the support-two long-precise result.
+For \code{Max Planck Medal}, the first request ID is
+\code{00001-000-awardWonBy-Max Planck Medal-year-anchor}.  This is evidence
+conditioning, not year verification against a database.
+
+\subsection{Disjoint temporal enumeration}
+
+Five additional calls partition the search space rather than repeat the same
+question.  Their system message is reproduced verbatim:
+
+\begin{verbatim}
+You construct closed-book award-recipient records using only internal model
+knowledge. Do not browse, retrieve, call tools, use external corpora, or query
+a knowledge base. Output valid JSON only as
+{"Candidates":[{"recipient":"canonical name","year":2000}]}.
+Use an empty Candidates array when no exact pair is remembered.
+\end{verbatim}
+
+The user template is:
+
+\begin{verbatim}
+Exact award: {SUBJECT}
+Time partition: {ERA}
+Enumerate direct recipients whose award year lies only in this partition. The
+time partition is a search cue, not evidence. Include a recipient only when
+both exact-award membership and a four-digit year are remembered. Exclude
+nominees, presenters, jurors, related awards, predecessor or successor awards,
+countries, explanations, and duplicate aliases. Return up to 80 recipient-year
+pairs. JSON only.
+\end{verbatim}
+
+The five literal substitutions for \code{ERA}, in fixed order, are
+\code{before 1950}, \code{from 1950 through 1979}, \code{from 1980 through
+1999}, \code{from 2000 through 2009}, and \code{from 2010 through the present}.
+Parsing requires a nonempty recipient and an integer year in 1000--2100.  The
+assembler does not separately re-check the prompt's era boundary.  The year is
+discarded, every syntactically valid name from the five calls is normalized and unioned, and that
+component is unioned with the complete preceding award result.  No support threshold,
+era selection, or row fallback is applied.
+
+For test subject \code{Max Planck Medal}, the pre-1950 call returns seven pairs,
+beginning Max Planck (1929), Albert Einstein (1930), and Max von Laue (1931);
+the other four archived calls return empty candidate lists.  Thus only the seven
+valid names from the first partition can enter this row's era component.  The
+years are model outputs, not verified or supplied facts.
+
+\subsection{Residual list continuations}
+
+The first pass starts from the complete award candidate set after stock
+replacement.  The second repeats the same operation from the expanded
+first-pass candidates.  Each split uses ten
+temperature-zero, 4,096-token calls.  The system and user templates are:
+
+\begin{verbatim}
+SYSTEM: Continue the assistant's unfinished award-recipient archive from
+internal memory only. No browsing, tools, search, explanation, nominees,
+presenters, jurors, related awards, or placeholders. The bullets already
+written are candidate recipients and must not be repeated. Continue with
+only additional entities that directly received this exact named award.
+Stop when no further distinct recipient is strongly remembered.
+
+USER: Exact award: {SubjectEntity}
+Continue the existing assistant-side ledger at its final empty bullet.
+Do not restart or repeat earlier entries.
+
+ASSISTANT PREFILL:
+== {SubjectEntity}: Recipients ==
+* {existing recipient 1}
+...
+*
+\end{verbatim}
+
+Only text after the final empty bullet is parsed.  Bullet markers are removed;
+blank, malformed, repeated, and normalized duplicate values are rejected.  All
+distinct residual names are unioned with the parent row.  The first pass raises released-
+train award F1 from 0.5528621 to 0.5573066 and validation award F1 from
+0.2052748 to 0.2246002.  The second raises train F1 to 0.5684942 and validation F1
+to 0.2318209.  No output is selected or reverted row by row.
+
+\subsection{Agreement across three output formats}
+
+This stage makes three temperature-zero, 4,096-token calls per award row with minimal
+reasoning effort.  All variants share this system message:
+
+\begin{verbatim}
+Continue the assistant's unfinished award archive from internal memory
+only. No browsing, tools, search, explanation, nominees, presenters,
+jurors, related awards, or invented placeholders. Resolve the exact named
+award and emit only entities that directly received it. Recipients may be
+people, organizations, teams, or works. Continue the supplied syntax
+rather than restarting it.
+\end{verbatim}
+
+The three verbatim user/prefill forms are:
+
+\begin{verbatim}
+WIKITEXT USER: Exact award: {SubjectEntity}
+Relation: awardWonBy
+Continue the unfinished recipients section with one direct recipient per
+bullet. Do not emit years.
+PREFILL: == {SubjectEntity}: Recipients ==
+*
+
+TSV USER: Exact award: {SubjectEntity}
+Relation: awardWonBy
+Continue the unfinished archival table with one award year and direct
+recipient per row, tab-separated. Use the exact award's complete remembered
+history.
+PREFILL: award<TAB>year<TAB>recipient
+{SubjectEntity}<TAB>
+
+JSON USER: Exact award: {SubjectEntity}
+Relation: awardWonBy
+Continue the unfinished JSON array with direct recipient names only.
+Produce valid JSON and close the array.
+PREFILL: {"award": "{SubjectEntity}", "recipients": ["
+\end{verbatim}
+
+Each syntax is parsed independently.  A normalized name contributes at most
+one vote per syntax; names with support at least two are unioned with the
+second residual-pass parent.
+The threshold was selected on released train, where award F1 rises from
+0.5684942 to 0.5700759.  Validation award F1 rises from 0.2318209 to
+0.2319206.
+
+\subsection{Recipient-list identity and table generation}
+
+This roster-generation stage adds no non-award calls.  Identity uses temperature 0 with provider
+fallback disabled and this exact prompt pair.  The test call ceiling is 768
+tokens; validation uses 1,536 after the same frozen prompt was rerun to correct
+reasoning-budget exhaustion.  No top-p or reasoning-effort override is sent.
+
+\begin{verbatim}
+SYSTEM: Resolve the exact English Wikipedia article whose primary content
+is the chronological list, table, or roll of direct recipients of this
+exact award. Work from internal memory only and do not name recipients.
+Return JSON only: {"list_article_slug":string|null,
+"table_section":string|null}. Use the exact title slug after /wiki/ with
+underscores. Do not return the general award article unless its primary page
+itself contains the recipient table. If no exact list surface is specifically
+remembered, use null. No browsing, tools, guessed titles, placeholders, or
+prose.
+USER: Exact award: {SubjectEntity}
+\end{verbatim}
+
+For a strict nonempty slug, ledger continuation uses 8,192 tokens and:
+
+\begin{verbatim}
+SYSTEM: Continue the unfinished raw-wikitable recipient roll from internal
+pretrained memory of the identified list article. Emit chronological rows
+only as `year || direct recipient`, one recipient per row. Continue as many
+specifically remembered rows as possible. Exclude nominees, teams unless
+directly awarded, related awards, prose, headings, guesses, browsing, and
+tools.
+USER: Continue only table rows.
+ASSISTANT PREFILL:
+SOURCE: https://en.wikipedia.org/wiki/{slug}
+RAW WIKITABLE EXPORT FOR EXACT AWARD: {SubjectEntity}
+|-
+| year || recipient
+|-
+|
+\end{verbatim}
+
+This is the deterministic traversal used in the final system.  On the test
+split, the frozen independently train-positive forward
+traversal is used. Its system message says ``Begin with the oldest specifically
+remembered edition and work forward.'' Its assistant prefix places
+\code{ORDER: CHRONOLOGICAL (OLDEST TO NEWEST)} immediately after the
+\code{RAW WIKITABLE EXPORT FOR EXACT AWARD:} heading and before the table rows.
+That variant improved released-train award F1 to 0.5732859, was frozen, and was
+run on validation before test; its validation run was a no-op because Turing
+Award yielded 46 parsed names, below the unchanged 50-name gate.  Thus the gate
+and source-surface method are shared, but the two scored split artifacts do not
+use a byte-identical ledger prompt.  Both exact prompt packs are archived and
+the fresh driver pins the split-specific choice explicitly.
+
+The URL-shaped string is never dereferenced.  Slug parsing requires one JSON
+object and a conservative character grammar.  Ledger parsing accepts only
+well-formed rows with integer year 1000--2100 and nonempty recipient.  The
+parent row is replaced iff the slug begins \code{List_of_} and at least 50
+unique normalized recipients parse.  Otherwise the complete multi-syntax row survives.
+These predicates are target-label-independent after train-side selection.  The
+50-name cutoff is a substantial-output gate; it does not prove that the list is
+complete, factually correct, or longer than its parent.
+
+\paragraph{Examples of replacement and preservation.}
+
+For validation Turing Award, identity returns
+\code{List_of_Turing_Award_laureates}.  Strict ledger parsing yields 78 unique
+recipients.  Both gate predicates pass, so the 99-name multi-syntax row is replaced.
+For Presidential Medal of Freedom, identity returns
+\nolinkurl{List_of_Presidential_Medal_of_Freedom_recipients}, but only nine names
+parse; the parent count of 120 is preserved.  For test Nobel Prize in
+Literature, identity returns \code{List_of_Nobel_laureates_in_Literature}, 119
+names parse, and the 127-name parent is replaced.  Thus success, short-ledger
+fallback, and null/invalid-slug fallback are all executable paths.
+
+\subsection{Identity grouping and partitioned recall}
+
+\paragraph{Award identity pruning.}
+\textit{Candidate construction:} Award-title-blind within-row identity grouping\par
+\textit{Frozen acceptance and effect:} Keep
+the lowest-index surface in every duplicate group\par
+
+\paragraph{Geographic award shards.}
+\textit{Candidate construction:} Europe; Americas; Asia/Oceania;
+Africa/stateless/multinational\par
+\textit{Frozen acceptance and effect:} Support-one union of every valid parsed name
+from the four disjoint shards\par
+
+\paragraph{Given-name award shards.}
+\textit{Candidate construction:} The same first-token shard through three pinned
+serving routes\par
+\textit{Frozen acceptance and effect:} Add only exact same-shard support $\geq2/3$\par
+
+\subsection{Issuer-record and two-family checks}
+
+Issuer-record checks ask the model to associate a candidate with an award
+edition and a source identifier, then reconstruct the recipient. A response
+qualifies only if its verification field is true, its reverse-recipient name
+normalizes to the candidate, and its edition/source fields pass the fixed
+issuer-source predicate. At least two of three serving-route responses must
+qualify. This is consistency checking of generated fields, not opening or
+verifying an external source. Conservative identity matching prevents adding
+a name already represented in the row.
+
+The two-family check uses three edition prompts and three reverse award-choice
+prompts. The edition family requires at least two received=true responses
+agreeing on a parseable edition. The reverse family requires at least two
+choices of the target award among the supplied alternatives. A candidate is
+added only if both families pass and it is not an existing identity. These
+separate prompt families may still share model errors.
+
+\section{Venue Capacity}
+
+The initial capacity route forms a numerical answer set and may reduce it to
+one value. Coordinate-conditioned generation can then replace that set.
+Later confidence-based choices operate on a broader candidate pool. Keeping
+these stages separate is important: rejection preserves the immediate input,
+which may differ from the original direct answer.
+
+\subsection{Correction of the initial draft}
+
+The direct capacity list is passed as an explicitly untrusted draft to one more
+call of the same model.  The system message is:
+
+\begin{verbatim}
+You perform closed-book factual error correction using only internal model
+knowledge. Do not browse, retrieve, call tools, or estimate. Output valid JSON
+only as {"ObjectEntities":["candidate 1","candidate 2"]}. Return at most
+three distinct numeric candidates in descending confidence, or an empty list
+if no exact value is remembered.
+\end{verbatim}
+
+The user template is:
+
+\begin{verbatim}
+SubjectEntity: {SUBJECT}
+Relation: hasCapacity
+Untrusted draft candidates: {BASE_JSON}
+Audit frame: Treat the draft values as potentially misleading anchors.
+Independently recall the exact published fact, then correct the draft.
+Return normal spectator/event capacity as a bare number, not pitch area,
+attendance, or temporary expansion.
+The draft is evidence of what another attempt guessed, not a fact. Return only
+corrected JSON.
+\end{verbatim}
+
+Only the first parsed correction value is retained.  It is unioned with the
+base under numeric identity; no value is multiplied, rounded, range-expanded,
+or selected using validation labels.  Concrete example: Pitt Stadium's base
+draft is \code{["78000"]}; the correction call returns
+\code{"ObjectEntities":["78000"]}, so the final set remains one value.  A
+changed correction would produce two candidates, trading precision for recall.
+
+\subsection{Choice between direct and reasoning candidates}
+
+Capacity self-adjudication adds one same-model call only when the saved direct response exposes two
+distinct candidates.  Candidate extraction is deterministic.  From the final
+answer segment, parse the first numeric value as \code{direct}.  From the
+provider-returned reasoning, discard everything before the final literal
+\code{Question:} marker so numbers in demonstrations cannot become candidates.
+Recognize positive values from 100 through 500,000 using either 3--6 digits or
+comma-grouped digits.  Exclude numeric identity equal to \code{direct}.  Rank
+remaining values by descending mention count and then descending final mention
+position.  Retain only the first as \code{alternative}.  A row is eligible if
+\code{direct} and \code{alternative} are both present and distinct.
+
+The adjudication system message is exactly:
+
+\begin{verbatim}
+You construct closed-book numeric KB entries for venues. Choose only from the
+provided candidate capacity numbers. Do not use web, retrieval, databases,
+tools, or external lookup. Output valid JSON only with schema
+{"ObjectEntities": ["candidate"]}. Use an empty array if none of the
+candidates is likely to be the official or commonly listed capacity.
+\end{verbatim}
+
+\begin{samepage}
+The user template is:
+
+\begin{verbatim}
+SubjectEntity: {SUBJECT}
+Relation: hasCapacity
+Definition: maximum spectator or event capacity of the exact venue/facility.
+Candidate capacity numbers from the current system: {CANDIDATE_JSON}
+Task:
+1. Identify the exact venue named by the subject, using location text only for
+   disambiguation.
+2. Select at most one candidate number that is likely to be the official or
+   commonly listed capacity.
+3. Return [] if the candidates look like generic guesses, city populations,
+   years, areas, or if you are unsure.
+4. Do not return any number that is not in the candidate list.
+\end{verbatim}
+\end{samepage}
+
+There is one call per eligible row at temperature 0, top-p 1, low reasoning
+effort, and 512 maximum tokens.  Parsing normalizes the returned values and
+matches them against the two listed values.  Exactly one distinct listed match
+becomes the adjudication component.  Zero matches, an empty response, an
+unlisted value, or two listed values is an abstention.  The frozen
+\emph{fallback-nonempty} rule is:
+
+\begin{verbatim}
+if adjudication_component contains exactly one listed candidate:
+    final_capacity_objects = adjudication_component
+else:
+    final_capacity_objects = pre_adjudication_capacity_objects
+\end{verbatim}
+
+The call does not receive the counter-anchor output, validation gold, a
+retrieved value, or an external candidate vocabulary.  Both candidates were
+already generated inside the same direct Muse call.
+
+For validation subject \code{St Andrew's in Birmingham}, the direct answer is
+\code{29409} and the top distinct reasoning mention is \code{30079}.  The
+pre-adjudication
+union contains both numbers; the frozen choice call returns only
+\code{30079}.  The released validation value is \code{30016}, so both old
+numbers fall within the evaluator's 5\% tolerance but the second false-positive
+slot lowers precision.  Selecting one value improves this row.  This example
+was not used to define the rule: on all released-train capacity rows, the
+policy changed 20 rows and raised F1 from 0.23667 to 0.25667 before validation
+inference.  The frozen validation transfer made 70 calls, changed six complete
+rows, and raised capacity F1 from 0.30241 to 0.30584.  Test has 67 eligible
+rows and ten replacements.  Gold answers and row-level correctness remain
+private; Codabench reports aggregate capacity precision/recall/F1
+.3980/.2449/.2449 for the final submission.
+
+\subsection{Coordinate-conditioned generation}
+
+The model first generates coordinate information and then recalls capacity
+values in venue-record formats. The surface-union transformation parses at
+most the first value from each response variant, normalizes and deduplicates
+those values, and replaces the current row if this union is nonempty.
+Otherwise it retains the current row. This is a prediction transformation,
+not merely construction of an unused candidate pool.
+
+The later choice prompts use a broader thirteen-source numerical pool,
+combining the specified capacity sources. Pool generation and row replacement
+are distinct operations. The complete source packs and their ordering are
+recorded in the archive.
+
+\subsection{Confidence and candidate-order selection}
+
+\paragraph{Capacity confidence.}
+\textit{Candidate construction:} The prompt requests one choice from the supplied coordinate pool.
+The parser takes the first parsed item, requires it to be in the pool, and
+ignores any additional items. This parser is also used for area and
+order-varied capacity selection.\par
+\textit{Frozen acceptance and effect:} Replace with that one item only when the final nonempty-list decision token
+has log probability $\geq-0.0001$\par
+
+\paragraph{Order-varied capacity.}
+\textit{Candidate construction:} Original candidate order and two deterministic
+rotations\par
+\textit{Frozen acceptance and effect:} Count only in-pool choices with margin
+$\geq22.4921875$ across original/rotated orders. Accept the uniquely
+most-supported value with support $\geq1$; a tie or no qualifying vote
+preserves the input. One qualifying vote suffices; cross-order agreement is
+not required.\par
+
+For each token overlapping the selected answer, the margin is the chosen
+token's log probability minus the largest alternative log probability returned
+in the provider's top-token list. Only finite margins are averaged. A missing
+usable feature cannot pass the corresponding threshold. The selectors use
+Fireworks with temperature zero, provider fallback disabled, and completion
+log probabilities enabled. A confident model answer can still be factually wrong.
+
+\section{Geographic Area}
+
+\paragraph{Twelve-format area.}
+\textit{Candidate construction:} Temporal, geometry, gazetteer/prefill, Wikipedia-like,
+native-unit, coordinate, and core numeric surfaces\par
+\textit{Frozen acceptance and effect:} Cluster at 5\%; use a
+strict in-pool, no-demonstration choice only at
+\code{answer_mean_margin} $\geq20.77343735098843$\par
+
+The twelve representations are distinct prompting formats, not statistically
+independent measurements. Numerical candidates are generated from recalled
+temporal, geometric, gazetteer, Wikipedia-like, native-unit, coordinate, and
+direct-answer records. The model selects a listed candidate without
+demonstrations; the fixed answer-margin rule determines whether it replaces
+the incoming answer. A rejected choice preserves that answer. The same
+token-margin definition and pinned serving configuration described for
+capacity apply here. Exact prompt texts and candidate ordering are preserved
+in the request packs.
+
+\section{Land Borders and City of Death}
+
+Borders begin with the shared direct set prompt. For every generated edge
+$A\rightarrow B$, a reverse proposal $B\rightarrow A$ is eligible only when
+both countries are task subjects and that exact reverse string is absent.
+Three fixed Muse roles---political-boundary editor, physical cartographer, and
+legal-geography auditor---return strict BORDER or NOT\_BORDER decisions.
+Only three BORDER decisions append the proposed neighbor; otherwise the row
+is preserved. The calls use Fireworks, temperature zero, and disabled provider
+fallback. Exact-string absence is not entity-level absence: an accepted name
+can duplicate an existing entity under a different alias.
+
+City of death uses only the shared direct locality-or-abstain prompt and
+conservative parsing. No additional completion or verification layer changes
+this relation. A returned district or broader locality is not automatically
+converted into the correct city.
+
+\section{Development Protocol and Call Accounting}
+
+Each deployed policy was specified and checked on released train before its
+target-split execution.  Target rows were excluded from demonstrations where
+relevant, and no validation row was accepted, reverted, or repaired
+individually.  Complete-system validation was observed repeatedly, so the
+main paper's cumulative trace documents development rather than estimating isolated
+causal effects.
+
+Train-neutral or leave-one-out-negative alternatives were not transferred.
+Rejected experiments are not required by, and do not enter, the final replay.
+Fine-grained train diagnostics remain available in the public run reports but
+are omitted here because they are experiment history rather than part of the
+method specification.
+
+
+
+\subsection{Training-side evidence}
+
+Secondary stock support improves released-train stock F1 from .755 to .771.
+The first capacity confidence threshold improves the 69 coordinate-matched
+rows under strict leave-one-row-out evaluation from .25604 to .26087 and is
+selected in 68/69 folds.  The area margin rule improves strict leave-one-row-out
+area F1 from .81 to .82 and is selected in 99/100 folds.  The order-varied
+capacity rule reaches .27536 in leave-one-row-out evaluation and is selected in
+68/69 folds.  The border verifier produces 24 true positives, no false
+positives, eight true negatives, and no false negatives on released train.
+Neither validation gold nor evaluator output appears in a model payload.
+
+Validation scores were nevertheless observed after complete frozen
+transformations, so development is adaptive.  Source-consensus components are
+associated with the first cumulative validation change; numeric confidence and
+order gates with the largest later changes; and reciprocal verification with
+the final .691599 value.  This trajectory is development evidence, not a
+held-out estimate or an estimate of isolated causal effects.
+
+
+
+\subsection{Core inference settings}
+
+Core direct and four-frame award calls use temperature 0, top-p 1, reasoning
+effort \code{low}, and maximum 4,096 non-award or 8,192 award tokens.  Award-year
+calls use temperature 0.35, top-p 0.95, and 8,192 tokens.  Counter-anchor calls
+use temperature 0, top-p 1, and a 4,096-token API ceiling.  Award-era calls use
+temperature 0.2, top-p 1, reasoning effort \code{low}, and an 8,192-token API
+ceiling.  Stock RDF calls use temperature 0, top-p 1, reasoning effort
+\code{low}, and a 512-token API ceiling.  Each request has a
+360-second timeout and two retries; failed coverage is reconciled and retried
+once.  Assembly requires exactly one response for every materialized request.
+Capacity self-adjudication also uses temperature 0, top-p 1, reasoning effort
+\code{low}, and a 512-token ceiling.
+
+\subsection{Call coverage and runtime}
+
+The retained core rows use 817 validation and 811 test calls: awards 185/181,
+stock 100/100, borders 68/67, area 100/100, capacity 264/263, and city of death
+100/100. The earlier direct-generation stage instead makes 852/850 calls,
+including 200 stock calls later superseded by 100 ticker-based calls and only
+120 initial award calls before continuations. These totals refer to different
+stages; neither is a whole-system cost estimate.
+
+\begin{center}\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrrrr}
+\toprule
+Split & Calls & Tries & Sum (s) & Max (s) \\
+\midrule
+Val. & 817 & 847 & 4,753.005 & 116.198 \\
+Test & 811 & 840 & 4,397.442 & 34.608 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These retained-core figures are an archive audit, preserved as
+\code{execution_accounting.json}; they are not regenerated by the prediction
+replay's final PASS assertion.  The latency column sums per-request elapsed times and is not wall-clock runtime
+because calls were concurrent.  Archived response objects do not contain
+provider billing token counts or charged amounts, so an exact historical cost
+cannot be reconstructed without the private account ledger.  Token ceilings alone do not determine actual billing.
+
+The verification and set-completion layers comprise 2,917 successful test
+calls: 310 for secondary
+listings and identity pruning, 40 geographic award shards, 71 coordinate
+capacity surfaces, 143 source-semantic award checks, 786 dual-witness award
+checks, 120 given-name checks, 17 capacity-confidence choices, 1,375 area
+surface and selector calls, 34 rotated capacity choices, and 21 reciprocal
+border checks.  DeepInfra, Together, and Fireworks are serving routes for the
+same Muse model.  Response metadata confirms Muse for every archived call; an
+obsolete exporter label in one area request pack is overridden by the public
+fresh-call driver and did not determine the served model.
+
+\section{Complete Final-System Row Traces}
+
+\input{verified_traces.tex}
+
+\section{Reproducing the Submission}
+
+\subsection{Exact final-system rebuild}
+
+From a clean checkout, one command first bootstraps the four pinned Python
+packages if needed, then executes the complete final pipeline from archived
+model records and verified deterministic components, validates the official
+test schema and order, and creates the exact submitted ZIP:
+
+\begin{verbatim}
+bash reproduce_improved_submission.sh /tmp/muselist-improved-replay
+\end{verbatim}
+
+An independent clean temporary-directory replay produced the submitted 475-row
+prediction file and one-member ZIP byte-for-byte.  The command exits nonzero on
+any artifact, schema, order, or package mismatch.  The machine-readable
+manifest maps every semantic component to its handoff, prompt pack, raw
+responses, input, deterministic transformer, output, and evaluator report.
+Codabench submission 890031 evaluated this frozen package and reports
+displayed macro-F1 0.6700.  The score is release metadata: local replay proves
+artifact identity but cannot recompute hidden-label evaluation.
+
+\subsection{Partial fresh-response regeneration}
+
+The independent fresh-response audit is invoked from the repository root with:
+
+\begin{verbatim}
+export LMKBC_API_BASE=https://openrouter.ai/api/v1
+export LMKBC_API_KEY=...
+python3 dataset2026/reproduction/\
+  muse_glimmer30b_improved_candidate/rerun_model_calls.py \
+  --output-dir /tmp/muselist-fresh-calls --resume
+\end{verbatim}
+
+The driver reads the public call manifest and executes every verification and
+set-completion prompt pack with a global Muse-model override, explicit provider
+order, disabled fallback, temperature zero, recorded token ceiling, and the
+recorded reasoning and log-probability options.  The 811 core-generation test
+calls are not part of this fresh-response driver.  Credentials are accepted only through environment
+variables and are not written to the repository.  A \code{--plan-only} mode
+prints the complete 2,917-call schedule without network access.
+
+The frozen request packs contain no target labels or evaluator output.  This
+mode regenerates fresh responses and tests whether the same prompts remain
+stable under a new hosted-model execution; it does not yet assemble those new
+responses into a fresh prediction and does not promise the historical response
+bytes or validation score.  Exact artifact reproduction uses the archived
+command above.  
+
+The response writer records request IDs, returned provider/model metadata,
+attempt counts, elapsed time, reasoning text when supplied, completion
+log-probabilities when requested, and usage fields when the provider supplies
+them.  Resume skips only already recorded request IDs.  A fast contract test
+plus the complete archived-response regression is available as:
+
+\begin{verbatim}
+bash test_reproduction_contract.sh
+\end{verbatim}
+
+The full regression executes every archived component, then checks the final
+prediction and ZIP identities.  It does
+not turn a fresh provider rerun into an exact reproduction: new responses,
+validation score, and test ZIP may differ.
+
+
+
+\subsection{Artifact navigation}
+The repository at \releaseurl{} contains the reproduction root under
+\path{dataset2026/reproduction/}. Canonical request packs specify system and
+user messages, assistant prefixes, model/provider settings, token limits,
+request IDs, and dependencies. The core archive contains shared prompts and
+responses; the final-method bundle contains later-stage packs, responses,
+policy provenance, and independently stored stage outputs. The entry-point
+script resolves both automatically.
+
+The released code and bundled task material retain their licenses and
+attributions in the repository's NOTICE. Model responses are distributed as
+experiment records. Credentials for optional fresh calls are supplied through
+environment variables, not stored in the archive.
+\end{document}

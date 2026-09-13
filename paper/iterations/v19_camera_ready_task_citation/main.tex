@@ -1,0 +1,430 @@
+\documentclass[11pt]{article}
+\ifdefined\MUSEANONYMOUS
+  \usepackage[review]{acl}
+\else
+  \usepackage{acl}
+\fi
+\usepackage{newtxtext,newtxmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{latexsym}
+\usepackage{url}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{balance}
+\usepackage{float}
+\usetikzlibrary{arrows.meta,positioning,fit}
+
+\title{MuseList: Confidence-Gated Multi-Surface Recall for Closed-Book Knowledge Base Construction}
+\ifdefined\MUSEANONYMOUS
+  \author{Anonymous submission}
+  \newcommand{\releaseurl}{Repository URL withheld for anonymous review}
+\else
+  \author{Adrian Zimmermann \\
+    Technische Universit\"at Dresden, ScaDS.AI Dresden/Leipzig \\
+    \texttt{adrian.zimmermann@mailbox.tu-dresden.de}}
+  \newcommand{\releaseurl}{\url{https://github.com/UnGast/muselist-lmkbc2026}}
+\fi
+
+\begin{document}
+\raggedbottom
+\maketitle
+
+\begin{abstract}
+Knowledge base construction requires complete answer sets, not just one
+plausible fact. We present \textsc{MuseList}, a closed-book system for the
+six-relation AKBC Shared Task 2026. A single open-weight 29.8B-parameter Muse
+Glimmer model generates candidate answers in several formats, such as
+recipient lists, recipient--year tables, and venue records. All such records
+are model-generated; the system retrieves no external documents.
+Relation-specific rules combine these candidates, select numerical answers
+using token-level confidence signals, and check proposed reciprocal borders
+with three separately prompted roles. The complete system scores 0.6700
+hidden-test macro-F1 and ranks fourth among twelve systems. Its development
+validation score is 0.69160; this split informed method selection and is not
+an untouched evaluation. We describe the method and release an archive that
+reconstructs the scored submission exactly. Fresh-call support is separate
+and partial: it regenerates later-stage responses, not an end-to-end submission.
+\end{abstract}
+
+\section{Introduction}
+
+Language-model knowledge probing commonly asks whether a model can produce or
+rank a known fact \citep{petroni2019language,jiang2020know}.  LM-KBC instead
+asks for the complete object set of each subject--relation pair
+\citep{alivanistos2022prompting,kalo2025challenge}.  Correct cardinality may be
+zero, one, or hundreds: hallucinations lower precision, omissions lower recall,
+and the best behavior for a country border differs sharply from that for an
+award with a century of recipients.  The 2026 task additionally forbids web
+retrieval and extra training and caps the sum of inference-time neural
+parameters at 32B \citep{lmkbc2026}.
+
+Our approach separates two problems: eliciting candidate facts and deciding
+which candidates to retain. Instead of repeating one question, we ask the
+same model to produce different structured representations. For an award,
+for example, one prompt requests a recipient list and another requests a table
+of recipients and years. We call these prompting formats \emph{surfaces}.
+They are cues for generation, not retrieved sources or independent factual
+evidence. Agreement between calls can be useful, but the same model may repeat
+the same error.
+
+Different relations need different acceptance rules. Long award lists benefit
+from partitioning the recall task; numerical relations require choosing among
+conflicting values; land borders admit reciprocal proposals. A prediction
+that names country $B$ as a neighbor of $A$ suggests checking whether $B$ should
+also name $A$. City of death retains a direct, conservative prediction route.
+
+\textsc{MuseList} combines these relation-specific generation and acceptance
+steps in one model-based system. Our contributions are the resulting method,
+an analysis of its cumulative development and final test performance, and a
+public archive linking model requests and responses to the scored output.
+
+\section{Related Work}
+
+Prompt wording and answer extraction materially affect factual knowledge
+exposed by a fixed language model \citep{jiang2020know,
+alivanistos2022prompting,ghosh2023limits}.  Self-consistency samples multiple
+reasoning paths and aggregates agreement \citep{wang2023selfconsistency}; our
+structured-output consensus similarly reuses one model, but varies output format and
+conditions acceptance on typed records rather than unconstrained prose.
+
+Recent LM-KBC systems make relation-specific policies central.  ReWiSe uses
+relation-wise self-consistency and generated reasoning traces
+\citep{albert2025rewise}.  Divide-and-conquer systems separate candidate
+generation, refinement, and relation-specific extraction
+\citep{he2025selfrag}.  Other shared-task papers study compact prompting and
+quantization \citep{sam2025quantized} or reuse one model as generator and
+judge \citep{clay2025judge}.  These works motivate explicit call schedules,
+prompt examples, and relation-level analysis.  Our setting differs in two
+important ways: external retrieval is prohibited in 2026, and all distinct
+neural components must fit a summed 32B budget.
+
+Our source-form prompts ask the model to complete text resembling RDF, a
+table, or a URL. The system never opens those URLs or queries a knowledge
+base. This is structured generation conditioned on the task and permitted
+training examples, rather than retrieval of external evidence.
+
+\section{Task and Constraints}
+
+Each input row contains \texttt{SubjectEntity}, one of six relations, and an
+empty \texttt{ObjectEntities} list.  The relations are award recipient, stock
+exchange, land border, area, venue capacity, and city of death.  We use the
+post-disambiguation August release: train has 477 rows and validation and test
+have 475 rows each (validation/test capacity counts are 97/98)
+\citep{lmkbcdataset2026}.  Predictions retain exact
+input order and contain unique strings.  The official evaluator computes
+precision, recall, and F1 per row and macro-averages across rows.  It uses
+maximum bipartite alias matching after Unicode normalization and normalized
+deduplication; numeric area and capacity predictions match within 5\%
+relative tolerance.
+
+Our only neural component is Muse Glimmer 30B, accessed through OpenRouter.
+The public weight repository reports approximately 29.8B parameters and an
+Apache-2.0 license \citep{musecard,openroutermuse}. DeepInfra, Together, and
+Fireworks are serving routes for that model, not additional models. Provider
+fallback is disabled. We use no external retrieval, additional model training,
+test labels, or manual factual corrections. Released-train labels supply
+demonstrations and training-side policy selection; exact target keys are
+excluded from demonstration selection. The appendix records the model route
+and inference settings.
+
+\paragraph{Why Muse Glimmer?}
+Muse met the parameter and licensing constraints, supported long structured
+outputs needed for award enumeration, and was available with provider pinning.
+Released-train probes produced usable JSON, ticker, TSV, wikitext, and table
+completions. We therefore fixed this model and studied prompting and
+aggregation. This was an engineering choice, not a controlled comparison
+establishing that Muse was the best eligible model.
+
+\section{System}
+
+\begin{figure*}[t]
+\centering
+\small
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=1pt,align=center,minimum height=8mm,inner sep=3pt},
+  arr/.style={-{Stealth[length=1.6mm]},thick},
+  opt/.style={box,fill=blue!4}, node distance=6mm and 7mm]
+\node[box,text width=2.1cm] (input) at (0,0) {Official subject--relation row};
+\node[opt,text width=4.4cm] (calls) at (4.1,0) {Relation-specific Muse calls\\Direct recall, source partitions,\\numeric pools, reciprocal queries};
+\node[box,text width=2.6cm] (parse) at (8.3,0) {Typed parsing and normalization};
+\node[box,text width=2.5cm] (gate) at (11.6,0) {Applicable support, confidence, order, or unanimity gates};
+\node[box,text width=5.5cm] (merge) at (7.0,-1.7) {Accept: append or replace as specified\\Reject/invalid: preserve incoming row};
+\node[box,text width=2.6cm] (out) at (1.7,-1.7) {Restore order, check schema, write ZIP};
+\draw[arr] (input)--(calls);
+\draw[arr] (calls)--(parse);
+\draw[arr] (parse)--(gate);
+\draw[arr] (gate.south) |- (merge.east);
+\draw[arr] (merge)--(out);
+\end{tikzpicture}
+\caption{Execution data flow for \textsc{MuseList}.  All blue boxes call
+the same Muse model; source-shaped strings are never dereferenced.  Candidate
+generation and acceptance are separate, and failure of a gate preserves the
+incoming complete row.  The appendix expands every relation-specific call and
+acceptance path.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Common inference and parsing}
+Direct prompts establish initial answer sets. They contain the subject, a
+relation instruction, a natural-language question, demonstration examples,
+and an output schema. Stock, borders, and capacity use the first five eligible
+training rows for that relation; area and city of death use five examples
+selected for lexical relevance and output diversity. Awards use complementary
+recall instructions and recipient--year records. The stock route ultimately
+uses a ticker-based primary-exchange prompt, followed by secondary-listing recall.
+
+The parser extracts JSON or typed records, removes empty markers, and merges
+duplicate strings after case folding, Unicode decomposition, punctuation
+removal, and whitespace normalization. It retains the first display form.
+Numeric relations retain parseable numbers. Final assembly checks the required
+keys, object strings, and row order before writing the submission.
+
+\subsection{Relation policies}
+An acceptance rule, or \emph{gate}, determines whether generated evidence adds
+objects, replaces the current answer set, or leaves it unchanged.
+Table~\ref{tab:policy} summarizes the rules. Not all require repeated support:
+some enumeration stages retain every syntactically valid candidate. Rejected
+selection and verification steps preserve their immediate input, not
+necessarily the original direct answer.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{6.8cm}>{\raggedright\arraybackslash}p{2.0cm}@{}}
+\toprule
+Relation & Candidate source & Acceptance and action & Signal \\
+\midrule
+Award & Lists, tables, and partitioned recall & Combine initial lists; apply the list-table replacement gate; prune aliases and append later support-qualified names & Parsing, length, support \\
+Stock & Ticker-based primary listing; three secondary-listing roles & Generate the primary exchange; append a secondary exchange at normalized support $\geq2/3$ & Cross-role support \\
+Borders & Missing reciprocal graph edge & Append after three unanimous land-border classifications & Unanimity \\
+Area & Twelve numeric representations and an in-pool choice & Cluster candidates at 5\%; replace the current answer with a selected value only at margin $\geq20.7734$ & Token margin \\
+Capacity & Coordinate surfaces and candidate-order variants & Nonempty surface union replaces the row; subsequent confidence and margin choices replace or preserve it (\S4.4) & Parsing, confidence, margin \\
+Death locality & Direct locality or abstention & Normalize one locality conservatively; allow empty & Direct output \\
+\bottomrule
+\end{tabular}
+\caption{Final relation policy matrix.  Every neural call uses the same Muse
+model; thresholds were selected on released train.}
+\label{tab:policy}
+\end{table*}
+
+\subsection{Source-diverse set completion}
+For stock exchanges, a listing-code prompt asks Muse to recall a company's
+exchange-qualified ticker internally and return the exchange name. Three
+further prompts ask for secondary listings using annual-report, market-data,
+and security-master formats. Only exchanges appearing in at least two of
+these outputs are appended. These are model-generated views, not documents
+retrieved from financial sources.
+
+For awards, the system first combines recipient lists and recipient--year
+records, then asks for additional names through list continuations and
+alternative table formats. Temporal, geographic, and given-name partitions
+divide long recall tasks into smaller ones. Further prompts generate
+award-edition and issuer records associated with candidates. Two groups of
+checking prompts (``witness families'') require agreement on an award edition
+and selection of the target award over alternatives, respectively.
+Their prescribed support rules determine which candidates are added. A
+separate identity-grouping call, with the award title withheld, removes
+duplicate name variants within each answer set.
+
+Before identity pruning and the later geographic, issuer, witness, and
+given-name additions, one award route asks the model to name a Wikipedia-style recipient-list page
+and then generate its table from memory. It replaces the incoming set only
+when the generated title has the required list prefix and at least 50 unique
+recipients parse. The page is never opened. This length rule is not evidence
+that the generated list is complete or correct.
+
+\subsection{Confidence-gated numeric choice}
+
+For capacity, prompts first recall venue coordinates and use those generated
+coordinates to elicit venue-record values. A nonempty union of these surface
+outputs replaces the preceding capacity set; if empty, that set is retained.
+Later choice prompts use a broader pool assembled from thirteen numerical
+sources. Muse must choose a listed value or abstain.
+We retain a first-pass choice only when the final nonempty-list decision token
+has log probability at least $-0.0001$.  A later gate repeats the decision under
+two deterministic rotations. It counts only in-pool choices with mean token
+margin at least 22.4922 and accepts the uniquely most-supported value;
+one qualifying vote suffices, whereas a tie preserves the input.
+For each token overlapping the rendered answer,
+the margin is its log probability minus that of the highest-scoring alternative
+returned in the provider's token-score list; finite margins are averaged
+across answer tokens.  A
+rejected later gate preserves its immediate input, including any accepted
+first-pass choice.  For area, twelve distinct prompting formats---for
+example native units, geometry, gazetteer, temporal and coordinate
+surfaces---are clustered under the official 5\% tolerance.  A no-demonstration
+in-pool choice replaces its input only above mean token margin 20.7734.  All thresholds
+are fixed by strict leave-one-row-out train selection. Token scores are
+selection signals, not calibrated probabilities of factual correctness.
+
+\subsection{Reciprocal-border verification}
+
+From the current border predictions we derive only missing reciprocal edges:
+if $A$ predicts $B$, both occur as task subjects, and $B$ does not predict
+$A$, then $B\rightarrow A$ becomes a candidate.  Three fixed Muse roles---a
+political-boundary editor, physical cartographer, and legal-geography
+auditor---separately return \texttt{BORDER} or \texttt{NOT\_BORDER} at
+temperature zero.  The exact pair is appended only under $3/3$ agreement.  On
+released train the gate yields 24 true positives, no false positives, eight
+true negatives, and no false negatives, including unanimous rejection of the
+false Qatar--United Arab Emirates proposal.  Frozen validation adds South
+Ossetia to Russia and Palestine to Jordan.
+
+\section{Experimental Protocol}
+Proposed components are checked on released training data before transfer.
+Candidate prompts, parsers, thresholds, and acceptance criteria are fixed
+before the corresponding validation or test run. A transformation is applied
+to the entire split: individual validation rows are not accepted, reverted,
+or repaired after inspecting their labels. A favorable in-sample slice alone
+is insufficient; train-neutral or leave-one-out-negative alternatives are rejected.
+
+We nevertheless observed complete-system validation scores repeatedly and used
+them to select configurations. Validation therefore measures development
+performance, not an untouched generalization estimate. Table~\ref{tab:development}
+records this cumulative process rather than controlled component ablations.
+
+The development analysis does not use intermediate test submissions as
+experimental evidence. The final test configuration was fixed before submission. One documented
+validation/test prompt difference concerns award-list traversal: test uses a
+train-qualified oldest-first variant, while the reported validation artifact
+retains the earlier prompt. The acceptance rule is shared; the appendix and
+archive specify both exact configurations. Codabench evaluates the final
+475-row test submission and provides aggregate relation metrics, not private
+row-level labels.
+
+\section{Results}
+The final system scores 0.6700 hidden-test macro-F1 and ranks fourth among
+twelve systems in the official leaderboard \citep{lmkbc2026results}.
+Table~\ref{tab:main} gives its test precision, recall, and F1 alongside
+development-validation F1. Scores are averaged over rows, not equally over the
+six relations; award enumeration contributes ten rows despite its long answer lists.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{lrrrr}
+\toprule
+Relation & Test P & Test R & Test F1 & Val. F1 \\
+\midrule
+Award recipient & .4574 & .3345 & .3557 & .2496 \\
+Stock exchange & .8900 & .9123 & .8400 & .8333 \\
+Land borders & .9823 & .9683 & .9652 & .9953 \\
+Area & .8600 & .8500 & .8500 & .8500 \\
+Capacity & .3980 & .2449 & .2449 & .3608 \\
+Death locality & .8800 & .6100 & .5700 & .5500 \\
+\midrule
+All rows & .7840 & .6936 & .6700 & .6916 \\
+\bottomrule
+\end{tabular}
+\caption{Final-system test results from Codabench, with development-validation
+F1 for context. Each split has 475 rows. Validation informed development,
+and the award traversal prompt differs between splits (\S5).}
+\label{tab:main}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Cumulative development configuration & Val. F1 \\
+\midrule
+Initial generation and selection & .66756 \\
+Secondary listings + award identity pruning & .67376 \\
+Geographic award partitions & .67384 \\
+Coordinate-based capacity replacement & .67524 \\
+Further source/witness award consensus & .67530 \\
+Capacity answer-confidence gate & .68302 \\
+Twelve-surface area selection & .68933 \\
+Order-varied capacity selection & .69144 \\
+Reciprocal-border verification & .69160 \\
+\bottomrule
+\end{tabular}
+\caption{Cumulative development trace with semantic component names.  Values
+were observed adaptively and are descriptive, not isolated causal effects.}
+\label{tab:development}
+\end{table}
+
+\section{Analysis and Discussion}
+The largest increases in the cumulative validation trace coincide with
+confidence-based numerical selection. Smaller changes accompany additional
+set-completion prompts and reciprocal-border verification. These observations
+help describe development, but cannot establish the isolated contribution or
+necessity of any component: configurations were added sequentially and chosen
+using repeatedly observed validation performance. Several additional prompt
+panels, omission audits, and numerical aggregation rules failed training-side
+checks and were excluded.
+
+On hidden test, capacity has the lowest F1 (.2449). One possible failure mode
+is a confident historical or configuration-specific capacity rather than the
+target value; aggregate test metrics alone do not diagnose this cause.
+Award recall (.3345) is lower than precision (.4574), indicating that
+missing recipients remain a substantial problem; long lists and name variants
+also create opportunities for false positives. City-of-death recall (.6100)
+is lower than precision (.8800), consistent with its conservative output policy.
+
+Border prediction is strongest overall, but exact-string reciprocity has a
+limitation: a proposed reverse edge can name an entity already present under
+another alias. Inspection of generated test outputs found that six of seven
+accepted additions were alternate names for already predicted entities. This
+is an output-identity observation, not a claim about private test labels or a
+measured test-score contribution.
+
+\section{Reproducibility}
+The public archive provides exact requests, raw responses, deterministic
+transformations, and intermediate outputs. From a clean checkout,
+\texttt{bash reproduce\_improved\_submission.sh OUTPUT} reconstructs the
+submitted 475-row prediction and ZIP byte-for-byte from archived model records.
+It checks input coverage, schema, order, and artifact identity. Released
+validation labels permit local scoring; the test score cannot be independently
+recomputed because its labels are private.
+
+A separate driver can regenerate 2,917 later-stage verification and
+set-completion responses using recorded inference settings. It excludes the
+811 core-generation test calls and does not assemble newly generated responses
+into a submission. This partial fresh-call facility must not be confused with
+end-to-end fresh reproduction. Shared prompt templates, split-specific settings,
+selection rules, and complete row traces are documented in the appendix;
+the code and archived records are available at \releaseurl.
+
+\section{Limitations}
+Separate prompts to one model can share errors; neither agreement nor
+high token confidence establishes factual correctness. Source-shaped outputs
+can be stale, truncated, or noncanonical. The primary-exchange prompt is
+narrower than the task's full listing definition, although secondary-listing
+prompts seek additional exchanges. The death-city prompt can produce districts
+or broader localities that conservative normalization does not repair.
+
+Hosted inference does not expose a verifiable immutable serving revision, so
+new calls need not reproduce archived responses. Exact reconstruction applies
+to the archived submission, not a guarantee of identical fresh generations.
+No private test labels were available for row-level error analysis.
+
+\section{Ethics and GenAI Disclosure}
+
+Generated facts can be wrong and should not be treated as an authoritative
+knowledge base without verification.  The system processes public entity names
+and challenge files and makes no consequential decisions about individuals.  Generative AI
+assistance was used for experiments, code, analysis, and drafting; all scores,
+counts, and artifact identities reported here were checked against the
+archived runs and official evaluator.
+
+\section{Conclusion}
+\textsc{MuseList} scores 0.6700 hidden-test macro-F1 using one 29.8B open-weight
+model and no external retrieval. It combines structured recall formats with
+relation-specific aggregation and numerical selection rules. Its development
+trace motivates further controlled comparisons of elicitation and selection.
+The released archive enables exact reconstruction of the scored
+submission and inspection of every retained transformation.
+
+\setlength{\bibsep}{0pt}
+\balance
+\bibliography{references}
+
+\end{document}

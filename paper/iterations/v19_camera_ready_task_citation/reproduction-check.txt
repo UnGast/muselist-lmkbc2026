@@ -1,0 +1,2634 @@
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.306s
+
+OK
+{
+  "input": "/private/tmp/muselist-fresh-v15-contract/validation/subjects_only.jsonl",
+  "input_sha256": "ad67252b956492a80d71319a1d819657d449181102b31ac4c7ab596dd625625c",
+  "train": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/train.jsonl",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "output": "/private/tmp/muselist-fresh-v15-contract/validation/base/base_v7/base_v6/base_v5/packs/source_direct.pack.jsonl",
+  "output_sha256": "7576eb279f0d7fead80d5b0c7e4cb5449cbb1b7d81637fdbcb0e10ddb8acc48e",
+  "selections": "/private/tmp/muselist-fresh-v15-contract/validation/base/base_v7/base_v6/base_v5/packs/source_direct.pack.selections.jsonl",
+  "selections_sha256": "568a4c950a9b04cbc378e3ca4748cb1a617198181d92e0db4fcdce686b9274b7",
+  "model": "meta/muse-glimmer-30b",
+  "relation_modes": {
+    "companyTradesAtStockExchange": "direct",
+    "countryLandBordersCountry": "direct",
+    "hasCapacity": "direct"
+  },
+  "strategy": "source",
+  "few_shot": 5,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 4096,
+  "request_count": 265,
+  "selection_rule": "Exact target SubjectEntity/Relation keys are excluded before deterministic ranking."
+}
+{
+  "input": "/private/tmp/muselist-fresh-v15-contract/validation/subjects_only.jsonl",
+  "input_sha256": "ad67252b956492a80d71319a1d819657d449181102b31ac4c7ab596dd625625c",
+  "train": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/train.jsonl",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "output": "/private/tmp/muselist-fresh-v15-contract/validation/base/base_v7/base_v6/base_v5/packs/relevant_diverse_direct.pack.jsonl",
+  "output_sha256": "e5747b5361592447bd08e65d4f1774bec47e154d1b9b94fdc6aac0f72412d9e5",
+  "selections": "/private/tmp/muselist-fresh-v15-contract/validation/base/base_v7/base_v6/base_v5/packs/relevant_diverse_direct.pack.selections.jsonl",
+  "selections_sha256": "a7d02d401a801f976e9cb7820cf3b0e9821973ede41be8f3a39f6f6e8afcf7a1",
+  "model": "meta/muse-glimmer-30b",
+  "relation_modes": {
+    "hasArea": "direct",
+    "personHasCityOfDeath": "direct"
+  },
+  "strategy": "relevant_diverse",
+  "few_shot": 5,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 4096,
+  "request_count": 200,
+  "selection_rule": "Exact target SubjectEntity/Relation keys are excluded before deterministic ranking."
+}
+{
+  "input": "/private/tmp/muselist-fresh-v15-contract/validation/subjects_only.jsonl",
+  "input_sha256": "ad67252b956492a80d71319a1d819657d449181102b31ac4c7ab596dd625625c",
+  "train": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/train.jsonl",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "output": "/private/tmp/muselist-fresh-v15-contract/validation/base/base_v7/base_v6/base_v5/packs/award_long_precise_4frame.pack.jsonl",
+  "output_sha256": "cb64b9d3402e35f07a29275730886725396e2de62b6993fd321f36e06e26a893",
+  "selections": "/private/tmp/muselist-fresh-v15-contract/validation/base/base_v7/base_v6/base_v5/packs/award_long_precise_4frame.pack.selections.jsonl",
+  "selections_sha256": "65bdf33899ed572c18462617f622097457cf94dab3d4e79ab5e64e96ba4a642a",
+  "model": "meta/muse-glimmer-30b",
+  "relation_modes": {
+    "awardWonBy": "award_long_precise"
+  },
+  "strategy": "source",
+  "few_shot": 5,
+  "samples": 4,
+  "temperature": 0.0,
+  "max_tokens": 8192,
+  "request_count": 40,
+  "selection_rule": "Exact target SubjectEntity/Relation keys are excluded before deterministic ranking."
+}
+Wrote 30 requests for 10 awards to /private/tmp/muselist-fresh-v15-contract/validation/base/base_v7/base_v6/base_v5/packs/award_year.pack.jsonl
+{
+  "purpose": "Train-only same-model counter-anchored candidate-generation gate.",
+  "input": "/private/tmp/muselist-fresh-v15-contract/validation/subjects_only.jsonl",
+  "input_sha256": "ad67252b956492a80d71319a1d819657d449181102b31ac4c7ab596dd625625c",
+  "baseline": "/private/tmp/muselist-fresh-v15-contract/validation/base/base_v7/base_v6/base_v5/base_v4.predictions.jsonl",
+  "baseline_sha256": "47078688a5f3381961571069d36e04c61a2d42b998cb5de45817b7eba729aaca",
+  "relations": [
+    "hasCapacity"
+  ],
+  "frames": [
+    "counter_anchor"
+  ],
+  "offset": 0,
+  "limit": 0,
+  "model": "meta/muse-glimmer-30b",
+  "request_count": 97
+}
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v5-evidence-unions",
+  "split": "validation",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/private/tmp/muselist-fresh-v15-contract/validation/subjects_only.jsonl",
+  "input_sha256": "ad67252b956492a80d71319a1d819657d449181102b31ac4c7ab596dd625625c",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "6ddd6507f8904959d73ce71545a58145eb429aea15e7201705161d92708aeb08",
+  "submission_zip_sha256": "2b3ab091cc3e8eb640dc83ae80b38ccc896557009a137e30c638f893bb466dae",
+  "packs": {
+    "award_long_precise_4frame.pack": "cb64b9d3402e35f07a29275730886725396e2de62b6993fd321f36e06e26a893",
+    "award_long_precise_4frame.pack.selections": "65bdf33899ed572c18462617f622097457cf94dab3d4e79ab5e64e96ba4a642a",
+    "award_year.pack": "5649c5b1a6b2076e0ce1ffd53f998df564829375f185aaaba8eac3cb5c0f7851",
+    "capacity_counter.pack": "d1f74ff76bff069f1de0a9d08b68e27301b59fabe27a6b09a522b62efce093fd",
+    "nonaward.pack": "6ffbb215f3aa18b0a8e720c6e5a03b06b0dd9c30fc0b302d73ae491a4d6bd51e",
+    "relevant_diverse_direct.pack": "e5747b5361592447bd08e65d4f1774bec47e154d1b9b94fdc6aac0f72412d9e5",
+    "relevant_diverse_direct.pack.selections": "a7d02d401a801f976e9cb7820cf3b0e9821973ede41be8f3a39f6f6e8afcf7a1",
+    "source_direct.pack": "7576eb279f0d7fead80d5b0c7e4cb5449cbb1b7d81637fdbcb0e10ddb8acc48e",
+    "source_direct.pack.selections": "568a4c950a9b04cbc378e3ca4748cb1a617198181d92e0db4fcdce686b9274b7"
+  },
+  "responses": {
+    "award.responses": "7f6a2fab00e65ac86648b26cf58431dbf2e58149e703754a3d2ad021b9f770dd",
+    "award_year.responses": "174ed70668c3b435f4c8d553912c0a4e876ccd54228978e23529c4124357ddcb",
+    "capacity_counter.responses": "077234f297536c7548dcfac7ef5d1b6245baba077c4d2cb938eed8c419be8549",
+    "nonaward.responses": "9584283e125e9bf880be5b7789a014af144bcd215b5403875a8e90d1c8f88c1e"
+  },
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 68,
+      "hasArea": 100,
+      "hasCapacity": 97,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 150,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  },
+  "metrics": {
+    "awardWonBy": {
+      "macro-p": 0.4,
+      "macro-r": 1.0,
+      "macro-f1": 0.4,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 30.3,
+      "#empty preds": 4
+    },
+    "companyTradesAtStockExchange": {
+      "macro-p": 0.51,
+      "macro-r": 1.0,
+      "macro-f1": 0.51,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 0.56,
+      "#empty preds": 51
+    },
+    "countryLandBordersCountry": {
+      "macro-p": 0.2647058823529412,
+      "macro-r": 1.0,
+      "macro-f1": 0.2647058823529412,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 2.6176470588235294,
+      "#empty preds": 18
+    },
+    "hasArea": {
+      "macro-p": 0.01,
+      "macro-r": 1.0,
+      "macro-f1": 0.01,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 0.99,
+      "#empty preds": 1
+    },
+    "hasCapacity": {
+      "macro-p": 0.14432989690721648,
+      "macro-r": 1.0,
+      "macro-f1": 0.14432989690721648,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 0.9175257731958762,
+      "#empty preds": 14
+    },
+    "personHasCityOfDeath": {
+      "macro-p": 0.62,
+      "macro-r": 1.0,
+      "macro-f1": 0.62,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 0.38,
+      "#empty preds": 62
+    },
+    "*** All Relations ***": {
+      "macro-p": 0.3157894736842105,
+      "macro-r": 1.0,
+      "macro-f1": 0.3157894736842105,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 1.6063157894736841,
+      "#empty preds": 150
+    }
+  }
+}
+{
+  "purpose": "Structured evidence pack for train gating or a previously frozen split transfer.",
+  "input": "/private/tmp/muselist-fresh-v15-contract/validation/subjects_only.jsonl",
+  "input_sha256": "ad67252b956492a80d71319a1d819657d449181102b31ac4c7ab596dd625625c",
+  "output": "/private/tmp/muselist-fresh-v15-contract/validation/base/base_v7/base_v6/packs/award_era.pack.jsonl",
+  "model": "meta/muse-glimmer-30b",
+  "relations": [
+    "awardWonBy"
+  ],
+  "offset": 0,
+  "limit": 0,
+  "award_eras": [
+    [
+      "pre_1950",
+      "before 1950"
+    ],
+    [
+      "1950_1979",
+      "from 1950 through 1979"
+    ],
+    [
+      "1980_1999",
+      "from 1980 through 1999"
+    ],
+    [
+      "2000_2009",
+      "from 2000 through 2009"
+    ],
+    [
+      "2010_present",
+      "from 2010 through the present"
+    ]
+  ],
+  "death_frames": {
+    "vital_record": "Reconstruct a vital-record style row and contrast birthplace with place of death.",
+    "final_event": "Reconstruct the person's final illness, accident, or last known event and identify the city where death occurred, not burial or residence.",
+    "obituary_header": "Recall an obituary-header style birth-place and death-place pair; keep unknown fields null rather than guessing."
+  },
+  "capacity_frames": {
+    "configuration_table": "Separate permanent normal, current, seated, event, temporary, and historical-maximum configurations.",
+    "venue_history": "Reconstruct the venue's opening and renovation timeline and distinguish original from later normal capacity.",
+    "record_conflict": "Resolve common capacity-record conflicts without averaging or estimating; preserve exact remembered published integers only."
+  },
+  "request_count": 50,
+  "guardrail": "No target labels enter prompts; split inputs supply subjects only. No retrieval or external facts."
+}
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v6-award-era-union",
+  "split": "validation",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/private/tmp/muselist-fresh-v15-contract/validation/subjects_only.jsonl",
+  "input_sha256": "ad67252b956492a80d71319a1d819657d449181102b31ac4c7ab596dd625625c",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "6808c7630c599cf12887c2f2c6e743a1d42a7ed13658133dab91a596702cc6a9",
+  "submission_zip_sha256": "09d4f5b060db84bb0962f10ad0a0283b4327146a9d6878fecbad136c12c26ab8",
+  "base_v5_report": "/private/tmp/muselist-fresh-v15-contract/validation/base/base_v7/base_v6/base_v5/reconstruction_report.json",
+  "award_era_pack_sha256": "082cc07d0e4b63f095e1329d6606e2079382ded13bbf5d75131ad74dbfa2867b",
+  "award_era_responses_sha256": "336a1ca13c2154c5cdfcb11796a4b9f60025c33e75a40e0602ab7ae0ec49f7c4",
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 68,
+      "hasArea": 100,
+      "hasCapacity": 97,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 150,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  },
+  "metrics": {
+    "awardWonBy": {
+      "macro-p": 0.4,
+      "macro-r": 1.0,
+      "macro-f1": 0.4,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 33.8,
+      "#empty preds": 4
+    },
+    "companyTradesAtStockExchange": {
+      "macro-p": 0.51,
+      "macro-r": 1.0,
+      "macro-f1": 0.51,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 0.56,
+      "#empty preds": 51
+    },
+    "countryLandBordersCountry": {
+      "macro-p": 0.2647058823529412,
+      "macro-r": 1.0,
+      "macro-f1": 0.2647058823529412,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 2.6176470588235294,
+      "#empty preds": 18
+    },
+    "hasArea": {
+      "macro-p": 0.01,
+      "macro-r": 1.0,
+      "macro-f1": 0.01,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 0.99,
+      "#empty preds": 1
+    },
+    "hasCapacity": {
+      "macro-p": 0.14432989690721648,
+      "macro-r": 1.0,
+      "macro-f1": 0.14432989690721648,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 0.9175257731958762,
+      "#empty preds": 14
+    },
+    "personHasCityOfDeath": {
+      "macro-p": 0.62,
+      "macro-r": 1.0,
+      "macro-f1": 0.62,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 0.38,
+      "#empty preds": 62
+    },
+    "*** All Relations ***": {
+      "macro-p": 0.3157894736842105,
+      "macro-r": 1.0,
+      "macro-f1": 0.3157894736842105,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 1.68,
+      "#empty preds": 150
+    }
+  }
+}
+Wrote 100 requests / 100 subjects to /private/tmp/muselist-fresh-v15-contract/validation/base/base_v7/packs/stock_rdf.pack.jsonl
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v7-stock-rdf-fallback",
+  "split": "validation",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/private/tmp/muselist-fresh-v15-contract/validation/subjects_only.jsonl",
+  "input_sha256": "ad67252b956492a80d71319a1d819657d449181102b31ac4c7ab596dd625625c",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "ee4c2b72d526ed68a946f12524600a955912df38b83269cf722c96df480068bb",
+  "submission_zip_sha256": "33259e360bcf94c2183c3083d2037432b9d503ce9c5a023da1c2446c57f21e4e",
+  "base_v6_report": "/private/tmp/muselist-fresh-v15-contract/validation/base/base_v7/base_v6/reconstruction_report.json",
+  "stock_rdf_pack_sha256": "c81f6dd8974c5397ae13646847bd49ee9ce3a552be23f511115d706c01ea1279",
+  "stock_rdf_responses_sha256": "8fa1c944b193a7d9b1205abd72860a95d05520ee75819ebaffb5dd2c5bd392de",
+  "stock_fallback_changed_rows": 8,
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 68,
+      "hasArea": 100,
+      "hasCapacity": 97,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 142,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  },
+  "metrics": {
+    "awardWonBy": {
+      "macro-p": 0.4,
+      "macro-r": 1.0,
+      "macro-f1": 0.4,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 33.8,
+      "#empty preds": 4
+    },
+    "companyTradesAtStockExchange": {
+      "macro-p": 0.43,
+      "macro-r": 1.0,
+      "macro-f1": 0.43,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 0.64,
+      "#empty preds": 43
+    },
+    "countryLandBordersCountry": {
+      "macro-p": 0.2647058823529412,
+      "macro-r": 1.0,
+      "macro-f1": 0.2647058823529412,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 2.6176470588235294,
+      "#empty preds": 18
+    },
+    "hasArea": {
+      "macro-p": 0.01,
+      "macro-r": 1.0,
+      "macro-f1": 0.01,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 0.99,
+      "#empty preds": 1
+    },
+    "hasCapacity": {
+      "macro-p": 0.14432989690721648,
+      "macro-r": 1.0,
+      "macro-f1": 0.14432989690721648,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 0.9175257731958762,
+      "#empty preds": 14
+    },
+    "personHasCityOfDeath": {
+      "macro-p": 0.62,
+      "macro-r": 1.0,
+      "macro-f1": 0.62,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 0.38,
+      "#empty preds": 62
+    },
+    "*** All Relations ***": {
+      "macro-p": 0.29894736842105263,
+      "macro-r": 1.0,
+      "macro-f1": 0.29894736842105263,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 1.696842105263158,
+      "#empty preds": 142
+    }
+  }
+}
+{
+  "output": "/private/tmp/muselist-fresh-v15-contract/validation/base/packs/capacity_self_choice.pack.jsonl",
+  "requests": 70,
+  "source_rows": 70
+}
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v8-capacity-self-adjudication",
+  "split": "validation",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/private/tmp/muselist-fresh-v15-contract/validation/subjects_only.jsonl",
+  "input_sha256": "ad67252b956492a80d71319a1d819657d449181102b31ac4c7ab596dd625625c",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "5b3ea058141ea1ddf5004946385272a942056b464967e882fdd703f3abd725ae",
+  "submission_zip_sha256": "5250690b073a270cb7116aa33e7168b34a5ca1668aae79cb751c7585fae81322",
+  "base_v7_report": "/private/tmp/muselist-fresh-v15-contract/validation/base/base_v7/reconstruction_report.json",
+  "direct_nonaward_responses_sha256": "9584283e125e9bf880be5b7789a014af144bcd215b5403875a8e90d1c8f88c1e",
+  "capacity_candidates_sha256": "842ef8c6a8883a3b41e1f6959745c0f63d01d52f9447e0b794577cb5d4d4a2ec",
+  "capacity_choice_pack_sha256": "03b06836138d644750d4552dcf7f08099bd59b87506ba48212d4eff713c76bfc",
+  "capacity_choice_responses_sha256": "af91c94a72f75918c0e28206c4e70154c85f82fede758f33b55f6f5cecca9310",
+  "capacity_choice_component_sha256": "7be58dbe74679bbbb903e312c862325284a06a1c64a4628405a464442cb0561d",
+  "capacity_choice_eligible_rows": 70,
+  "capacity_choice_changed_rows": 6,
+  "response_audit": {
+    "requests": 70,
+    "errors": 0,
+    "blank_final_content": 0
+  },
+  "frozen_policy": "fallback_nonempty_strict_single_listed_candidate",
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 68,
+      "hasArea": 100,
+      "hasCapacity": 97,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 142,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  },
+  "metrics": {
+    "awardWonBy": {
+      "macro-p": 0.4,
+      "macro-r": 1.0,
+      "macro-f1": 0.4,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 33.8,
+      "#empty preds": 4
+    },
+    "companyTradesAtStockExchange": {
+      "macro-p": 0.43,
+      "macro-r": 1.0,
+      "macro-f1": 0.43,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 0.64,
+      "#empty preds": 43
+    },
+    "countryLandBordersCountry": {
+      "macro-p": 0.2647058823529412,
+      "macro-r": 1.0,
+      "macro-f1": 0.2647058823529412,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 2.6176470588235294,
+      "#empty preds": 18
+    },
+    "hasArea": {
+      "macro-p": 0.01,
+      "macro-r": 1.0,
+      "macro-f1": 0.01,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 0.99,
+      "#empty preds": 1
+    },
+    "hasCapacity": {
+      "macro-p": 0.14432989690721648,
+      "macro-r": 1.0,
+      "macro-f1": 0.14432989690721648,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 0.865979381443299,
+      "#empty preds": 14
+    },
+    "personHasCityOfDeath": {
+      "macro-p": 0.62,
+      "macro-r": 1.0,
+      "macro-f1": 0.62,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 0.38,
+      "#empty preds": 62
+    },
+    "*** All Relations ***": {
+      "macro-p": 0.29894736842105263,
+      "macro-r": 1.0,
+      "macro-f1": 0.29894736842105263,
+      "micro-p": 0.0,
+      "micro-r": 1.0,
+      "micro-f1": 0.0,
+      "avg. #preds": 1.6863157894736842,
+      "#empty preds": 142
+    }
+  }
+}
+{
+  "purpose": "Released-train-only ticker/MIC intermediate-representation stock-exchange gate.",
+  "input": "/private/tmp/muselist-fresh-v15-contract/validation/subjects_only.jsonl",
+  "output": "/private/tmp/muselist-fresh-v15-contract/validation/packs/stock.pack.jsonl",
+  "output_sha256": "29d0472fa62f6f754d55ddc464f11effab9ffc7907ca108b370950bccdf38331",
+  "routes": [
+    "ticker_prefix"
+  ],
+  "subjects": 100,
+  "requests": 100,
+  "model": "meta/muse-glimmer-30b"
+}
+{
+  "purpose": "Train-gated assistant-prefill residual award recall",
+  "input": "/private/tmp/muselist-fresh-v15-contract/validation/subjects_only.jsonl",
+  "base": "/private/tmp/muselist-fresh-v15-contract/validation/stages/stock_replacement.jsonl",
+  "output": "/private/tmp/muselist-fresh-v15-contract/validation/packs/residual_1.pack.jsonl",
+  "sha256": "f438122355dea65c8ef6d9f15ea2c5ca6d429fe43892209b24cff7fc90e2e7b5",
+  "subjects": 10,
+  "requests": 10,
+  "model": "meta/muse-glimmer-30b"
+}
+{
+  "purpose": "Train-gated assistant-prefill residual award recall",
+  "input": "/private/tmp/muselist-fresh-v15-contract/validation/subjects_only.jsonl",
+  "base": "/private/tmp/muselist-fresh-v15-contract/validation/stages/residual_pass_1.jsonl",
+  "output": "/private/tmp/muselist-fresh-v15-contract/validation/packs/residual_2.pack.jsonl",
+  "sha256": "b1d8e56e021b1bcbaf43a7a151545571ba2d406e96464025a8cbc901f586bbcc",
+  "subjects": 10,
+  "requests": 10,
+  "model": "meta/muse-glimmer-30b"
+}
+{
+  "purpose": "Released-train assistant-prefill award ledger gate",
+  "input": "/private/tmp/muselist-fresh-v15-contract/validation/subjects_only.jsonl",
+  "output": "/private/tmp/muselist-fresh-v15-contract/validation/packs/syntax.pack.jsonl",
+  "sha256": "fd12452b7aee14fba83ca05dd7de552a9b2bc0b0b2af83a1f1863e70273db8d0",
+  "subjects": 10,
+  "requests": 30,
+  "model": "meta/muse-glimmer-30b",
+  "variants": [
+    "wikitext_ledger",
+    "tsv_ledger",
+    "json_ledger"
+  ],
+  "samples_per_variant": 1,
+  "temperature": 0.0
+}
+{
+  "requests": 10
+}
+{
+  "requests": 5
+}
+{
+  "input": "/private/tmp/muselist-fresh-v15-contract/test/subjects_only.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "train": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/train.jsonl",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "output": "/private/tmp/muselist-fresh-v15-contract/test/base/base_v7/base_v6/base_v5/packs/source_direct.pack.jsonl",
+  "output_sha256": "0b57d616877aef7ca699ae242e7ef614ac187da10f9c65596638d52f2319d3fd",
+  "selections": "/private/tmp/muselist-fresh-v15-contract/test/base/base_v7/base_v6/base_v5/packs/source_direct.pack.selections.jsonl",
+  "selections_sha256": "edba919a3585164583679d3a97cdf8ad1032839570a3a5c003fb9874281b23ac",
+  "model": "meta/muse-glimmer-30b",
+  "relation_modes": {
+    "companyTradesAtStockExchange": "direct",
+    "countryLandBordersCountry": "direct",
+    "hasCapacity": "direct"
+  },
+  "strategy": "source",
+  "few_shot": 5,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 4096,
+  "request_count": 265,
+  "selection_rule": "Exact target SubjectEntity/Relation keys are excluded before deterministic ranking."
+}
+{
+  "input": "/private/tmp/muselist-fresh-v15-contract/test/subjects_only.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "train": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/train.jsonl",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "output": "/private/tmp/muselist-fresh-v15-contract/test/base/base_v7/base_v6/base_v5/packs/relevant_diverse_direct.pack.jsonl",
+  "output_sha256": "95ffc57edb48920ff8f4abae83ac967182ffcd425715a209384535e9bf2fe01d",
+  "selections": "/private/tmp/muselist-fresh-v15-contract/test/base/base_v7/base_v6/base_v5/packs/relevant_diverse_direct.pack.selections.jsonl",
+  "selections_sha256": "f4fdd0c640161b425ca15dca836d200966d31d506344e0e58aed856645bd2cf4",
+  "model": "meta/muse-glimmer-30b",
+  "relation_modes": {
+    "hasArea": "direct",
+    "personHasCityOfDeath": "direct"
+  },
+  "strategy": "relevant_diverse",
+  "few_shot": 5,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 4096,
+  "request_count": 200,
+  "selection_rule": "Exact target SubjectEntity/Relation keys are excluded before deterministic ranking."
+}
+{
+  "input": "/private/tmp/muselist-fresh-v15-contract/test/subjects_only.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "train": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/train.jsonl",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "output": "/private/tmp/muselist-fresh-v15-contract/test/base/base_v7/base_v6/base_v5/packs/award_long_precise_4frame.pack.jsonl",
+  "output_sha256": "305c6b571db8919337235c6e9b02b64b67f06be47f5b8a103f3346d41267c16c",
+  "selections": "/private/tmp/muselist-fresh-v15-contract/test/base/base_v7/base_v6/base_v5/packs/award_long_precise_4frame.pack.selections.jsonl",
+  "selections_sha256": "b052496513333adedd263a7c49390c963a6b0b2f2596d3aab5b45abea7751678",
+  "model": "meta/muse-glimmer-30b",
+  "relation_modes": {
+    "awardWonBy": "award_long_precise"
+  },
+  "strategy": "source",
+  "few_shot": 5,
+  "samples": 4,
+  "temperature": 0.0,
+  "max_tokens": 8192,
+  "request_count": 40,
+  "selection_rule": "Exact target SubjectEntity/Relation keys are excluded before deterministic ranking."
+}
+Wrote 30 requests for 10 awards to /private/tmp/muselist-fresh-v15-contract/test/base/base_v7/base_v6/base_v5/packs/award_year.pack.jsonl
+{
+  "purpose": "Train-only same-model counter-anchored candidate-generation gate.",
+  "input": "/private/tmp/muselist-fresh-v15-contract/test/subjects_only.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "baseline": "/private/tmp/muselist-fresh-v15-contract/test/base/base_v7/base_v6/base_v5/base_v4.predictions.jsonl",
+  "baseline_sha256": "c85c3d9c2516cf27a96a2ebe470aa28e10c62174210977f97bd3a3e013e8eec2",
+  "relations": [
+    "hasCapacity"
+  ],
+  "frames": [
+    "counter_anchor"
+  ],
+  "offset": 0,
+  "limit": 0,
+  "model": "meta/muse-glimmer-30b",
+  "request_count": 98
+}
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v5-evidence-unions",
+  "split": "test",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/private/tmp/muselist-fresh-v15-contract/test/subjects_only.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "be74e915567f439b157bc85cdaa5ea1717e5b4844591e114d01099e71d7d5f53",
+  "submission_zip_sha256": "335bc7f8759629019748380b3372627e3534e8ab0cd332f3d5893f983bd17a00",
+  "packs": {
+    "award_long_precise_4frame.pack": "305c6b571db8919337235c6e9b02b64b67f06be47f5b8a103f3346d41267c16c",
+    "award_long_precise_4frame.pack.selections": "b052496513333adedd263a7c49390c963a6b0b2f2596d3aab5b45abea7751678",
+    "award_year.pack": "17b47c259a4d82736f989a3e4a11cd6dd9c58bf077739b94aae08300cce80e77",
+    "capacity_counter.pack": "945fee107886c818fe566f728f19c26259cf5a75fd112524ab8ef069db0a0356",
+    "nonaward.pack": "ed277ccf8e3b2e97c21b72b0ffd480247148c906029de330473096118fddab30",
+    "relevant_diverse_direct.pack": "95ffc57edb48920ff8f4abae83ac967182ffcd425715a209384535e9bf2fe01d",
+    "relevant_diverse_direct.pack.selections": "f4fdd0c640161b425ca15dca836d200966d31d506344e0e58aed856645bd2cf4",
+    "source_direct.pack": "0b57d616877aef7ca699ae242e7ef614ac187da10f9c65596638d52f2319d3fd",
+    "source_direct.pack.selections": "edba919a3585164583679d3a97cdf8ad1032839570a3a5c003fb9874281b23ac"
+  },
+  "responses": {
+    "award.responses": "c1cda807ec525aa3aa898f9d27c67f753d10efb265a452bf29d795b3cf8b3d89",
+    "award_year.responses": "77678b09cc6a574eba953264df91cbee8c6a94a3d6f9fd24dce47ffcd211d18a",
+    "capacity_counter.responses": "fcaad49168b2fa4cdc917d6c67be1c9bd655d78e7bfcd1a9dc26e223dda54e95",
+    "nonaward.responses": "0d454639447e404c4ed227d02c35678781b312bb6b08d62714d678043f868de2"
+  },
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 67,
+      "hasArea": 100,
+      "hasCapacity": 98,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 160,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  }
+}
+{
+  "purpose": "Structured evidence pack for train gating or a previously frozen split transfer.",
+  "input": "/private/tmp/muselist-fresh-v15-contract/test/subjects_only.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "output": "/private/tmp/muselist-fresh-v15-contract/test/base/base_v7/base_v6/packs/award_era.pack.jsonl",
+  "model": "meta/muse-glimmer-30b",
+  "relations": [
+    "awardWonBy"
+  ],
+  "offset": 0,
+  "limit": 0,
+  "award_eras": [
+    [
+      "pre_1950",
+      "before 1950"
+    ],
+    [
+      "1950_1979",
+      "from 1950 through 1979"
+    ],
+    [
+      "1980_1999",
+      "from 1980 through 1999"
+    ],
+    [
+      "2000_2009",
+      "from 2000 through 2009"
+    ],
+    [
+      "2010_present",
+      "from 2010 through the present"
+    ]
+  ],
+  "death_frames": {
+    "vital_record": "Reconstruct a vital-record style row and contrast birthplace with place of death.",
+    "final_event": "Reconstruct the person's final illness, accident, or last known event and identify the city where death occurred, not burial or residence.",
+    "obituary_header": "Recall an obituary-header style birth-place and death-place pair; keep unknown fields null rather than guessing."
+  },
+  "capacity_frames": {
+    "configuration_table": "Separate permanent normal, current, seated, event, temporary, and historical-maximum configurations.",
+    "venue_history": "Reconstruct the venue's opening and renovation timeline and distinguish original from later normal capacity.",
+    "record_conflict": "Resolve common capacity-record conflicts without averaging or estimating; preserve exact remembered published integers only."
+  },
+  "request_count": 50,
+  "guardrail": "No target labels enter prompts; split inputs supply subjects only. No retrieval or external facts."
+}
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v6-award-era-union",
+  "split": "test",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/private/tmp/muselist-fresh-v15-contract/test/subjects_only.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "1dc757acc486257c0fef45d6349b2a910da5e27bdfab59880600db56d29ebbf8",
+  "submission_zip_sha256": "741cffd68ea18504527644e7713a1f33101eb7b276068388fa49e1b0554a109d",
+  "base_v5_report": "/private/tmp/muselist-fresh-v15-contract/test/base/base_v7/base_v6/base_v5/reconstruction_report.json",
+  "award_era_pack_sha256": "ded9bc25c2f49cf19cb7e83ec5650e3e64583222e528b453205c8ca14dbcc2cf",
+  "award_era_responses_sha256": "9ca0c70e2c5dfc0999803a967093750455e98258e8091a34ecf3821ead167ccf",
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 67,
+      "hasArea": 100,
+      "hasCapacity": 98,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 158,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  }
+}
+Wrote 100 requests / 100 subjects to /private/tmp/muselist-fresh-v15-contract/test/base/base_v7/packs/stock_rdf.pack.jsonl
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v7-stock-rdf-fallback",
+  "split": "test",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/private/tmp/muselist-fresh-v15-contract/test/subjects_only.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "1dc32c833c7fc5a3bb3c4b5e5aaaaa9e3bdda0e8bfa9ca7f4ab836845ff8f3b8",
+  "submission_zip_sha256": "de8346e93a53d995c3de84daf17c0db435bb899e9377bf9cedd4e61075f7cadb",
+  "base_v6_report": "/private/tmp/muselist-fresh-v15-contract/test/base/base_v7/base_v6/reconstruction_report.json",
+  "stock_rdf_pack_sha256": "88ed36b183976647a60e572f3a11bd0da4de84f7f077933a72dfedf7fd74a31a",
+  "stock_rdf_responses_sha256": "ac0038c1649962d87432d0023d0afdf764f76a8a05a56f5673d18f7c3f836456",
+  "stock_fallback_changed_rows": 9,
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 67,
+      "hasArea": 100,
+      "hasCapacity": 98,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 149,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  }
+}
+{
+  "output": "/private/tmp/muselist-fresh-v15-contract/test/base/packs/capacity_self_choice.pack.jsonl",
+  "requests": 67,
+  "source_rows": 67
+}
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v8-capacity-self-adjudication",
+  "split": "test",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/private/tmp/muselist-fresh-v15-contract/test/subjects_only.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "5670ebb6d1541b7ca10e464c39e6c5bc1ddc2d3d693eebaf623af2c663689daa",
+  "submission_zip_sha256": "f9da1fc4faf1c136a58c028b3000f74721e5297270802ff49c166dd9da6a264b",
+  "base_v7_report": "/private/tmp/muselist-fresh-v15-contract/test/base/base_v7/reconstruction_report.json",
+  "direct_nonaward_responses_sha256": "0d454639447e404c4ed227d02c35678781b312bb6b08d62714d678043f868de2",
+  "capacity_candidates_sha256": "7339eef3a04dcba54933eb4ee9bcf878befcae43943b57e529c33c8432a805cf",
+  "capacity_choice_pack_sha256": "31646d752fbc94c38c3d9e5e5be58e6db2e0ec6507e27f1c45eb05293a0d2859",
+  "capacity_choice_responses_sha256": "f1b8658957e7df45f690f2a4ef14fb7a9d8d31797b6e44e7b804053eff163495",
+  "capacity_choice_component_sha256": "b9ff7b434851dc17bd2e019e5a6b8b7c045680e108383f8e51c8be8d8de36150",
+  "capacity_choice_eligible_rows": 67,
+  "capacity_choice_changed_rows": 10,
+  "response_audit": {
+    "requests": 67,
+    "errors": 0,
+    "blank_final_content": 0
+  },
+  "frozen_policy": "fallback_nonempty_strict_single_listed_candidate",
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 67,
+      "hasArea": 100,
+      "hasCapacity": 98,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 149,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  }
+}
+{
+  "purpose": "Released-train-only ticker/MIC intermediate-representation stock-exchange gate.",
+  "input": "/private/tmp/muselist-fresh-v15-contract/test/subjects_only.jsonl",
+  "output": "/private/tmp/muselist-fresh-v15-contract/test/packs/stock.pack.jsonl",
+  "output_sha256": "c572cb89a68fbd815770783720083694cf564d16de9bc950cc9d1757decb3fa6",
+  "routes": [
+    "ticker_prefix"
+  ],
+  "subjects": 100,
+  "requests": 100,
+  "model": "meta/muse-glimmer-30b"
+}
+{
+  "purpose": "Train-gated assistant-prefill residual award recall",
+  "input": "/private/tmp/muselist-fresh-v15-contract/test/subjects_only.jsonl",
+  "base": "/private/tmp/muselist-fresh-v15-contract/test/stages/stock_replacement.jsonl",
+  "output": "/private/tmp/muselist-fresh-v15-contract/test/packs/residual_1.pack.jsonl",
+  "sha256": "c3adc604ce8afa160e18da3262b83556feb1206d3cd99649a14c00d30c067b6f",
+  "subjects": 10,
+  "requests": 10,
+  "model": "meta/muse-glimmer-30b"
+}
+{
+  "purpose": "Train-gated assistant-prefill residual award recall",
+  "input": "/private/tmp/muselist-fresh-v15-contract/test/subjects_only.jsonl",
+  "base": "/private/tmp/muselist-fresh-v15-contract/test/stages/residual_pass_1.jsonl",
+  "output": "/private/tmp/muselist-fresh-v15-contract/test/packs/residual_2.pack.jsonl",
+  "sha256": "10fbd52529ecb4a7afcad30266ecc6fc217f0afffb8bd99ac04d98c24725387d",
+  "subjects": 10,
+  "requests": 10,
+  "model": "meta/muse-glimmer-30b"
+}
+{
+  "purpose": "Released-train assistant-prefill award ledger gate",
+  "input": "/private/tmp/muselist-fresh-v15-contract/test/subjects_only.jsonl",
+  "output": "/private/tmp/muselist-fresh-v15-contract/test/packs/syntax.pack.jsonl",
+  "sha256": "d56c1f5e4b4aa42d176fbea451f5d4925e425c47fb8ffd976b5378c7ef9f9f43",
+  "subjects": 10,
+  "requests": 30,
+  "model": "meta/muse-glimmer-30b",
+  "variants": [
+    "wikitext_ledger",
+    "tsv_ledger",
+    "json_ledger"
+  ],
+  "samples_per_variant": 1,
+  "temperature": 0.0
+}
+{
+  "requests": 10
+}
+{
+  "requests": 1
+}
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-v15-fresh-procedural-replication",
+  "mode": "archived-smoke",
+  "model": "meta/muse-glimmer-30b",
+  "splits": {
+    "validation": {
+      "system_id": "lmkbc2026-muse-glimmer30b-v15-fresh-procedural-replication",
+      "contract": "archived-response driver smoke test",
+      "frozen_config": "/private/tmp/muselist-fresh-v15-contract/frozen_config.json",
+      "frozen_config_sha256": "f1fbc59b87d65e3d760ea13c36d0b3dc401f24182a657be45ac8d3300b454d70",
+      "split": "validation",
+      "model": "meta/muse-glimmer-30b",
+      "subjects_only_input_sha256": "ad67252b956492a80d71319a1d819657d449181102b31ac4c7ab596dd625625c",
+      "official_split_sha256": "ba86b53ac38eb4b23b80391b291e5987ff4bbfe79827596fc09751b1bb0ce2be",
+      "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+      "predictions_sha256": "24154b08a29a93c9e2a25fcffa67f52b73878d59bff2963a64e6bd5a1141eff5",
+      "submission_zip_sha256": "babb4a7e14fb272b2b5c221446e566d2f83a45b2291302f7fc35737547029af2",
+      "submission_validation": {
+        "row_count": 475,
+        "unique_key_count": 475,
+        "relation_counts": {
+          "awardWonBy": 10,
+          "companyTradesAtStockExchange": 100,
+          "countryLandBordersCountry": 68,
+          "hasArea": 100,
+          "hasCapacity": 97,
+          "personHasCityOfDeath": 100
+        },
+        "empty_row_count": 135,
+        "schema_errors": 0,
+        "duplicate_object_rows": 0,
+        "exact_input_key_order": true,
+        "zip_valid": true
+      },
+      "accounting": {
+        "base": {
+          "parent_predictions_sha256": null,
+          "predictions_sha256": "5b3ea058141ea1ddf5004946385272a942056b464967e882fdd703f3abd725ae",
+          "report": "/private/tmp/muselist-fresh-v15-contract/validation/base/reconstruction_report.json",
+          "response_source": "archived-smoke",
+          "runner": {
+            "path": "dataset2026/scripts/run_fresh_muse_v8_pipeline.py",
+            "sha256": "16c4298bc900eb58f898aa832a2bc6d1e9035d2d53d803c43635f8d50f1b7f0e"
+          },
+          "target_exclusion": {
+            "sidecars": 3,
+            "target_rows_checked": 475,
+            "violations": 0
+          }
+        },
+        "stock": {
+          "planned_requests": 100,
+          "response_rows": 100,
+          "api_attempts": 130,
+          "errors": 0,
+          "blank_outputs": 0,
+          "elapsed_sec_sum": 1333.343,
+          "provider_usage_totals": {},
+          "providers": [],
+          "returned_models": [],
+          "pack_sha256": "29d0472fa62f6f754d55ddc464f11effab9ffc7907ca108b370950bccdf38331",
+          "responses_sha256": "593d24851d292d67dcdcab8279980bcbedf57fa009a6edb753151a16703573e2",
+          "settings": {
+            "temperature": 0.0,
+            "top_p": null,
+            "reasoning_effort": null,
+            "max_tokens": 4096,
+            "workers": 8
+          },
+          "response_source": "archived-smoke",
+          "parent_predictions_sha256": "5b3ea058141ea1ddf5004946385272a942056b464967e882fdd703f3abd725ae",
+          "output_predictions_sha256": "e6c57f15a7434cdb7b429e539bc1996119959c3364b84875c0c6ad97dda1b4f4",
+          "exporter": {
+            "path": "dataset2026/scripts/export_stock_listing_code_pack.py",
+            "sha256": "4a2ced7177ec990e957719528de4736ef511cf97997b3cba19ec04eb178973d7"
+          },
+          "parser": {
+            "path": "paper/iterations/v07_v15_scored_singleblind/reconstruct_v15_from_archives.py",
+            "sha256": "ee76462cdd42021c32504d1c867981954526be5103aa1a4a22ca44a1e2327d27"
+          }
+        },
+        "residual_1": {
+          "planned_requests": 10,
+          "response_rows": 10,
+          "api_attempts": 10,
+          "errors": 0,
+          "blank_outputs": 4,
+          "elapsed_sec_sum": 146.752,
+          "provider_usage_totals": {},
+          "providers": [],
+          "returned_models": [],
+          "pack_sha256": "f438122355dea65c8ef6d9f15ea2c5ca6d429fe43892209b24cff7fc90e2e7b5",
+          "responses_sha256": "ae3487ef26a87d511eac6d504b1ca885ac6109bf67fb1eee197d81d0beae3e5d",
+          "settings": {
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "reasoning_effort": null,
+            "max_tokens": 4096,
+            "workers": 5
+          },
+          "response_source": "archived-smoke",
+          "parent_predictions_sha256": "e6c57f15a7434cdb7b429e539bc1996119959c3364b84875c0c6ad97dda1b4f4",
+          "output_predictions_sha256": "7183a8a27779f952a9a972d30015a31765497bed2dc1a9ce47dc79884038bba4",
+          "exporter": {
+            "path": "dataset2026/scripts/export_muse_assistant_prefill_award_residual_pack.py",
+            "sha256": "878aaf75a28faa55d6e4542f4dd6ea185f5ca834bbc75ef7fa7b03b79909361c"
+          },
+          "parser": {
+            "path": "dataset2026/scripts/evaluate_muse_assistant_prefill_award.py",
+            "sha256": "a38dea6d4f3d93918057ff2066c63d7a6c5d7b7b2626c628b2e11506b2bcfe4a"
+          }
+        },
+        "residual_2": {
+          "planned_requests": 10,
+          "response_rows": 10,
+          "api_attempts": 10,
+          "errors": 0,
+          "blank_outputs": 5,
+          "elapsed_sec_sum": 205.184,
+          "provider_usage_totals": {},
+          "providers": [],
+          "returned_models": [],
+          "pack_sha256": "b1d8e56e021b1bcbaf43a7a151545571ba2d406e96464025a8cbc901f586bbcc",
+          "responses_sha256": "0f24d22ddac3d3b0bc682b80167691d8415d07712f8cce4e7e3a816ca35a8576",
+          "settings": {
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "reasoning_effort": null,
+            "max_tokens": 4096,
+            "workers": 5
+          },
+          "response_source": "archived-smoke",
+          "parent_predictions_sha256": "7183a8a27779f952a9a972d30015a31765497bed2dc1a9ce47dc79884038bba4",
+          "output_predictions_sha256": "1100cd858bf1682e6bbe42ebbefde4cec7a66114bad929ea6369c38f22b7d9de",
+          "exporter": {
+            "path": "dataset2026/scripts/export_muse_assistant_prefill_award_residual_pack.py",
+            "sha256": "878aaf75a28faa55d6e4542f4dd6ea185f5ca834bbc75ef7fa7b03b79909361c"
+          },
+          "parser": {
+            "path": "dataset2026/scripts/evaluate_muse_assistant_prefill_award.py",
+            "sha256": "a38dea6d4f3d93918057ff2066c63d7a6c5d7b7b2626c628b2e11506b2bcfe4a"
+          }
+        },
+        "syntax": {
+          "planned_requests": 30,
+          "response_rows": 30,
+          "api_attempts": 30,
+          "errors": 0,
+          "blank_outputs": 0,
+          "elapsed_sec_sum": 147.794,
+          "provider_usage_totals": {},
+          "providers": [],
+          "returned_models": [],
+          "pack_sha256": "fd12452b7aee14fba83ca05dd7de552a9b2bc0b0b2af83a1f1863e70273db8d0",
+          "responses_sha256": "55ed676a43ae4db95011832aadd23890ef9e492ad236a9ac99273f56d7a7ff87",
+          "settings": {
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "reasoning_effort": "minimal",
+            "max_tokens": 4096,
+            "workers": 6
+          },
+          "response_source": "archived-smoke",
+          "parent_predictions_sha256": "1100cd858bf1682e6bbe42ebbefde4cec7a66114bad929ea6369c38f22b7d9de",
+          "output_predictions_sha256": "f3be4592725abd8c5169cfa75d17f230d3390bc577911412f3e2be801640c602",
+          "exporter": {
+            "path": "dataset2026/scripts/export_muse_assistant_prefill_award_pack.py",
+            "sha256": "09c622cbd121d822c369fe8f0e42929fd04471ab5c26793baa8083ce1c2844e2"
+          },
+          "parser": {
+            "path": "dataset2026/scripts/evaluate_muse_assistant_prefill_award.py",
+            "sha256": "a38dea6d4f3d93918057ff2066c63d7a6c5d7b7b2626c628b2e11506b2bcfe4a"
+          }
+        },
+        "list_identity": {
+          "planned_requests": 10,
+          "response_rows": 10,
+          "api_attempts": 10,
+          "errors": 0,
+          "blank_outputs": 1,
+          "elapsed_sec_sum": 70.304,
+          "provider_usage_totals": {},
+          "providers": [],
+          "returned_models": [],
+          "pack_sha256": "0866b9cc32d696b8c26b3c7fcdc10c27a38e7d0c6e7c67702ad835e55306266a",
+          "responses_sha256": "fd7cdfcbfcb68777a610ee5d0fbd4db083f30d5be8c42f2a9865abb29039a7b6",
+          "settings": {
+            "temperature": 0.0,
+            "top_p": null,
+            "reasoning_effort": null,
+            "max_tokens": 1536,
+            "workers": 5
+          },
+          "response_source": "archived-smoke",
+          "parent_predictions_sha256": null,
+          "exporter": {
+            "path": "dataset2026/scripts/export_muse_award_wikipedia_list_route.py",
+            "sha256": "52d495e0bc8477d89eea257ec9c96fc9cc42ad17b3d22cf76a3b740fa9224685"
+          },
+          "parser": {
+            "path": "dataset2026/scripts/apply_award_wikipedia_list_article_policy.py",
+            "sha256": "528a8442ed042126c587ec3c452b2100b2b40e676c622ff494daa4e2d066395a"
+          }
+        },
+        "list_table": {
+          "planned_requests": 5,
+          "response_rows": 5,
+          "api_attempts": 5,
+          "errors": 0,
+          "blank_outputs": 0,
+          "elapsed_sec_sum": 76.336,
+          "provider_usage_totals": {},
+          "providers": [],
+          "returned_models": [],
+          "pack_sha256": "56f447e260b7edc321991988387fc0351048df84e3418e6f572e82ac14ba9f3e",
+          "responses_sha256": "0a9b59c66531e1de6f9b15ad99c49adbdc417658694e971b5abcc0293e6aee95",
+          "settings": {
+            "temperature": 0.0,
+            "top_p": null,
+            "reasoning_effort": null,
+            "max_tokens": 8192,
+            "workers": 3
+          },
+          "response_source": "archived-smoke",
+          "parent_response_sha256": "fd7cdfcbfcb68777a610ee5d0fbd4db083f30d5be8c42f2a9865abb29039a7b6",
+          "parent_predictions_sha256": "f3be4592725abd8c5169cfa75d17f230d3390bc577911412f3e2be801640c602",
+          "output_predictions_sha256": "24154b08a29a93c9e2a25fcffa67f52b73878d59bff2963a64e6bd5a1141eff5",
+          "exporter": {
+            "path": "dataset2026/scripts/export_muse_award_wikipedia_list_route.py",
+            "sha256": "52d495e0bc8477d89eea257ec9c96fc9cc42ad17b3d22cf76a3b740fa9224685"
+          },
+          "parser": {
+            "path": "paper/iterations/v07_v15_scored_singleblind/reconstruct_v15_from_archives.py",
+            "sha256": "ee76462cdd42021c32504d1c867981954526be5103aa1a4a22ca44a1e2327d27"
+          }
+        }
+      },
+      "total_planned_later_stage_requests": 165,
+      "total_later_stage_api_attempts": 195,
+      "wall_clock_sec": 2.605,
+      "validation_scores": {
+        "awardWonBy": {
+          "macro-p": 0.4100592688964782,
+          "macro-r": 0.2335021790576611,
+          "macro-f1": 0.2421093052165571,
+          "micro-p": 0.5414634146341464,
+          "micro-r": 0.1522633744855967,
+          "micro-f1": 0.23768736616702357,
+          "avg. #preds": 41.0,
+          "#empty preds": 0
+        },
+        "companyTradesAtStockExchange": {
+          "macro-p": 0.91,
+          "macro-r": 0.8375,
+          "macro-f1": 0.804,
+          "micro-p": 0.85,
+          "micro-r": 0.6710526315789473,
+          "micro-f1": 0.7499999999999999,
+          "avg. #preds": 0.6,
+          "#empty preds": 40
+        },
+        "countryLandBordersCountry": {
+          "macro-p": 0.9963235294117647,
+          "macro-r": 0.9933823529411764,
+          "macro-f1": 0.9941643323996265,
+          "micro-p": 0.9943820224719101,
+          "micro-r": 0.9888268156424581,
+          "micro-f1": 0.9915966386554622,
+          "avg. #preds": 2.6176470588235294,
+          "#empty preds": 18
+        },
+        "hasArea": {
+          "macro-p": 0.83,
+          "macro-r": 0.82,
+          "macro-f1": 0.82,
+          "micro-p": 0.8282828282828283,
+          "micro-r": 0.82,
+          "micro-f1": 0.8241206030150754,
+          "avg. #preds": 0.99,
+          "#empty preds": 1
+        },
+        "hasCapacity": {
+          "macro-p": 0.4484536082474227,
+          "macro-r": 0.30927835051546393,
+          "macro-f1": 0.30584192439862545,
+          "micro-p": 0.35714285714285715,
+          "micro-r": 0.30927835051546393,
+          "micro-f1": 0.3314917127071823,
+          "avg. #preds": 0.865979381443299,
+          "#empty preds": 14
+        },
+        "personHasCityOfDeath": {
+          "macro-p": 0.83,
+          "macro-r": 0.6,
+          "macro-f1": 0.55,
+          "micro-p": 0.5526315789473685,
+          "micro-r": 0.3442622950819672,
+          "micro-f1": 0.4242424242424242,
+          "avg. #preds": 0.38,
+          "#empty preds": 62
+        },
+        "*** All Relations ***": {
+          "macro-p": 0.783895984608347,
+          "macro-r": 0.6855474142959508,
+          "macro-f1": 0.6675598617305407,
+          "micro-p": 0.6708860759493671,
+          "micro-r": 0.29578893962455605,
+          "micro-f1": 0.4105633802816901,
+          "avg. #preds": 1.8294736842105264,
+          "#empty preds": 135
+        }
+      }
+    },
+    "test": {
+      "system_id": "lmkbc2026-muse-glimmer30b-v15-fresh-procedural-replication",
+      "contract": "archived-response driver smoke test",
+      "frozen_config": "/private/tmp/muselist-fresh-v15-contract/frozen_config.json",
+      "frozen_config_sha256": "f1fbc59b87d65e3d760ea13c36d0b3dc401f24182a657be45ac8d3300b454d70",
+      "split": "test",
+      "model": "meta/muse-glimmer-30b",
+      "subjects_only_input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+      "official_split_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+      "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+      "predictions_sha256": "c03c2fb6063471174e43e378f8b6ea58b66ff9d2b799313977589718749c6182",
+      "submission_zip_sha256": "ce1364c80aaa53ca8523edf588a4f3fc39b15743348af86692d2a7675f291c61",
+      "submission_validation": {
+        "row_count": 475,
+        "unique_key_count": 475,
+        "relation_counts": {
+          "awardWonBy": 10,
+          "companyTradesAtStockExchange": 100,
+          "countryLandBordersCountry": 67,
+          "hasArea": 100,
+          "hasCapacity": 98,
+          "personHasCityOfDeath": 100
+        },
+        "empty_row_count": 145,
+        "schema_errors": 0,
+        "duplicate_object_rows": 0,
+        "exact_input_key_order": true,
+        "zip_valid": true
+      },
+      "accounting": {
+        "base": {
+          "parent_predictions_sha256": null,
+          "predictions_sha256": "5670ebb6d1541b7ca10e464c39e6c5bc1ddc2d3d693eebaf623af2c663689daa",
+          "report": "/private/tmp/muselist-fresh-v15-contract/test/base/reconstruction_report.json",
+          "response_source": "archived-smoke",
+          "runner": {
+            "path": "dataset2026/scripts/run_fresh_muse_v8_pipeline.py",
+            "sha256": "16c4298bc900eb58f898aa832a2bc6d1e9035d2d53d803c43635f8d50f1b7f0e"
+          },
+          "target_exclusion": {
+            "sidecars": 3,
+            "target_rows_checked": 475,
+            "violations": 0
+          }
+        },
+        "stock": {
+          "planned_requests": 100,
+          "response_rows": 100,
+          "api_attempts": 129,
+          "errors": 0,
+          "blank_outputs": 0,
+          "elapsed_sec_sum": 1154.042,
+          "provider_usage_totals": {},
+          "providers": [],
+          "returned_models": [],
+          "pack_sha256": "c572cb89a68fbd815770783720083694cf564d16de9bc950cc9d1757decb3fa6",
+          "responses_sha256": "352c5a1cfc178d2d7308461d1c8a59368952e8121dd4a732337e7723947361ea",
+          "settings": {
+            "temperature": 0.0,
+            "top_p": null,
+            "reasoning_effort": null,
+            "max_tokens": 4096,
+            "workers": 8
+          },
+          "response_source": "archived-smoke",
+          "parent_predictions_sha256": "5670ebb6d1541b7ca10e464c39e6c5bc1ddc2d3d693eebaf623af2c663689daa",
+          "output_predictions_sha256": "2ee55ae1b71f3ea34a3ba3a377085fe2f0d579ab3b1895c22fee81d418aac7a2",
+          "exporter": {
+            "path": "dataset2026/scripts/export_stock_listing_code_pack.py",
+            "sha256": "4a2ced7177ec990e957719528de4736ef511cf97997b3cba19ec04eb178973d7"
+          },
+          "parser": {
+            "path": "paper/iterations/v07_v15_scored_singleblind/reconstruct_v15_from_archives.py",
+            "sha256": "ee76462cdd42021c32504d1c867981954526be5103aa1a4a22ca44a1e2327d27"
+          }
+        },
+        "residual_1": {
+          "planned_requests": 10,
+          "response_rows": 10,
+          "api_attempts": 10,
+          "errors": 0,
+          "blank_outputs": 6,
+          "elapsed_sec_sum": 216.814,
+          "provider_usage_totals": {},
+          "providers": [],
+          "returned_models": [],
+          "pack_sha256": "c3adc604ce8afa160e18da3262b83556feb1206d3cd99649a14c00d30c067b6f",
+          "responses_sha256": "60c8e64b8d146c784ad25b6231c203763c75e4be724493dfc16a674ee43b4551",
+          "settings": {
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "reasoning_effort": null,
+            "max_tokens": 4096,
+            "workers": 5
+          },
+          "response_source": "archived-smoke",
+          "parent_predictions_sha256": "2ee55ae1b71f3ea34a3ba3a377085fe2f0d579ab3b1895c22fee81d418aac7a2",
+          "output_predictions_sha256": "175f2c420d565f22f92c89cb12b5490dffe79b76a29f831d3923700df6d474d4",
+          "exporter": {
+            "path": "dataset2026/scripts/export_muse_assistant_prefill_award_residual_pack.py",
+            "sha256": "878aaf75a28faa55d6e4542f4dd6ea185f5ca834bbc75ef7fa7b03b79909361c"
+          },
+          "parser": {
+            "path": "dataset2026/scripts/evaluate_muse_assistant_prefill_award.py",
+            "sha256": "a38dea6d4f3d93918057ff2066c63d7a6c5d7b7b2626c628b2e11506b2bcfe4a"
+          }
+        },
+        "residual_2": {
+          "planned_requests": 10,
+          "response_rows": 10,
+          "api_attempts": 10,
+          "errors": 0,
+          "blank_outputs": 5,
+          "elapsed_sec_sum": 198.46,
+          "provider_usage_totals": {},
+          "providers": [],
+          "returned_models": [],
+          "pack_sha256": "10fbd52529ecb4a7afcad30266ecc6fc217f0afffb8bd99ac04d98c24725387d",
+          "responses_sha256": "7899b84efc6928c2a2feff1e516cc164408d1cdd016e15a9b629bd8e9f45504e",
+          "settings": {
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "reasoning_effort": null,
+            "max_tokens": 4096,
+            "workers": 5
+          },
+          "response_source": "archived-smoke",
+          "parent_predictions_sha256": "175f2c420d565f22f92c89cb12b5490dffe79b76a29f831d3923700df6d474d4",
+          "output_predictions_sha256": "e7e3913fbba552582bf7767327f3368e2cd4fc39f197f7f479bdd12ccea97a95",
+          "exporter": {
+            "path": "dataset2026/scripts/export_muse_assistant_prefill_award_residual_pack.py",
+            "sha256": "878aaf75a28faa55d6e4542f4dd6ea185f5ca834bbc75ef7fa7b03b79909361c"
+          },
+          "parser": {
+            "path": "dataset2026/scripts/evaluate_muse_assistant_prefill_award.py",
+            "sha256": "a38dea6d4f3d93918057ff2066c63d7a6c5d7b7b2626c628b2e11506b2bcfe4a"
+          }
+        },
+        "syntax": {
+          "planned_requests": 30,
+          "response_rows": 30,
+          "api_attempts": 30,
+          "errors": 0,
+          "blank_outputs": 0,
+          "elapsed_sec_sum": 156.733,
+          "provider_usage_totals": {},
+          "providers": [],
+          "returned_models": [],
+          "pack_sha256": "d56c1f5e4b4aa42d176fbea451f5d4925e425c47fb8ffd976b5378c7ef9f9f43",
+          "responses_sha256": "91d8d23bad6ca09e68fcba092e176bd4fa1523eeaf9873c51ec5a1a83f2582ed",
+          "settings": {
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "reasoning_effort": "minimal",
+            "max_tokens": 4096,
+            "workers": 6
+          },
+          "response_source": "archived-smoke",
+          "parent_predictions_sha256": "e7e3913fbba552582bf7767327f3368e2cd4fc39f197f7f479bdd12ccea97a95",
+          "output_predictions_sha256": "8422dbdb22b10a2acaa9f4776f000236e4345d5f89d05a2d62acbd11130d2bad",
+          "exporter": {
+            "path": "dataset2026/scripts/export_muse_assistant_prefill_award_pack.py",
+            "sha256": "09c622cbd121d822c369fe8f0e42929fd04471ab5c26793baa8083ce1c2844e2"
+          },
+          "parser": {
+            "path": "dataset2026/scripts/evaluate_muse_assistant_prefill_award.py",
+            "sha256": "a38dea6d4f3d93918057ff2066c63d7a6c5d7b7b2626c628b2e11506b2bcfe4a"
+          }
+        },
+        "list_identity": {
+          "planned_requests": 10,
+          "response_rows": 10,
+          "api_attempts": 10,
+          "errors": 0,
+          "blank_outputs": 8,
+          "elapsed_sec_sum": 49.378,
+          "provider_usage_totals": {},
+          "providers": [],
+          "returned_models": [],
+          "pack_sha256": "ecac9a1952d81fca0bab6751e45640292839121e484a0be306c819f9f51d5ccd",
+          "responses_sha256": "b4fb46ad030bd174e39f9e4beac441965efc1c55b76cf9fe4271fcae4dc76922",
+          "settings": {
+            "temperature": 0.0,
+            "top_p": null,
+            "reasoning_effort": null,
+            "max_tokens": 768,
+            "workers": 5
+          },
+          "response_source": "archived-smoke",
+          "parent_predictions_sha256": null,
+          "exporter": {
+            "path": "dataset2026/scripts/export_muse_award_wikipedia_list_route.py",
+            "sha256": "52d495e0bc8477d89eea257ec9c96fc9cc42ad17b3d22cf76a3b740fa9224685"
+          },
+          "parser": {
+            "path": "dataset2026/scripts/apply_award_wikipedia_list_article_policy.py",
+            "sha256": "528a8442ed042126c587ec3c452b2100b2b40e676c622ff494daa4e2d066395a"
+          }
+        },
+        "list_table": {
+          "planned_requests": 1,
+          "response_rows": 1,
+          "api_attempts": 1,
+          "errors": 0,
+          "blank_outputs": 0,
+          "elapsed_sec_sum": 32.755,
+          "provider_usage_totals": {},
+          "providers": [],
+          "returned_models": [],
+          "pack_sha256": "d04487a1ccefca4631d43c3aeebbf0adaaa8bf5aab48442bead1274bce033777",
+          "responses_sha256": "12b107f33249d1aa58c32251d32a2494d23806aa624a0a256c42dfd2035051dd",
+          "settings": {
+            "temperature": 0.0,
+            "top_p": null,
+            "reasoning_effort": null,
+            "max_tokens": 8192,
+            "workers": 3
+          },
+          "response_source": "archived-smoke",
+          "parent_response_sha256": "b4fb46ad030bd174e39f9e4beac441965efc1c55b76cf9fe4271fcae4dc76922",
+          "parent_predictions_sha256": "8422dbdb22b10a2acaa9f4776f000236e4345d5f89d05a2d62acbd11130d2bad",
+          "output_predictions_sha256": "c03c2fb6063471174e43e378f8b6ea58b66ff9d2b799313977589718749c6182",
+          "exporter": {
+            "path": "dataset2026/scripts/export_muse_award_wikipedia_list_route.py",
+            "sha256": "52d495e0bc8477d89eea257ec9c96fc9cc42ad17b3d22cf76a3b740fa9224685"
+          },
+          "parser": {
+            "path": "paper/iterations/v07_v15_scored_singleblind/reconstruct_v15_from_archives.py",
+            "sha256": "ee76462cdd42021c32504d1c867981954526be5103aa1a4a22ca44a1e2327d27"
+          }
+        }
+      },
+      "total_planned_later_stage_requests": 161,
+      "total_later_stage_api_attempts": 190,
+      "wall_clock_sec": 1.588
+    }
+  }
+}
+Fresh-driver contract and archived regression: PASS
+{
+  "input": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/val.jsonl",
+  "input_sha256": "ba86b53ac38eb4b23b80391b291e5987ff4bbfe79827596fc09751b1bb0ce2be",
+  "train": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/train.jsonl",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "output": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_validation/base_v7/base_v6/base_v5/packs/source_direct.pack.jsonl",
+  "output_sha256": "7576eb279f0d7fead80d5b0c7e4cb5449cbb1b7d81637fdbcb0e10ddb8acc48e",
+  "selections": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_validation/base_v7/base_v6/base_v5/packs/source_direct.pack.selections.jsonl",
+  "selections_sha256": "568a4c950a9b04cbc378e3ca4748cb1a617198181d92e0db4fcdce686b9274b7",
+  "model": "meta/muse-glimmer-30b",
+  "relation_modes": {
+    "companyTradesAtStockExchange": "direct",
+    "countryLandBordersCountry": "direct",
+    "hasCapacity": "direct"
+  },
+  "strategy": "source",
+  "few_shot": 5,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 4096,
+  "request_count": 265,
+  "selection_rule": "Exact target SubjectEntity/Relation keys are excluded before deterministic ranking."
+}
+{
+  "input": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/val.jsonl",
+  "input_sha256": "ba86b53ac38eb4b23b80391b291e5987ff4bbfe79827596fc09751b1bb0ce2be",
+  "train": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/train.jsonl",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "output": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_validation/base_v7/base_v6/base_v5/packs/relevant_diverse_direct.pack.jsonl",
+  "output_sha256": "e5747b5361592447bd08e65d4f1774bec47e154d1b9b94fdc6aac0f72412d9e5",
+  "selections": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_validation/base_v7/base_v6/base_v5/packs/relevant_diverse_direct.pack.selections.jsonl",
+  "selections_sha256": "a7d02d401a801f976e9cb7820cf3b0e9821973ede41be8f3a39f6f6e8afcf7a1",
+  "model": "meta/muse-glimmer-30b",
+  "relation_modes": {
+    "hasArea": "direct",
+    "personHasCityOfDeath": "direct"
+  },
+  "strategy": "relevant_diverse",
+  "few_shot": 5,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 4096,
+  "request_count": 200,
+  "selection_rule": "Exact target SubjectEntity/Relation keys are excluded before deterministic ranking."
+}
+{
+  "input": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/val.jsonl",
+  "input_sha256": "ba86b53ac38eb4b23b80391b291e5987ff4bbfe79827596fc09751b1bb0ce2be",
+  "train": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/train.jsonl",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "output": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_validation/base_v7/base_v6/base_v5/packs/award_long_precise_4frame.pack.jsonl",
+  "output_sha256": "cb64b9d3402e35f07a29275730886725396e2de62b6993fd321f36e06e26a893",
+  "selections": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_validation/base_v7/base_v6/base_v5/packs/award_long_precise_4frame.pack.selections.jsonl",
+  "selections_sha256": "65bdf33899ed572c18462617f622097457cf94dab3d4e79ab5e64e96ba4a642a",
+  "model": "meta/muse-glimmer-30b",
+  "relation_modes": {
+    "awardWonBy": "award_long_precise"
+  },
+  "strategy": "source",
+  "few_shot": 5,
+  "samples": 4,
+  "temperature": 0.0,
+  "max_tokens": 8192,
+  "request_count": 40,
+  "selection_rule": "Exact target SubjectEntity/Relation keys are excluded before deterministic ranking."
+}
+Wrote 30 requests for 10 awards to /private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_validation/base_v7/base_v6/base_v5/packs/award_year.pack.jsonl
+{
+  "purpose": "Train-only same-model counter-anchored candidate-generation gate.",
+  "input": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/val.jsonl",
+  "input_sha256": "ba86b53ac38eb4b23b80391b291e5987ff4bbfe79827596fc09751b1bb0ce2be",
+  "baseline": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_validation/base_v7/base_v6/base_v5/base_v4.predictions.jsonl",
+  "baseline_sha256": "47078688a5f3381961571069d36e04c61a2d42b998cb5de45817b7eba729aaca",
+  "relations": [
+    "hasCapacity"
+  ],
+  "frames": [
+    "counter_anchor"
+  ],
+  "offset": 0,
+  "limit": 0,
+  "model": "meta/muse-glimmer-30b",
+  "request_count": 97
+}
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v5-evidence-unions",
+  "split": "validation",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/val.jsonl",
+  "input_sha256": "ba86b53ac38eb4b23b80391b291e5987ff4bbfe79827596fc09751b1bb0ce2be",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "6ddd6507f8904959d73ce71545a58145eb429aea15e7201705161d92708aeb08",
+  "submission_zip_sha256": "2b3ab091cc3e8eb640dc83ae80b38ccc896557009a137e30c638f893bb466dae",
+  "packs": {
+    "award_long_precise_4frame.pack": "cb64b9d3402e35f07a29275730886725396e2de62b6993fd321f36e06e26a893",
+    "award_long_precise_4frame.pack.selections": "65bdf33899ed572c18462617f622097457cf94dab3d4e79ab5e64e96ba4a642a",
+    "award_year.pack": "5649c5b1a6b2076e0ce1ffd53f998df564829375f185aaaba8eac3cb5c0f7851",
+    "capacity_counter.pack": "d1f74ff76bff069f1de0a9d08b68e27301b59fabe27a6b09a522b62efce093fd",
+    "nonaward.pack": "6ffbb215f3aa18b0a8e720c6e5a03b06b0dd9c30fc0b302d73ae491a4d6bd51e",
+    "relevant_diverse_direct.pack": "e5747b5361592447bd08e65d4f1774bec47e154d1b9b94fdc6aac0f72412d9e5",
+    "relevant_diverse_direct.pack.selections": "a7d02d401a801f976e9cb7820cf3b0e9821973ede41be8f3a39f6f6e8afcf7a1",
+    "source_direct.pack": "7576eb279f0d7fead80d5b0c7e4cb5449cbb1b7d81637fdbcb0e10ddb8acc48e",
+    "source_direct.pack.selections": "568a4c950a9b04cbc378e3ca4748cb1a617198181d92e0db4fcdce686b9274b7"
+  },
+  "responses": {
+    "award.responses": "7f6a2fab00e65ac86648b26cf58431dbf2e58149e703754a3d2ad021b9f770dd",
+    "award_year.responses": "174ed70668c3b435f4c8d553912c0a4e876ccd54228978e23529c4124357ddcb",
+    "capacity_counter.responses": "077234f297536c7548dcfac7ef5d1b6245baba077c4d2cb938eed8c419be8549",
+    "nonaward.responses": "9584283e125e9bf880be5b7789a014af144bcd215b5403875a8e90d1c8f88c1e"
+  },
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 68,
+      "hasArea": 100,
+      "hasCapacity": 97,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 150,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  },
+  "metrics": {
+    "awardWonBy": {
+      "macro-p": 0.7093179854382685,
+      "macro-r": 0.1546503057507156,
+      "macro-f1": 0.16853120592484616,
+      "micro-p": 0.5676567656765676,
+      "micro-r": 0.11796982167352538,
+      "micro-f1": 0.19534355479840995,
+      "avg. #preds": 30.3,
+      "#empty preds": 4
+    },
+    "companyTradesAtStockExchange": {
+      "macro-p": 0.935,
+      "macro-r": 0.7775,
+      "macro-f1": 0.7769047619047619,
+      "micro-p": 0.875,
+      "micro-r": 0.6447368421052632,
+      "micro-f1": 0.7424242424242424,
+      "avg. #preds": 0.56,
+      "#empty preds": 51
+    },
+    "countryLandBordersCountry": {
+      "macro-p": 0.9963235294117647,
+      "macro-r": 0.9933823529411764,
+      "macro-f1": 0.9941643323996265,
+      "micro-p": 0.9943820224719101,
+      "micro-r": 0.9888268156424581,
+      "micro-f1": 0.9915966386554622,
+      "avg. #preds": 2.6176470588235294,
+      "#empty preds": 18
+    },
+    "hasArea": {
+      "macro-p": 0.83,
+      "macro-r": 0.82,
+      "macro-f1": 0.82,
+      "micro-p": 0.8282828282828283,
+      "micro-r": 0.82,
+      "micro-f1": 0.8241206030150754,
+      "avg. #preds": 0.99,
+      "#empty preds": 1
+    },
+    "hasCapacity": {
+      "macro-p": 0.44329896907216493,
+      "macro-r": 0.30927835051546393,
+      "macro-f1": 0.3024054982817869,
+      "micro-p": 0.33707865168539325,
+      "micro-r": 0.30927835051546393,
+      "micro-f1": 0.32258064516129037,
+      "avg. #preds": 0.9175257731958762,
+      "#empty preds": 14
+    },
+    "personHasCityOfDeath": {
+      "macro-p": 0.83,
+      "macro-r": 0.6,
+      "macro-f1": 0.55,
+      "micro-p": 0.5526315789473685,
+      "micro-r": 0.3442622950819672,
+      "micro-f1": 0.4242424242424242,
+      "avg. #preds": 0.38,
+      "#empty preds": 62
+    },
+    "*** All Relations ***": {
+      "macro-p": 0.7944066944302793,
+      "macro-r": 0.6712557959105414,
+      "macro-f1": 0.6596048340762791,
+      "micro-p": 0.6959370904325033,
+      "micro-r": 0.2694063926940639,
+      "micro-f1": 0.38844184345281635,
+      "avg. #preds": 1.6063157894736841,
+      "#empty preds": 150
+    }
+  }
+}
+{
+  "purpose": "Structured evidence pack for train gating or a previously frozen split transfer.",
+  "input": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/val.jsonl",
+  "input_sha256": "ba86b53ac38eb4b23b80391b291e5987ff4bbfe79827596fc09751b1bb0ce2be",
+  "output": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_validation/base_v7/base_v6/packs/award_era.pack.jsonl",
+  "model": "meta/muse-glimmer-30b",
+  "relations": [
+    "awardWonBy"
+  ],
+  "offset": 0,
+  "limit": 0,
+  "award_eras": [
+    [
+      "pre_1950",
+      "before 1950"
+    ],
+    [
+      "1950_1979",
+      "from 1950 through 1979"
+    ],
+    [
+      "1980_1999",
+      "from 1980 through 1999"
+    ],
+    [
+      "2000_2009",
+      "from 2000 through 2009"
+    ],
+    [
+      "2010_present",
+      "from 2010 through the present"
+    ]
+  ],
+  "death_frames": {
+    "vital_record": "Reconstruct a vital-record style row and contrast birthplace with place of death.",
+    "final_event": "Reconstruct the person's final illness, accident, or last known event and identify the city where death occurred, not burial or residence.",
+    "obituary_header": "Recall an obituary-header style birth-place and death-place pair; keep unknown fields null rather than guessing."
+  },
+  "capacity_frames": {
+    "configuration_table": "Separate permanent normal, current, seated, event, temporary, and historical-maximum configurations.",
+    "venue_history": "Reconstruct the venue's opening and renovation timeline and distinguish original from later normal capacity.",
+    "record_conflict": "Resolve common capacity-record conflicts without averaging or estimating; preserve exact remembered published integers only."
+  },
+  "request_count": 50,
+  "guardrail": "No target labels enter prompts; split inputs supply subjects only. No retrieval or external facts."
+}
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v6-award-era-union",
+  "split": "validation",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/val.jsonl",
+  "input_sha256": "ba86b53ac38eb4b23b80391b291e5987ff4bbfe79827596fc09751b1bb0ce2be",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "6808c7630c599cf12887c2f2c6e743a1d42a7ed13658133dab91a596702cc6a9",
+  "submission_zip_sha256": "09d4f5b060db84bb0962f10ad0a0283b4327146a9d6878fecbad136c12c26ab8",
+  "base_v5_report": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_validation/base_v7/base_v6/base_v5/reconstruction_report.json",
+  "award_era_pack_sha256": "082cc07d0e4b63f095e1329d6606e2079382ded13bbf5d75131ad74dbfa2867b",
+  "award_era_responses_sha256": "336a1ca13c2154c5cdfcb11796a4b9f60025c33e75a40e0602ab7ae0ec49f7c4",
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 68,
+      "hasArea": 100,
+      "hasCapacity": 97,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 150,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  },
+  "metrics": {
+    "awardWonBy": {
+      "macro-p": 0.7300566176532671,
+      "macro-r": 0.213620213158123,
+      "macro-f1": 0.20527477335948646,
+      "micro-p": 0.5621301775147929,
+      "micro-r": 0.13031550068587106,
+      "micro-f1": 0.21158129175946547,
+      "avg. #preds": 33.8,
+      "#empty preds": 4
+    },
+    "companyTradesAtStockExchange": {
+      "macro-p": 0.935,
+      "macro-r": 0.7775,
+      "macro-f1": 0.7769047619047619,
+      "micro-p": 0.875,
+      "micro-r": 0.6447368421052632,
+      "micro-f1": 0.7424242424242424,
+      "avg. #preds": 0.56,
+      "#empty preds": 51
+    },
+    "countryLandBordersCountry": {
+      "macro-p": 0.9963235294117647,
+      "macro-r": 0.9933823529411764,
+      "macro-f1": 0.9941643323996265,
+      "micro-p": 0.9943820224719101,
+      "micro-r": 0.9888268156424581,
+      "micro-f1": 0.9915966386554622,
+      "avg. #preds": 2.6176470588235294,
+      "#empty preds": 18
+    },
+    "hasArea": {
+      "macro-p": 0.83,
+      "macro-r": 0.82,
+      "macro-f1": 0.82,
+      "micro-p": 0.8282828282828283,
+      "micro-r": 0.82,
+      "micro-f1": 0.8241206030150754,
+      "avg. #preds": 0.99,
+      "#empty preds": 1
+    },
+    "hasCapacity": {
+      "macro-p": 0.44329896907216493,
+      "macro-r": 0.30927835051546393,
+      "macro-f1": 0.3024054982817869,
+      "micro-p": 0.33707865168539325,
+      "micro-r": 0.30927835051546393,
+      "micro-f1": 0.32258064516129037,
+      "avg. #preds": 0.9175257731958762,
+      "#empty preds": 14
+    },
+    "personHasCityOfDeath": {
+      "macro-p": 0.83,
+      "macro-r": 0.6,
+      "macro-f1": 0.55,
+      "micro-p": 0.5526315789473685,
+      "micro-r": 0.3442622950819672,
+      "micro-f1": 0.4242424242424242,
+      "avg. #preds": 0.38,
+      "#empty preds": 62
+    },
+    "*** All Relations ***": {
+      "macro-p": 0.794843297213753,
+      "macro-r": 0.6724972676454342,
+      "macro-f1": 0.6603783828643769,
+      "micro-p": 0.6879699248120301,
+      "micro-r": 0.2785388127853881,
+      "micro-f1": 0.39653304442036835,
+      "avg. #preds": 1.68,
+      "#empty preds": 150
+    }
+  }
+}
+Wrote 100 requests / 100 subjects to /private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_validation/base_v7/packs/stock_rdf.pack.jsonl
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v7-stock-rdf-fallback",
+  "split": "validation",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/val.jsonl",
+  "input_sha256": "ba86b53ac38eb4b23b80391b291e5987ff4bbfe79827596fc09751b1bb0ce2be",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "ee4c2b72d526ed68a946f12524600a955912df38b83269cf722c96df480068bb",
+  "submission_zip_sha256": "33259e360bcf94c2183c3083d2037432b9d503ce9c5a023da1c2446c57f21e4e",
+  "base_v6_report": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_validation/base_v7/base_v6/reconstruction_report.json",
+  "stock_rdf_pack_sha256": "c81f6dd8974c5397ae13646847bd49ee9ce3a552be23f511115d706c01ea1279",
+  "stock_rdf_responses_sha256": "8fa1c944b193a7d9b1205abd72860a95d05520ee75819ebaffb5dd2c5bd392de",
+  "stock_fallback_changed_rows": 8,
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 68,
+      "hasArea": 100,
+      "hasCapacity": 97,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 142,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  },
+  "metrics": {
+    "awardWonBy": {
+      "macro-p": 0.7300566176532671,
+      "macro-r": 0.213620213158123,
+      "macro-f1": 0.20527477335948646,
+      "micro-p": 0.5621301775147929,
+      "micro-r": 0.13031550068587106,
+      "micro-f1": 0.21158129175946547,
+      "avg. #preds": 33.8,
+      "#empty preds": 4
+    },
+    "companyTradesAtStockExchange": {
+      "macro-p": 0.905,
+      "macro-r": 0.8275,
+      "macro-f1": 0.7969047619047619,
+      "micro-p": 0.84375,
+      "micro-r": 0.7105263157894737,
+      "micro-f1": 0.7714285714285714,
+      "avg. #preds": 0.64,
+      "#empty preds": 43
+    },
+    "countryLandBordersCountry": {
+      "macro-p": 0.9963235294117647,
+      "macro-r": 0.9933823529411764,
+      "macro-f1": 0.9941643323996265,
+      "micro-p": 0.9943820224719101,
+      "micro-r": 0.9888268156424581,
+      "micro-f1": 0.9915966386554622,
+      "avg. #preds": 2.6176470588235294,
+      "#empty preds": 18
+    },
+    "hasArea": {
+      "macro-p": 0.83,
+      "macro-r": 0.82,
+      "macro-f1": 0.82,
+      "micro-p": 0.8282828282828283,
+      "micro-r": 0.82,
+      "micro-f1": 0.8241206030150754,
+      "avg. #preds": 0.99,
+      "#empty preds": 1
+    },
+    "hasCapacity": {
+      "macro-p": 0.44329896907216493,
+      "macro-r": 0.30927835051546393,
+      "macro-f1": 0.3024054982817869,
+      "micro-p": 0.33707865168539325,
+      "micro-r": 0.30927835051546393,
+      "micro-f1": 0.32258064516129037,
+      "avg. #preds": 0.9175257731958762,
+      "#empty preds": 14
+    },
+    "personHasCityOfDeath": {
+      "macro-p": 0.83,
+      "macro-r": 0.6,
+      "macro-f1": 0.55,
+      "micro-p": 0.5526315789473685,
+      "micro-r": 0.3442622950819672,
+      "micro-f1": 0.4242424242424242,
+      "avg. #preds": 0.38,
+      "#empty preds": 62
+    },
+    "*** All Relations ***": {
+      "macro-p": 0.7885275077400689,
+      "macro-r": 0.6830235834349079,
+      "macro-f1": 0.6645889091801663,
+      "micro-p": 0.6873449131513648,
+      "micro-r": 0.2810755961440893,
+      "micro-f1": 0.39899171768095065,
+      "avg. #preds": 1.696842105263158,
+      "#empty preds": 142
+    }
+  }
+}
+{
+  "output": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_validation/packs/capacity_self_choice.pack.jsonl",
+  "requests": 70,
+  "source_rows": 70
+}
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v8-capacity-self-adjudication",
+  "split": "validation",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/val.jsonl",
+  "input_sha256": "ba86b53ac38eb4b23b80391b291e5987ff4bbfe79827596fc09751b1bb0ce2be",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "5b3ea058141ea1ddf5004946385272a942056b464967e882fdd703f3abd725ae",
+  "submission_zip_sha256": "5250690b073a270cb7116aa33e7168b34a5ca1668aae79cb751c7585fae81322",
+  "base_v7_report": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_validation/base_v7/reconstruction_report.json",
+  "direct_nonaward_responses_sha256": "9584283e125e9bf880be5b7789a014af144bcd215b5403875a8e90d1c8f88c1e",
+  "capacity_candidates_sha256": "842ef8c6a8883a3b41e1f6959745c0f63d01d52f9447e0b794577cb5d4d4a2ec",
+  "capacity_choice_pack_sha256": "03b06836138d644750d4552dcf7f08099bd59b87506ba48212d4eff713c76bfc",
+  "capacity_choice_responses_sha256": "af91c94a72f75918c0e28206c4e70154c85f82fede758f33b55f6f5cecca9310",
+  "capacity_choice_component_sha256": "7be58dbe74679bbbb903e312c862325284a06a1c64a4628405a464442cb0561d",
+  "capacity_choice_eligible_rows": 70,
+  "capacity_choice_changed_rows": 6,
+  "response_audit": {
+    "requests": 70,
+    "errors": 0,
+    "blank_final_content": 0
+  },
+  "frozen_policy": "fallback_nonempty_strict_single_listed_candidate",
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 68,
+      "hasArea": 100,
+      "hasCapacity": 97,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 142,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  },
+  "metrics": {
+    "awardWonBy": {
+      "macro-p": 0.7300566176532671,
+      "macro-r": 0.213620213158123,
+      "macro-f1": 0.20527477335948646,
+      "micro-p": 0.5621301775147929,
+      "micro-r": 0.13031550068587106,
+      "micro-f1": 0.21158129175946547,
+      "avg. #preds": 33.8,
+      "#empty preds": 4
+    },
+    "companyTradesAtStockExchange": {
+      "macro-p": 0.905,
+      "macro-r": 0.8275,
+      "macro-f1": 0.7969047619047619,
+      "micro-p": 0.84375,
+      "micro-r": 0.7105263157894737,
+      "micro-f1": 0.7714285714285714,
+      "avg. #preds": 0.64,
+      "#empty preds": 43
+    },
+    "countryLandBordersCountry": {
+      "macro-p": 0.9963235294117647,
+      "macro-r": 0.9933823529411764,
+      "macro-f1": 0.9941643323996265,
+      "micro-p": 0.9943820224719101,
+      "micro-r": 0.9888268156424581,
+      "micro-f1": 0.9915966386554622,
+      "avg. #preds": 2.6176470588235294,
+      "#empty preds": 18
+    },
+    "hasArea": {
+      "macro-p": 0.83,
+      "macro-r": 0.82,
+      "macro-f1": 0.82,
+      "micro-p": 0.8282828282828283,
+      "micro-r": 0.82,
+      "micro-f1": 0.8241206030150754,
+      "avg. #preds": 0.99,
+      "#empty preds": 1
+    },
+    "hasCapacity": {
+      "macro-p": 0.4484536082474227,
+      "macro-r": 0.30927835051546393,
+      "macro-f1": 0.30584192439862545,
+      "micro-p": 0.35714285714285715,
+      "micro-r": 0.30927835051546393,
+      "micro-f1": 0.3314917127071823,
+      "avg. #preds": 0.865979381443299,
+      "#empty preds": 14
+    },
+    "personHasCityOfDeath": {
+      "macro-p": 0.83,
+      "macro-r": 0.6,
+      "macro-f1": 0.55,
+      "micro-p": 0.5526315789473685,
+      "micro-r": 0.3442622950819672,
+      "micro-f1": 0.4242424242424242,
+      "avg. #preds": 0.38,
+      "#empty preds": 62
+    },
+    "*** All Relations ***": {
+      "macro-p": 0.7895801393190162,
+      "macro-r": 0.6830235834349079,
+      "macro-f1": 0.6652906635661312,
+      "micro-p": 0.6916354556803995,
+      "micro-r": 0.2810755961440893,
+      "micro-f1": 0.3997113997113997,
+      "avg. #preds": 1.6863157894736842,
+      "#empty preds": 142
+    }
+  }
+}
+{
+  "input": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/test.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "train": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/train.jsonl",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "output": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_test/base_v7/base_v6/base_v5/packs/source_direct.pack.jsonl",
+  "output_sha256": "0b57d616877aef7ca699ae242e7ef614ac187da10f9c65596638d52f2319d3fd",
+  "selections": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_test/base_v7/base_v6/base_v5/packs/source_direct.pack.selections.jsonl",
+  "selections_sha256": "edba919a3585164583679d3a97cdf8ad1032839570a3a5c003fb9874281b23ac",
+  "model": "meta/muse-glimmer-30b",
+  "relation_modes": {
+    "companyTradesAtStockExchange": "direct",
+    "countryLandBordersCountry": "direct",
+    "hasCapacity": "direct"
+  },
+  "strategy": "source",
+  "few_shot": 5,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 4096,
+  "request_count": 265,
+  "selection_rule": "Exact target SubjectEntity/Relation keys are excluded before deterministic ranking."
+}
+{
+  "input": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/test.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "train": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/train.jsonl",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "output": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_test/base_v7/base_v6/base_v5/packs/relevant_diverse_direct.pack.jsonl",
+  "output_sha256": "95ffc57edb48920ff8f4abae83ac967182ffcd425715a209384535e9bf2fe01d",
+  "selections": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_test/base_v7/base_v6/base_v5/packs/relevant_diverse_direct.pack.selections.jsonl",
+  "selections_sha256": "f4fdd0c640161b425ca15dca836d200966d31d506344e0e58aed856645bd2cf4",
+  "model": "meta/muse-glimmer-30b",
+  "relation_modes": {
+    "hasArea": "direct",
+    "personHasCityOfDeath": "direct"
+  },
+  "strategy": "relevant_diverse",
+  "few_shot": 5,
+  "samples": 1,
+  "temperature": 0.0,
+  "max_tokens": 4096,
+  "request_count": 200,
+  "selection_rule": "Exact target SubjectEntity/Relation keys are excluded before deterministic ranking."
+}
+{
+  "input": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/test.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "train": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/train.jsonl",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "output": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_test/base_v7/base_v6/base_v5/packs/award_long_precise_4frame.pack.jsonl",
+  "output_sha256": "305c6b571db8919337235c6e9b02b64b67f06be47f5b8a103f3346d41267c16c",
+  "selections": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_test/base_v7/base_v6/base_v5/packs/award_long_precise_4frame.pack.selections.jsonl",
+  "selections_sha256": "b052496513333adedd263a7c49390c963a6b0b2f2596d3aab5b45abea7751678",
+  "model": "meta/muse-glimmer-30b",
+  "relation_modes": {
+    "awardWonBy": "award_long_precise"
+  },
+  "strategy": "source",
+  "few_shot": 5,
+  "samples": 4,
+  "temperature": 0.0,
+  "max_tokens": 8192,
+  "request_count": 40,
+  "selection_rule": "Exact target SubjectEntity/Relation keys are excluded before deterministic ranking."
+}
+Wrote 30 requests for 10 awards to /private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_test/base_v7/base_v6/base_v5/packs/award_year.pack.jsonl
+{
+  "purpose": "Train-only same-model counter-anchored candidate-generation gate.",
+  "input": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/test.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "baseline": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_test/base_v7/base_v6/base_v5/base_v4.predictions.jsonl",
+  "baseline_sha256": "c85c3d9c2516cf27a96a2ebe470aa28e10c62174210977f97bd3a3e013e8eec2",
+  "relations": [
+    "hasCapacity"
+  ],
+  "frames": [
+    "counter_anchor"
+  ],
+  "offset": 0,
+  "limit": 0,
+  "model": "meta/muse-glimmer-30b",
+  "request_count": 98
+}
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v5-evidence-unions",
+  "split": "test",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/test.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "be74e915567f439b157bc85cdaa5ea1717e5b4844591e114d01099e71d7d5f53",
+  "submission_zip_sha256": "335bc7f8759629019748380b3372627e3534e8ab0cd332f3d5893f983bd17a00",
+  "packs": {
+    "award_long_precise_4frame.pack": "305c6b571db8919337235c6e9b02b64b67f06be47f5b8a103f3346d41267c16c",
+    "award_long_precise_4frame.pack.selections": "b052496513333adedd263a7c49390c963a6b0b2f2596d3aab5b45abea7751678",
+    "award_year.pack": "17b47c259a4d82736f989a3e4a11cd6dd9c58bf077739b94aae08300cce80e77",
+    "capacity_counter.pack": "945fee107886c818fe566f728f19c26259cf5a75fd112524ab8ef069db0a0356",
+    "nonaward.pack": "ed277ccf8e3b2e97c21b72b0ffd480247148c906029de330473096118fddab30",
+    "relevant_diverse_direct.pack": "95ffc57edb48920ff8f4abae83ac967182ffcd425715a209384535e9bf2fe01d",
+    "relevant_diverse_direct.pack.selections": "f4fdd0c640161b425ca15dca836d200966d31d506344e0e58aed856645bd2cf4",
+    "source_direct.pack": "0b57d616877aef7ca699ae242e7ef614ac187da10f9c65596638d52f2319d3fd",
+    "source_direct.pack.selections": "edba919a3585164583679d3a97cdf8ad1032839570a3a5c003fb9874281b23ac"
+  },
+  "responses": {
+    "award.responses": "c1cda807ec525aa3aa898f9d27c67f753d10efb265a452bf29d795b3cf8b3d89",
+    "award_year.responses": "77678b09cc6a574eba953264df91cbee8c6a94a3d6f9fd24dce47ffcd211d18a",
+    "capacity_counter.responses": "fcaad49168b2fa4cdc917d6c67be1c9bd655d78e7bfcd1a9dc26e223dda54e95",
+    "nonaward.responses": "0d454639447e404c4ed227d02c35678781b312bb6b08d62714d678043f868de2"
+  },
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 67,
+      "hasArea": 100,
+      "hasCapacity": 98,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 160,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  }
+}
+{
+  "purpose": "Structured evidence pack for train gating or a previously frozen split transfer.",
+  "input": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/test.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "output": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_test/base_v7/base_v6/packs/award_era.pack.jsonl",
+  "model": "meta/muse-glimmer-30b",
+  "relations": [
+    "awardWonBy"
+  ],
+  "offset": 0,
+  "limit": 0,
+  "award_eras": [
+    [
+      "pre_1950",
+      "before 1950"
+    ],
+    [
+      "1950_1979",
+      "from 1950 through 1979"
+    ],
+    [
+      "1980_1999",
+      "from 1980 through 1999"
+    ],
+    [
+      "2000_2009",
+      "from 2000 through 2009"
+    ],
+    [
+      "2010_present",
+      "from 2010 through the present"
+    ]
+  ],
+  "death_frames": {
+    "vital_record": "Reconstruct a vital-record style row and contrast birthplace with place of death.",
+    "final_event": "Reconstruct the person's final illness, accident, or last known event and identify the city where death occurred, not burial or residence.",
+    "obituary_header": "Recall an obituary-header style birth-place and death-place pair; keep unknown fields null rather than guessing."
+  },
+  "capacity_frames": {
+    "configuration_table": "Separate permanent normal, current, seated, event, temporary, and historical-maximum configurations.",
+    "venue_history": "Reconstruct the venue's opening and renovation timeline and distinguish original from later normal capacity.",
+    "record_conflict": "Resolve common capacity-record conflicts without averaging or estimating; preserve exact remembered published integers only."
+  },
+  "request_count": 50,
+  "guardrail": "No target labels enter prompts; split inputs supply subjects only. No retrieval or external facts."
+}
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v6-award-era-union",
+  "split": "test",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/test.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "1dc757acc486257c0fef45d6349b2a910da5e27bdfab59880600db56d29ebbf8",
+  "submission_zip_sha256": "741cffd68ea18504527644e7713a1f33101eb7b276068388fa49e1b0554a109d",
+  "base_v5_report": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_test/base_v7/base_v6/base_v5/reconstruction_report.json",
+  "award_era_pack_sha256": "ded9bc25c2f49cf19cb7e83ec5650e3e64583222e528b453205c8ca14dbcc2cf",
+  "award_era_responses_sha256": "9ca0c70e2c5dfc0999803a967093750455e98258e8091a34ecf3821ead167ccf",
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 67,
+      "hasArea": 100,
+      "hasCapacity": 98,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 158,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  }
+}
+Wrote 100 requests / 100 subjects to /private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_test/base_v7/packs/stock_rdf.pack.jsonl
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v7-stock-rdf-fallback",
+  "split": "test",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/test.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "1dc32c833c7fc5a3bb3c4b5e5aaaaa9e3bdda0e8bfa9ca7f4ab836845ff8f3b8",
+  "submission_zip_sha256": "de8346e93a53d995c3de84daf17c0db435bb899e9377bf9cedd4e61075f7cadb",
+  "base_v6_report": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_test/base_v7/base_v6/reconstruction_report.json",
+  "stock_rdf_pack_sha256": "88ed36b183976647a60e572f3a11bd0da4de84f7f077933a72dfedf7fd74a31a",
+  "stock_rdf_responses_sha256": "ac0038c1649962d87432d0023d0afdf764f76a8a05a56f5673d18f7c3f836456",
+  "stock_fallback_changed_rows": 9,
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 67,
+      "hasArea": 100,
+      "hasCapacity": 98,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 149,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  }
+}
+{
+  "output": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_test/packs/capacity_self_choice.pack.jsonl",
+  "requests": 67,
+  "source_rows": 67
+}
+{
+  "system_id": "lmkbc2026-muse-glimmer30b-august-v8-capacity-self-adjudication",
+  "split": "test",
+  "model": "meta/muse-glimmer-30b",
+  "input": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/official_release_20260808/test.jsonl",
+  "input_sha256": "67c31c8388c585634df55500612f522ad42da6735d4c89eb59a9ef5a39f043f1",
+  "train_sha256": "ad37cd30d1ff4b9f1ef2579b25e64093b202c40da11e8c412e13386f1e5d332e",
+  "rows": 475,
+  "predictions_sha256": "5670ebb6d1541b7ca10e464c39e6c5bc1ddc2d3d693eebaf623af2c663689daa",
+  "submission_zip_sha256": "f9da1fc4faf1c136a58c028b3000f74721e5297270802ff49c166dd9da6a264b",
+  "base_v7_report": "/private/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/v8_test/base_v7/reconstruction_report.json",
+  "direct_nonaward_responses_sha256": "0d454639447e404c4ed227d02c35678781b312bb6b08d62714d678043f868de2",
+  "capacity_candidates_sha256": "7339eef3a04dcba54933eb4ee9bcf878befcae43943b57e529c33c8432a805cf",
+  "capacity_choice_pack_sha256": "31646d752fbc94c38c3d9e5e5be58e6db2e0ec6507e27f1c45eb05293a0d2859",
+  "capacity_choice_responses_sha256": "f1b8658957e7df45f690f2a4ef14fb7a9d8d31797b6e44e7b804053eff163495",
+  "capacity_choice_component_sha256": "b9ff7b434851dc17bd2e019e5a6b8b7c045680e108383f8e51c8be8d8de36150",
+  "capacity_choice_eligible_rows": 67,
+  "capacity_choice_changed_rows": 10,
+  "response_audit": {
+    "requests": 67,
+    "errors": 0,
+    "blank_final_content": 0
+  },
+  "frozen_policy": "fallback_nonempty_strict_single_listed_candidate",
+  "submission_validation": {
+    "row_count": 475,
+    "unique_key_count": 475,
+    "relation_counts": {
+      "awardWonBy": 10,
+      "companyTradesAtStockExchange": 100,
+      "countryLandBordersCountry": 67,
+      "hasArea": 100,
+      "hasCapacity": 98,
+      "personHasCityOfDeath": 100
+    },
+    "empty_row_count": 149,
+    "schema_errors": 0,
+    "duplicate_object_rows": 0,
+    "exact_input_key_order": true,
+    "zip_valid": true
+  }
+}
+{
+  "validation": "/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/lineage/validation/v15.jsonl",
+  "validation_sha256": "24154b08a29a93c9e2a25fcffa67f52b73878d59bff2963a64e6bd5a1141eff5",
+  "test": "/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/lineage/test/v15.jsonl",
+  "test_sha256": "c03c2fb6063471174e43e378f8b6ea58b66ff9d2b799313977589718749c6182",
+  "validation_scores": {
+    "awardWonBy": {
+      "macro-p": 0.4100592688964782,
+      "macro-r": 0.2335021790576611,
+      "macro-f1": 0.2421093052165571,
+      "micro-p": 0.5414634146341464,
+      "micro-r": 0.1522633744855967,
+      "micro-f1": 0.23768736616702357,
+      "avg. #preds": 41.0,
+      "#empty preds": 0
+    },
+    "companyTradesAtStockExchange": {
+      "macro-p": 0.91,
+      "macro-r": 0.8375,
+      "macro-f1": 0.804,
+      "micro-p": 0.85,
+      "micro-r": 0.6710526315789473,
+      "micro-f1": 0.7499999999999999,
+      "avg. #preds": 0.6,
+      "#empty preds": 40
+    },
+    "countryLandBordersCountry": {
+      "macro-p": 0.9963235294117647,
+      "macro-r": 0.9933823529411764,
+      "macro-f1": 0.9941643323996265,
+      "micro-p": 0.9943820224719101,
+      "micro-r": 0.9888268156424581,
+      "micro-f1": 0.9915966386554622,
+      "avg. #preds": 2.6176470588235294,
+      "#empty preds": 18
+    },
+    "hasArea": {
+      "macro-p": 0.83,
+      "macro-r": 0.82,
+      "macro-f1": 0.82,
+      "micro-p": 0.8282828282828283,
+      "micro-r": 0.82,
+      "micro-f1": 0.8241206030150754,
+      "avg. #preds": 0.99,
+      "#empty preds": 1
+    },
+    "hasCapacity": {
+      "macro-p": 0.4484536082474227,
+      "macro-r": 0.30927835051546393,
+      "macro-f1": 0.30584192439862545,
+      "micro-p": 0.35714285714285715,
+      "micro-r": 0.30927835051546393,
+      "micro-f1": 0.3314917127071823,
+      "avg. #preds": 0.865979381443299,
+      "#empty preds": 14
+    },
+    "personHasCityOfDeath": {
+      "macro-p": 0.83,
+      "macro-r": 0.6,
+      "macro-f1": 0.55,
+      "micro-p": 0.5526315789473685,
+      "micro-r": 0.3442622950819672,
+      "micro-f1": 0.4242424242424242,
+      "avg. #preds": 0.38,
+      "#empty preds": 62
+    },
+    "*** All Relations ***": {
+      "macro-p": 0.783895984608347,
+      "macro-r": 0.6855474142959508,
+      "macro-f1": 0.6675598617305407,
+      "micro-p": 0.6708860759493671,
+      "micro-r": 0.29578893962455605,
+      "micro-f1": 0.4105633802816901,
+      "avg. #preds": 1.8294736842105264,
+      "#empty preds": 135
+    }
+  }
+}
+Wrote /tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/submission.zip
+24154b08a29a93c9e2a25fcffa67f52b73878d59bff2963a64e6bd5a1141eff5 /tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/lineage/validation/v15.jsonl
+c03c2fb6063471174e43e378f8b6ea58b66ff9d2b799313977589718749c6182 /tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/lineage/test/v15.jsonl
+ce1364c80aaa53ca8523edf588a4f3fc39b15743348af86692d2a7675f291c61 /tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/submission.zip
+Complete v8 -> v15 archived-response reconstruction: PASS
+{
+  "report": "/tmp/muselist-improved-contract.9NF1e3/replay/01_stock.replacement_report.json",
+  "baseline": "/tmp/muselist-improved-contract.9NF1e3/replay/scored_ancestor/lineage/test/v15.jsonl",
+  "baseline_sha256": "c03c2fb6063471174e43e378f8b6ea58b66ff9d2b799313977589718749c6182",
+  "component": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/reproduction/muse_glimmer30b_improved_candidate/archived_runs/openrouter_muse_stock_secondary_listings_test_20260812/frozen_support2_evaluation/union_min2.predictions.jsonl",
+  "component_sha256": "97d30a021c75d52b6cc7e88aa9e5735fda4ba9458dd7a9854a24b511ba59fa4d",
+  "relation": "companyTradesAtStockExchange",
+  "covered_rows": 100,
+  "changed_rows": 16,
+  "output": "/tmp/muselist-improved-contract.9NF1e3/replay/01_stock.jsonl",
+  "output_sha256": "78eb4caf5da2ae0ec8ba62e9fb7a4a8a73744adf7d3c18733d81cae8f3df0a92"
+}
+{
+  "report": "/tmp/muselist-improved-contract.9NF1e3/replay/01_secondary_listing_and_identity.replacement_report.json",
+  "baseline": "/tmp/muselist-improved-contract.9NF1e3/replay/01_stock.jsonl",
+  "baseline_sha256": "78eb4caf5da2ae0ec8ba62e9fb7a4a8a73744adf7d3c18733d81cae8f3df0a92",
+  "component": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/reproduction/muse_glimmer30b_improved_candidate/archived_runs/openrouter_muse_award_within_row_identity_test_20260812/evaluation/predictions.jsonl",
+  "component_sha256": "f3fd2f2222cc4f301f47a3dc93025a4a340ca307519f39b90818d9331c001861",
+  "relation": "awardWonBy",
+  "covered_rows": 10,
+  "changed_rows": 1,
+  "output": "/tmp/muselist-improved-contract.9NF1e3/replay/01_secondary_listing_and_identity.jsonl",
+  "output_sha256": "fb5ae4a757a5dd7d72e0e66802ee28955c32d30ecc23952d6c69d36c5b5a3f77"
+}
+{
+  "base": "/tmp/muselist-improved-contract.9NF1e3/replay/01_secondary_listing_and_identity.jsonl",
+  "base_sha256": "fb5ae4a757a5dd7d72e0e66802ee28955c32d30ecc23952d6c69d36c5b5a3f77",
+  "alternate": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/reproduction/muse_glimmer30b_improved_candidate/archived_runs/openrouter_muse_award_geographic_partition_test_frozen_20260812/import_min1_retry_clean/geographic.responses.retry_clean/predictions.jsonl",
+  "alternate_sha256": "02eb28e684c951715ca125015847acb9f2af5c26b4a9066c8775916fed9e840b",
+  "relation": "awardWonBy",
+  "policy": "normalized ordered union",
+  "changed_rows": 6,
+  "rows": 475,
+  "predictions": "/tmp/muselist-improved-contract.9NF1e3/replay/02_geographic_award_shards/predictions.jsonl",
+  "predictions_sha256": "bb0daa7a1f2e239a021fe4a2fb3ac4062f4a3e440db426964237718bdafa823d"
+}
+{
+  "policies": {
+    "original": {
+      "predictions": "/tmp/muselist-improved-contract.9NF1e3/replay/03_coordinate_capacity_surfaces/original.predictions.jsonl",
+      "sha256": "bb0daa7a1f2e239a021fe4a2fb3ac4062f4a3e440db426964237718bdafa823d"
+    },
+    "map_linked_infobox": {
+      "predictions": "/tmp/muselist-improved-contract.9NF1e3/replay/03_coordinate_capacity_surfaces/map_linked_infobox.predictions.jsonl",
+      "sha256": "bafd07a4ef49928c2f7a31ac110f2c89c29345e1e74b82d2230bf57b27a825cd"
+    },
+    "geocoded_facility_register": {
+      "predictions": "/tmp/muselist-improved-contract.9NF1e3/replay/03_coordinate_capacity_surfaces/geocoded_facility_register.predictions.jsonl",
+      "sha256": "9f1411bd602b102046517796b077381d40d132f7be23a72254814c8aba500609"
+    },
+    "support2": {
+      "predictions": "/tmp/muselist-improved-contract.9NF1e3/replay/03_coordinate_capacity_surfaces/support2.predictions.jsonl",
+      "sha256": "c63fd5c9839bc952baf4d14de9389d734a77071e1378a35f1f2fa58973481154"
+    },
+    "support1_union": {
+      "predictions": "/tmp/muselist-improved-contract.9NF1e3/replay/03_coordinate_capacity_surfaces/support1_union.predictions.jsonl",
+      "sha256": "524526303296d69432395c707497c15a93812f68f0f57b404225d88b0dbc266d"
+    }
+  },
+  "original_responses_sha256": "8be9a782b1414bd5c05a8216e34bb04bd14d1c9195ca83245e2aadbc849e789c",
+  "surface_responses_sha256": "97f85dc942dc505fecddeadf4e7eb04ff2600e75c380088849953bd2c19a0e7f"
+}
+{
+  "minimum_support": 2,
+  "provider_response_sha256s": [
+    "30687d4a054db2f1eab9a93e93a51bb4bc4ea0dafc177d422c2566a640b3b610",
+    "bda0a93ac91b1c6737324a08640ea4dab31288c7b50df993faa383f9b2c70b44",
+    "7b1206825717639bd0fee1282bfd87b1aae8e8901b16c2d5553f1c5e054b0843"
+  ],
+  "accepted": 3,
+  "prediction_sha256": "873df97e64392d42c17926b04c061dbbdde257402f297d79385ea39a17ec81de"
+}
+Wrote /tmp/muselist-improved-contract.9NF1e3/replay/04_source_semantic_award_consensus.jsonl
+{
+  "edition_responses_sha256": "30b90fbf99932e2c97bec33e0047cbd972ef2813ac15cc5cb26e52010ba27ec4",
+  "reverse_responses_sha256": "30e89544ae6789543ff4ac7f7dc52d6c497846670532dc66469a631349b993a1",
+  "accepted": 20,
+  "prediction_sha256": "44ded9e28a4f763b154d962cd3bbd18693b76dc355f75beef9ffcbf65663f551"
+}
+Wrote /tmp/muselist-improved-contract.9NF1e3/replay/05_dual_witness_award_gate.jsonl
+{
+  "relation": "awardWonBy",
+  "replaced_rows": 10,
+  "rows": 475,
+  "base_sha256": "c8f1dfc86a5cfe1f2cfb15774d93db0c22ca26a2029178ad1b9f5285741de4f5",
+  "component_sha256": "44ded9e28a4f763b154d962cd3bbd18693b76dc355f75beef9ffcbf65663f551",
+  "output_sha256": "c8f1dfc86a5cfe1f2cfb15774d93db0c22ca26a2029178ad1b9f5285741de4f5"
+}
+{
+  "changed_rows": 6,
+  "prediction_sha256": "282ecd99c5bc376d247bedc77375ba3942c2b5c2bdbcf01add6567cb90f2c18d",
+  "report_sha256": "4cbdda04fab82a868eb2b3c02db545e306117388b4dba58d72fde95a9f147dd3",
+  "overall_macro_f1": null,
+  "capacity_f1": null
+}
+{
+  "baseline": "/tmp/muselist-improved-contract.9NF1e3/replay/07_capacity_confidence_gate/predictions.jsonl",
+  "baseline_sha256": "282ecd99c5bc376d247bedc77375ba3942c2b5c2bdbcf01add6567cb90f2c18d",
+  "changed_rows": 4,
+  "feature": "answer_mean_margin",
+  "output": "/tmp/muselist-improved-contract.9NF1e3/replay/08_twelve_surface_area_choice.jsonl",
+  "output_sha256": "ce5c3fff875d81b66e556558273a2ce27b84c711a50e43e1c168ccfca88db039",
+  "purpose": "label-free application of a train-frozen hasArea logprob gate",
+  "responses": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/reproduction/muse_glimmer30b_improved_candidate/archived_runs/openrouter_muse_area_twelvesource_nodemo_test_20260813/responses/choice.responses.jsonl",
+  "responses_sha256": "65b0eaa3d6a9f4d2de25f3a083a10aaf5776009671bebff6b4a0ade81694c1a0",
+  "threshold": 20.77343735098843
+}
+{
+  "baseline": "/tmp/muselist-improved-contract.9NF1e3/replay/08_twelve_surface_area_choice.jsonl",
+  "baseline_sha256": "ce5c3fff875d81b66e556558273a2ce27b84c711a50e43e1c168ccfca88db039",
+  "changed_rows": 2,
+  "feature": "answer_mean_margin",
+  "output": "/tmp/muselist-improved-contract.9NF1e3/replay/09_order_robust_capacity_choice.jsonl",
+  "output_sha256": "7b0b727307459f965f89021649eab7737574d3a0661ee662d2d73d99ebd20187",
+  "purpose": "label-free application of train-frozen rotated choice margin/support gate",
+  "relation": "hasCapacity",
+  "responses": [
+    {
+      "path": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/reproduction/muse_glimmer30b_improved_candidate/archived_runs/openrouter_muse_capacity_coordinate_choice_logprobs_test_20260813/choice/responses.jsonl",
+      "sha256": "25006f9edc45db50810af72b152e64f59d72b7854a8369136629d8b003620497"
+    },
+    {
+      "path": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/reproduction/muse_glimmer30b_improved_candidate/archived_runs/openrouter_muse_capacity_coordinate_choice_rotated_margin_test_20260814/responses/rotated.responses.jsonl",
+      "sha256": "40225a5e84934fe65941b42ad4710882fe647564b5692737f8d805e0818e7db5"
+    }
+  ],
+  "support": 1,
+  "threshold": 22.4921875
+}
+{
+  "accepted_pairs": 7,
+  "baseline": "/tmp/muselist-improved-contract.9NF1e3/replay/09_order_robust_capacity_choice.jsonl",
+  "changed_rows": 7,
+  "pairs": 7,
+  "policy": "append only exact pair with three strict BORDER decisions",
+  "responses": "/Users/adrianzimmermann/Documents/shk/release/muselist-lmkbc2026/dataset2026/reproduction/muse_glimmer30b_improved_candidate/archived_runs/openrouter_muse_border_pair_verifier_test_20260814/pairs.responses.jsonl",
+  "sha256": {
+    "baseline": "7b0b727307459f965f89021649eab7737574d3a0661ee662d2d73d99ebd20187",
+    "changes": "baec80fbb5cd765f976c1340bfe0e9a54ae31f70c6f24a36bc3f34a4c281addb",
+    "predictions": "325c296a92d57264c2cd7fd4db8816a8d116c0a6b4a51ffef8abef644a2d4e3c",
+    "responses": "9a2ac7259e8548e013452a33a066ef76bfddd1887c5628000816e464f143d722"
+  }
+}
+report_sha256=e6cdbf3295a4dc3ef0ff4836f670a0b8acdc1d74f0c22123dd060ecbee9a8a41
+Wrote /tmp/muselist-improved-contract.9NF1e3/replay/submission.zip
+{
+  "duplicate_object_rows": 0,
+  "empty_row_count": 143,
+  "exact_input_key_order": true,
+  "relation_counts": {
+    "awardWonBy": 10,
+    "companyTradesAtStockExchange": 100,
+    "countryLandBordersCountry": 67,
+    "hasArea": 100,
+    "hasCapacity": 98,
+    "personHasCityOfDeath": 100
+  },
+  "row_count": 475,
+  "schema_errors": 0,
+  "unique_key_count": 475,
+  "zip_valid": true
+}
+325c296a92d57264c2cd7fd4db8816a8d116c0a6b4a51ffef8abef644a2d4e3c  /tmp/muselist-improved-contract.9NF1e3/replay/10_reciprocal_border_verification/predictions.jsonl
+1af613c7b50a71b8fef76a3d551f4db73e75ee7802c53705a4060876d1d94adf  /tmp/muselist-improved-contract.9NF1e3/replay/submission.zip
+Complete archived-response reconstruction: PASS
+Improved replay contract: PASS (/tmp/muselist-improved-contract.9NF1e3/replay)
