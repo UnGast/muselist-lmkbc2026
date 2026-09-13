@@ -9,6 +9,17 @@ MuseList reaches **0.6915988246789556 development-validation macro-F1** and
 configurations appear only in a semantically named cumulative development
 analysis.
 
+## Paper
+
+The [camera-ready paper](paper/iterations/v18_camera_ready_exact_details/camera_ready.pdf)
+was submitted to [OpenReview](https://openreview.net/forum?id=4vnaw9MQ5f)
+on 13 September 2026. It includes the six-page main paper and the 16-page
+double-column appendix. [LaTeX sources](paper/iterations/v18_camera_ready_exact_details/camera_ready_source.zip)
+are available alongside the PDF.
+
+The [accepted version](paper/iterations/v14_submission_ready_unified_method/submission.pdf)
+is preserved separately.
+
 ## Exact final-system replay
 
 Requirements: a POSIX shell and Python 3.12. From the repository root:
@@ -50,7 +61,9 @@ request.
 
 ## Layout
 
-- `paper/iterations/v14_submission_ready_unified_method/`: current uploadable
+- `paper/iterations/v18_camera_ready_exact_details/`: submitted camera-ready
+  PDF, LaTeX sources, and review records.
+- `paper/iterations/v14_submission_ready_unified_method/`: preserved accepted
   paper with unified-method framing.
 - `paper/iterations/v13_submission_ready_taller_figure3/`: preserved preceding
   submission-ready paper.

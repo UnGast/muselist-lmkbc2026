@@ -1,0 +1,7 @@
+PASS: all 26 verbatim blocks preserved exactly, reordered by relation
+PASS: main.pdf: 6 pages; no internal version numbers or hashes
+PASS: supplement.pdf: 16 pages; no internal version numbers or hashes
+PASS: camera_ready.pdf: 22 pages; no internal version numbers or hashes
+PASS: no overflow or undefined-reference errors
+PASS: 119 destinations and 82 annotations retained; internal links resolve
+PASS: archived responses reproduce the exact submitted predictions and ZIP
